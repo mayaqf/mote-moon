@@ -1,9 +1,9 @@
-# mote, as the Moon (local prototype)
+# mote, as the Moon
 
-A local fork of [mote](https://github.com/3merillon/mote) by 3merillon (MIT, see
+A fork of [mote](https://github.com/3merillon/mote) by 3merillon (MIT, see
 `LICENSE`) that draws the real Moon instead of a procedural Earth: measured
 elevation and measured colour from space-agency data, no atmosphere, black sky,
-hard sunlight. Not published anywhere; this tree is the whole of it.
+hard sunlight.
 
 ## Run it
 
@@ -97,9 +97,18 @@ into the 2880x1440 file. The colour file needs no conversion.
   pebbles, so the look was then tuned: the colour mosaic is display-stretched
   (mean near 0.75 in sRGB) and is now scaled by `ALBEDO_SCALE` 0.25 to true
   albedo (highland about 0.16, mare about 0.05), orbit exposure opens up by
-  2.2 times to compensate, stones are at 0.45 of the Earth density, blockier,
-  less flattened, and tinted half by the local ground. That tuning is itself
-  not yet seen; it was worked out from the map's numbers and the tone curve.
+  2.2 times to compensate, stones are blockier, less flattened, and tinted
+  half by the local ground. Stone density was then cut again, from 0.45 to
+  `STONE_DENSITY` 0.08 of the Earth share, with the small classes (under
+  about 9 cm) thinned to about a third of that: by the coverage arithmetic
+  in `stones.wgsl` (`COVERS` 0.16 a class if every place is taken) the
+  classes together covered a quarter or more of the ground at 0.45, where
+  Apollo photographs show powder with rocks covering a few percent. At 0.08
+  the model gives about 3 to 5 percent in all, 2 to 3.5 percent of it in
+  stones over about 9 cm, more in rocky patches. Ground grain was
+  strengthened a little (0.45 to 0.60) so the powder keeps its texture with
+  the pebbles gone. That tuning is itself not yet seen; it was worked out
+  from the map's numbers, the coverage arithmetic and the tone curve.
 
 ## Next steps
 
