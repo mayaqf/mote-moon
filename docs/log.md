@@ -3,6 +3,39 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-24: SLIM was there; the eye was thrown 114 m up
+
+Second visit: stones gone, ground smooth, still no lander, and the
+panel read 114 m above the ground where the eye had been set 4.5 m
+over the pad. The pad and the union were not the fault. The walker's
+probes answer from the parent field of the bricks drawn, and on
+arrival those bricks are coarse: their smoothed crater slope lies
+some 100 m from the drawn ground at this site (the grid says
+-1019 m, LRO puts the lander at -912 m, and the grid values round
+about run from -1558 m to +1384 m within half a degree). The probe
+at the eye therefore reported it deep inside rock, and `stand`,
+whose last resort is to push a flier out by the whole claimed depth
+in one frame, threw the eye 114 m up. From there the lander is below
+the frame and the pad is a smooth field of small stones, which is
+what the screenshot showed.
+
+Two changes in walker.ts. A leap to a chosen viewpoint may `hold`:
+for six seconds the probes report but do not push, bend or halt,
+while the fine ground is made round the eye; Go to SLIM holds. And
+the push out of rock is rate limited to about 4 m a second, since
+the claimed depth can be smoothing error and the field that would
+correct it is still arriving. A flier genuinely inside rock now
+comes out over a second or so instead of in a frame; the guide and
+halt still keep it from going in.
+
+Measured here: npm run build green. Not measured: the look on a real
+card. Manual test: press Y and wait. The eye should stay about 4.5 m
+over the pad (panel readout near that, not a hundred), SLIM standing
+in the clearing panel to the west. Failure is the readout climbing
+into tens of metres, or the eye sinking into the pad once the hold
+ends, either of which says the probes still disagree with the drawn
+ground after the fine bricks arrive.
+
 ## 2026-12-24: SLIM was buried; a pad, and no boulder on it
 
 The owner's first visit found no lander: a smooth boulder several

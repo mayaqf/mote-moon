@@ -118,24 +118,15 @@ export class Camera {
         this.gaze = gaze;
     }
 
-    /** Listens on the picture: click to look around with the mouse, or drag; Escape lets the mouse go. */
+    /** Listens on the picture: drag to look around. No pointer lock: a click leaves the mouse free. */
     attach(canvas: HTMLCanvasElement): void {
         const turn = (event: PointerEvent): void => {
             this.turn(event.movementX * MOUSE);
             this.pitch = Math.max(-STEEPEST, Math.min(STEEPEST, this.pitch - event.movementY * MOUSE));
         };
-        // The end of a drag is also a click; only a still one takes the mouse.
-        let pressed: [number, number] = [0, 0];
-        canvas.addEventListener('pointerdown', (event) => { pressed = [event.clientX, event.clientY]; });
-        canvas.addEventListener('click', (event) => {
-            if (document.pointerLockElement === canvas || Math.hypot(event.clientX - pressed[0], event.clientY - pressed[1]) > 4) return;
-            // Raw mouse movement where the system offers it. Refusal is fine: dragging still works.
-            void Promise.resolve(canvas.requestPointerLock({ unadjustedMovement: true }))
-                .catch(() => Promise.resolve(canvas.requestPointerLock()).catch(() => undefined));
-        });
         canvas.addEventListener('pointermove', (event) => {
             if (this.grab?.(event.movementX, event.movementY)) return;
-            if (document.pointerLockElement === canvas || (event.buttons & 1) !== 0) turn(event);
+            if ((event.buttons & 1) !== 0) turn(event);
         });
         canvas.addEventListener('wheel', (event) => {
             event.preventDefault();

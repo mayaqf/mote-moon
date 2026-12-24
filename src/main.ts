@@ -145,6 +145,7 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
             up[k]! * (ground + h) + east[k]! * e + north[k]! * n) as Vec3;
         walk(false);
         walker.forget();
+        walker.hold();      // coarse bricks here claim the eye is deep in rock; let the fine ground arrive first
         camera.speed = 3;
         at_(9.0);
         camera.look(place(-10, -6, 4.5), place(0, 0, 1.2));

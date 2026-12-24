@@ -81,10 +81,13 @@ export class Walker {
     private land = NaN;
     private known = false;
     private rested = 0;
+    /** Seconds left of not trusting the probes after a leap to a chosen viewpoint: see `hold`. */
+    private grace = 0;
 
     /** All of it, once a frame, after the camera has moved. Tells the renderer where the eye goes next. */
     step(camera: Camera, renderer: Renderer, seconds: number): void {
         this.stand(camera, seconds);
+        this.grace = Math.max(0, this.grace - seconds);
         const t = travel(camera);
         renderer.feet = this.ask(camera, t);
         this.hurry(camera, t, seconds);
@@ -138,6 +141,17 @@ export class Walker {
         this.answered = false;
         this.clearance = this.nearest = Infinity;
         this.land = NaN;
+    }
+
+    /**
+     * After a leap to a viewpoint chosen in advance, the first probes answer from coarse bricks, whose
+     * smoothed surface can lie a hundred metres from the drawn ground on a crater slope: at SLIM's site
+     * they put the eye 114 m inside rock that was not there, and `stand` threw it that far up in a frame.
+     * For a few seconds, while the fine ground is made round the eye, the probes may report but not push,
+     * bend or halt. The viewpoint was chosen to be in open air; the coarse field is the thing in error.
+     */
+    hold(seconds = 6): void {
+        this.grace = seconds;
     }
 
     private ask(camera: Camera, t: Travel): Feet {
@@ -206,7 +220,7 @@ export class Walker {
             for (let k = 0; k < 3; k++) v[k]! *= most / speed;
             speed = most;
         }
-        if (speed < 1e-4) return v;
+        if (speed < 1e-4 || this.grace > 0) return v;
         const limits = this.limits(camera, v, speed, 0);
         const along_ = (): void => {
             // Where several planes meet, going round a few times finds the way along all of them.
@@ -227,7 +241,7 @@ export class Walker {
     /** The last word, for rock that would be hit within a fifth of a second. No softness here. */
     halt(camera: Camera): void {
         const speed = Math.hypot(...camera.motion);
-        if (speed < 1e-4) return;
+        if (speed < 1e-4 || this.grace > 0) return;
         for (let round = 0; round < 3; round++) {
             for (const { out, need } of this.limits(camera, camera.motion, speed, 0.2)) press(camera.motion, out, need);
         }
@@ -283,9 +297,11 @@ export class Walker {
             this.known = true;
             for (let k = 0; k < 3; k++) camera.eye[k]! += t.up[k]! * lift;
             this.clearance += lift;
-        } else if (here && here.far < LEAST) {
-            // Ground that becomes finer may grow round the eye. Out the shortest way, gently if it only comes close.
-            const push = (LEAST - here.far) * (here.far < 0 ? 1 : 0.3);
+        } else if (here && here.far < LEAST && this.grace <= 0) {
+            // Ground that becomes finer may grow round the eye. Out the shortest way, gently if it only comes
+            // close, and never in one leap: how far inside the coarse field claims the eye is can be a hundred
+            // metres of smoothing error, and the fine field that would correct it is still being made.
+            const push = Math.min((LEAST - here.far) * (here.far < 0 ? 1 : 0.3), 0.05 + 4 * seconds);
             for (let k = 0; k < 3; k++) camera.eye[k]! += here.out[k]! * push;
             this.nearest += push;
         }
