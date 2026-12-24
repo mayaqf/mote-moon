@@ -193,9 +193,15 @@ honestly invisible, which is the point of true scale.
   is rocky, and up to twice that in the rocky patches the patch noise makes,
   so ejecta ground stays rockier than the plains. Stones are also blockier
   (power 3.2 to 4.8), flatter, mostly sunk so a cap shows, and coloured
-  mostly by the local ground, so they read by shape and shadow. Ground
-  grain was strengthened a little (0.45 to 0.60) so the powder keeps its
-  texture with the pebbles gone. That tuning is itself not yet seen; it was
+  mostly by the local ground, so they read by shape and shadow. With the
+  stones sparse the ground then read smooth as a snowfield, where the
+  SORA-Q photograph of SLIM shows cloddy regolith in the foreground and a
+  smooth slope behind, so the fine procedural octave was steepened as its
+  waves shrink (level 22, 50 cm waves standing about 4 cm proud; level 24,
+  about 1 cm over 12 cm) with more ridge in it, and the colour grain
+  strengthened (0.45 to 0.80 in steps). The SLIM pad blend returns a share
+  of that roughness inside the clearing, scaled to a quarter under the
+  lander so it neither floats nor sinks. That tuning is itself not yet seen; it was
   worked out from the map's numbers, the coverage arithmetic and the tone
   curve.
 

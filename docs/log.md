@@ -3,6 +3,37 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-24: Regolith roughness, so the ground is not a snowfield
+
+The stones at Apollo coverage left a new fault: the ground smooth as
+snow, where the SORA-Q photograph of SLIM shows cloddy regolith in the
+foreground, centimetre to decimetre lumps and small rocks, and a smooth
+slope behind. The fine octave was too gentle: steepness 0.020 to 0.055
+at every level from 14 on, an amplitude of a sixth of a cell over waves
+eight cells long, about a centimetre over half a metre at level 22. It
+now grows as the waves shrink: 0.025 to 0.065 at levels 14 to 17, 0.045
+to 0.090 at 18 to 21, 0.070 to 0.130 from 22, with the ridge share up
+from half the rockiness to 0.35 plus 0.45 of it at the fine levels, so
+lumps have edges. At level 22 that is about 4 cm proud over 50 cm
+waves, at level 24 about 1 cm over 12 cm, a few centimetres of relief
+in all at eye height; coarser levels barely move, so hills and orbit
+keep their shape and the roughness leaves with distance through the
+levels. Colour grain 0.60 to 0.80. The SLIM pad blend to a plane was
+erasing the detail inside the clearing, so it returns a share of
+roughness there: 25 cm lumps 2 cm proud and 6 cm ones of 5 mm, the
+same waves at every fine level, scaled to a quarter within the
+lander's footprint so it neither floats nor sinks, and only the share
+the pad took, so nothing doubles outside the disc. Stones unchanged.
+
+Measured here: npm run build green. Not measured: the look on a real
+card. Manual test: press Y and look at the ground round SLIM, then walk
+at eye height over ordinary ground and look down. It should be cloddy
+powder with small lumps catching the light, the slope behind smoother,
+and from a few hundred metres up the roughness should be gone.
+Failure signs: ground like ploughed earth or a pebble bed again
+(steepness too high), sparkle or noise in the colour (grain too high),
+SLIM floating or sunk in its clearing (pad share wrong), or shadow
+acne in patches at eye height.
 ## 2026-12-24: Stones cut to Apollo coverage
 
 SLIM stands on its pad in the sun now, and past the pad the ground is

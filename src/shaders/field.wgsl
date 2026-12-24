@@ -140,7 +140,20 @@ fn steepness(level: u32, relief: f32, rock: f32, high: f32) -> vec2f {
     // Moon: measured elevation (moon.wgsl, refine.wgsl) carries the terrain down to
     // level 10; the procedural octave is only regolith detail below that.
     if (level <= 10u) { return vec2f(0.0015, 0.0); }
-    if (level >= 14u) { return vec2f(mix(0.020, 0.055, rock), 0.5 * rock); }
+    // Moon: regolith is cloddy at centimetre to decimetre scale (the
+    // SORA-Q photograph of SLIM is the reference: lumps and small rocks
+    // in the foreground, a smooth slope behind). The Earth values here
+    // (0.020 to 0.055 at every fine level) left the ground smooth as a
+    // snowfield once the stones were cut to Apollo coverage. Steepness
+    // now grows as the waves shrink: at level 22 (6 cm cells, 50 cm
+    // waves) the octave stands about 4 cm proud, at level 24 about
+    // 1 cm over 12 cm waves, and the ridge share rises so the lumps
+    // have edges rather than reading as dunes. Coarser levels move
+    // little, so hills and the orbit view keep their shape, and the
+    // detail still vanishes with distance through the levels.
+    if (level >= 22u) { return vec2f(mix(0.070, 0.130, rock), 0.35 + 0.45 * rock); }
+    if (level >= 18u) { return vec2f(mix(0.045, 0.090, rock), 0.30 + 0.45 * rock); }
+    if (level >= 14u) { return vec2f(mix(0.025, 0.065, rock), 0.25 + 0.45 * rock); }
     let e = f32(level);
     if (level <= 3u) { return vec2f(0.0015, 0.0); }
     let wild = select(clamp((high - 100.0) / 1900.0, 0.25, 1.5), 1.0, level < 7u);
@@ -422,7 +435,10 @@ fn ground_colour(s: Place, n: vec3f, k: u32) -> vec3f {
     let grain = s.grain[k];
     let level = dot(n, s.up);
     let slope = mix(0.82, 1.0, smoothstep(0.35, 0.9, level));
-    return clamp(s.albedo * slope * (1.0 + 0.45 * grain), vec3f(0.0), vec3f(1.0));
+    // The grain carries the texture at your feet now that the stones are sparse:
+    // regolith is powder, but it is not featureless, and its tone shifts over
+    // centimetres where small impacts have stirred it.
+    return clamp(s.albedo * slope * (1.0 + 0.80 * grain), vec3f(0.0), vec3f(1.0));
 }
 
 fn spline(t: f32) -> vec4f {

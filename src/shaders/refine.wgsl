@@ -213,6 +213,22 @@ fn row_of(list: u32, job: Job, origin: vec3i, first: u32, row: u32, busy: bool, 
                 let pad = 1.0 - smoothstep(gone * 10.0 / 24.0, gone, flat);
                 if (pad > 0.0) {
                     line[first + x] = mix(line[first + x], rise / cell, pad);
+                    // The blend to a plane erases the regolith detail the
+                    // octave put there, and the real site is cloddy right
+                    // up to the lander (the SORA-Q photograph). Put a
+                    // little back: lumps of about 25 cm standing 2 cm
+                    // proud and 6 cm ones of 5 mm, the same waves at
+                    // every fine level so neighbours agree, scaled down
+                    // to a quarter within the lander's footprint so it
+                    // neither floats nor sinks. Only the share the pad
+                    // took is returned, so outside the disc nothing
+                    // doubles.
+                    if (job.level >= 20u) {
+                        let spot = Spot(at, vec3f(0.0));
+                        let clod = 0.020 * noise_in(spot, 6u, 401u) + 0.005 * noise_in(spot, 4u, 402u);
+                        let near = mix(0.25, 1.0, smoothstep(2.5, 4.0, flat));
+                        line[first + x] += pad * near * clod / cell;
+                    }
                 }
                 if (job.level >= 17u) {
                     let d = slim_at(at).x / cell;
