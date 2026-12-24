@@ -3,6 +3,13 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-24: The start looks at the horizon
+
+Back to the start put the eye 15 km over Copernicus looking along an
+arbitrary offset, which in this fork faced deep space. It now looks east
+along the surface, dipping a little below the horizon, so ground and sky
+share the frame while the eye settles to walking height.
+
 ## 2026-12-24: Regolith roughness, so the ground is not a snowfield
 
 The stones at Apollo coverage left a new fault: the ground smooth as

@@ -119,7 +119,17 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
     const at = (away: number): Vec3 => [PLACE[0] / length * away, PLACE[1] / length * away, PLACE[2] / length * away];
     const home = (): void => {
         const eye = at(RADIUS + 15000);
-        camera.look(eye, [eye[0] + 30, eye[1] + 8, eye[2] + 20]);
+        // Look along the horizon, a little below it, so the start frames
+        // ground and sky rather than deep space: east along the surface,
+        // dipping 0.18 of the run. At 15 km up the horizon itself dips
+        // about 7 degrees, so this keeps it in the upper frame while the
+        // eye settles down to walking height.
+        const up: Vec3 = [PLACE[0] / length, PLACE[1] / length, PLACE[2] / length];
+        const east: Vec3 = [up[2], 0, -up[0]];
+        const run = Math.hypot(...east);
+        const toward: Vec3 = [0, 1, 2].map((k) =>
+            eye[k]! + (east[k]! / run - up[k]! * 0.18) * 1000) as Vec3;
+        camera.look(eye, toward);
         walk(true);
         landing = true;
         stood = still = height = 0;
