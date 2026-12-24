@@ -3,6 +3,43 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-24: SLIM on video, ground for seconds, then black again
+
+Fourth visit, on video, after the BELIEVE bound and the hold with no
+clock: loading, black with the sun's glow as the leap lands, stony
+ground low in the frame for a few seconds, then the view clips
+through the ground plane and all is black inside the terrain. The
+mode is flying (`walk(false)` in the leap) and there is no gravity,
+so the only hand on the eye is `stand`'s push out of rock, and the
+hold must have ended for it to act. It ended the way it was written
+to: a coarse answer sounded plausible for a frame, open air at the
+eye and ground below it, and the next answer put the eye a few
+metres inside rock again, inside the 8 m BELIEVE bound, so the
+rate-limited push resumed out along the coarse slope, which at this
+site leads into the drawn ground. Believing nothing had a second
+hole: with a claim too deep to believe, the guide had no floor at
+all, so a downward wish flew into the drawn ground unbent.
+
+The hold no longer listens to the probes. The eye is pinned to the
+viewpoint it was given, in open air by construction, and only the
+visitor ends it, by asking to move; `guide` sees the wish and lets
+go, while looking round, the wheel and the sun drag keep the hold.
+The viewpoint is remembered afterwards: within 60 m of it the push
+may not take the eye below the height it was put at, and a walker
+is not lowered to ground claimed far below there. Ground claimed
+more than 8 m above the eye is disbelieved like a deep probe. And
+while a claim too deep to believe stands at the eye, the guide
+lets it fly level or up but not down into unknown ground.
+
+Measured here: npm run build green. Not measured: the look on a real
+card. Manual test: press Y and wait a minute, dragging to look
+round. The eye should not move at all and nothing should go black;
+SLIM should stand in the middle of the frame. Then W to fly off,
+Space to rise, S to come back, F to walk. Failure is the eye moving
+before a movement key is touched, which would put the fault outside
+the walker, or refusing to move after one, which would say the hold
+is not letting go.
+
 ## 2026-12-24: SLIM for a moment, then black
 
 Third visit: the lander showed, then the picture went pitch black.

@@ -84,6 +84,8 @@ export class Walker {
     private rested = 0;
     /** Not trusting the probes yet after a leap to a chosen viewpoint: see `hold`. */
     private held = false;
+    /** The viewpoint `hold` was given, kept after the hold ends as a height the push may not go below near it. */
+    private anchor: Vec3 | null = null;
 
     /** All of it, once a frame, after the camera has moved. Tells the renderer where the eye goes next. */
     step(camera: Camera, renderer: Renderer, seconds: number): void {
@@ -137,6 +139,7 @@ export class Walker {
 
     forget(): void {
         this.held = false;
+        this.anchor = null;
         this.known = false;
         this.heights = null;
         this.answered = false;
@@ -150,14 +153,23 @@ export class Walker {
      * they put the eye 114 m inside rock that was not there, and `stand` threw it that far up in a frame.
      * A timed reprieve was not enough: when it ran out the probes still disagreed, and the rate-limited
      * push, out along the coarse field's slope, walked the eye into the drawn ground and the picture went
-     * black. So there is no clock. Until the probes themselves say the eye is in open air with ground
-     * below it, they may report but not push or lift it; the viewpoint was chosen to be in open air, and
-     * the coarse field is the thing in error. Flying away still works: the guide and halt go by the same
-     * probes, but a claim deeper than BELIEVE is not believed at all (see `rock`), so nothing bends the
-     * way out, and wherever the eye ends up, plausible probes end the hold.
+     * black. Nor was ending the hold when the probes sounded plausible: a coarse answer can sound
+     * plausible for a frame, open air at the eye and ground below it, and the next answer puts the eye
+     * a few metres inside rock again, inside the BELIEVE bound, and the push resumes along the coarse
+     * slope until the eye clips through the drawn ground. That is the third visit on video: ground for
+     * a few seconds, then black.
+     *
+     * So the probes do not end the hold at all. The eye is pinned to the viewpoint it was given, which
+     * was chosen to be in open air, and only the visitor ends it, by asking to move: `guide` sees the
+     * wish and lets go. Looking round, the wheel and the sun drag move nothing and keep the hold. The
+     * viewpoint is remembered after that, too: near it, the push out of rock may not take the eye below
+     * the height it was put at, since that height is known open air and the field there is the thing in
+     * error. A claim deeper than BELIEVE is still not believed at all (see `rock`), and while such a
+     * claim stands the guide lets the eye fly level or up but not down into ground it knows nothing of.
      */
-    hold(): void {
+    hold(eye: Vec3): void {
         this.held = true;
+        this.anchor = [...eye];
     }
 
     private ask(camera: Camera, t: Travel): Feet {
@@ -233,6 +245,8 @@ export class Walker {
             speed = most;
         }
         if (speed < 1e-4) return v;
+        // Asking to move ends a hold: the visitor takes the eye back from the viewpoint it was pinned to.
+        this.held = false;
         const limits = this.limits(camera, v, speed, 0);
         const along_ = (): void => {
             // Where several planes meet, going round a few times finds the way along all of them.
@@ -252,6 +266,7 @@ export class Walker {
 
     /** The last word, for rock that would be hit within a fifth of a second. No softness here. */
     halt(camera: Camera): void {
+        if (this.held) return;
         const speed = Math.hypot(...camera.motion);
         if (speed < 1e-4) return;
         for (let round = 0; round < 3; round++) {
@@ -270,6 +285,10 @@ export class Walker {
         if (!camera.walking) {
             const far = here ? here.far : t.r > TOP ? t.r - TOP : Infinity;
             if (Number.isFinite(far)) limit(here ? here.out : t.up, (floor - far) / (within > 0 ? within * 0.5 : BRAKE));
+            // No answer at the eye, below the top of the world, means a claim too deep to believe: the
+            // ground there is unknown, so the eye may fly level or up, but not down into it. Believing
+            // nothing must not mean falling through the drawn ground for want of a floor.
+            else if (this.answered) limit(t.up, 0);
         }
         for (const p of this.answered ? this.probes : []) {
             const x = p.at[0] - eye[0], y = p.at[1] - eye[1], z = p.at[2] - eye[2];
@@ -299,15 +318,25 @@ export class Walker {
         const t = travel(camera);
         const here = this.rock(camera.eye);
         this.nearest = here ? here.far : t.r > TOP ? t.r - TOP : this.nearest;
-        const ground = this.ground(camera, t);
+        let ground = this.ground(camera, t);
+        // The rays down can claim ground far above the eye, which is the same coarse error as a probe
+        // deep in rock, and is believed as little: it once would have lifted a walker by the whole claim.
+        if (!Number.isNaN(ground) && t.r - ground < -BELIEVE) ground = NaN;
         if (!Number.isNaN(ground)) this.clearance = t.r - ground;
         else if (t.r > TOP) this.clearance = t.r - TOP;
-        // The hold ends when the probes agree with the viewpoint: open air at the eye, ground below it.
-        // Not before, however long the fine ground takes; the eye was put in open air on purpose.
-        if (this.held && here && here.far > LEAST && this.clearance > 0 && Number.isFinite(this.clearance)) this.held = false;
-        if (this.held) return;
+        // Held: the eye stays at the viewpoint it was given, whatever the probes say, until the visitor
+        // asks to move and `guide` lets go. There is no gravity here and no other hand on the eye, so
+        // pinning it is the whole of keeping it out of the drawn ground while the fine bricks arrive.
+        if (this.held) {
+            if (this.anchor) for (let k = 0; k < 3; k++) camera.eye[k] = this.anchor[k]!;
+            camera.motion.fill(0);
+            return;
+        }
         if (camera.walking) {
             if (Number.isNaN(ground)) return;
+            // Near a held viewpoint, ground claimed far below is the coarse field again: do not lower
+            // the eye to stand on it. Plausible ground, a few metres down, is stood on as usual.
+            if (this.anchor && this.clearance > 20 && Math.hypot(...minus(camera.eye, this.anchor)) < 60) return;
             // Smooth over small bumps when slow. When fast, never more than half a metre of way behind the ground.
             const high = (camera.held.has('KeyC') ? KNEELING : EYE) + floorAt(t.level) - LEAST;
             let lift = (high - this.clearance) * (this.known ? 1 - Math.exp(-seconds * (12 + 2 * t.level)) : 1);
@@ -322,6 +351,13 @@ export class Walker {
             const push = Math.min((LEAST - here.far) * (here.far < 0 ? 1 : 0.3), 0.05 + 4 * seconds);
             for (let k = 0; k < 3; k++) camera.eye[k]! += here.out[k]! * push;
             this.nearest += push;
+            // Near a held viewpoint the push may not take the eye below the height it was put at: that
+            // height is known open air, and out along a coarse slope is how the eye was walked into
+            // the drawn ground. Further away the field is taken at its word again, arches and all.
+            if (this.anchor && Math.hypot(...minus(camera.eye, this.anchor)) < 60) {
+                const r = Math.hypot(...camera.eye), high = Math.hypot(...this.anchor);
+                if (r < high) for (let k = 0; k < 3; k++) camera.eye[k]! *= high / r;
+            }
         }
     }
 

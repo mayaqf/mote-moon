@@ -112,16 +112,23 @@ honestly invisible, which is the point of true scale.
   the stone rule keeps standing stones out of the same disc. The real
   site is a slope; the pad is a small fiction of the size of the
   uncertainty, and the lander sits on it sunk a little, legs splayed.
-  The leap there also holds the walker's probes off until they agree
-  with the viewpoint: answered from coarse bricks, whose smoothed slope
-  lies some 100 m from the drawn ground here, they once threw the eye
-  114 m up in a frame, and a timed reprieve only postponed it, the
-  rate-limited push then walking the eye into the drawn ground until
-  the picture went black. A claim that the eye is more than 8 m inside
-  rock is not believed at all now, wherever it comes from: finer ground
-  can grow round an eye by a boulder's worth, not by a crater slope.
-  The push out of rock stays rate limited for the claims that are
-  believed.
+  The leap there also pins the eye to its viewpoint until the visitor
+  asks to move. The walker's probes, answered from coarse bricks whose
+  smoothed slope lies some 100 m from the drawn ground here, once threw
+  the eye 114 m up in a frame; a timed reprieve only postponed it, and
+  ending the hold when the probes sounded plausible was no better,
+  since a coarse answer can sound plausible for a frame and the next
+  one resumes the rate-limited push along the coarse slope, into the
+  drawn ground, until the picture goes black. So the probes report but
+  do not move the eye at all after the leap; looking round keeps the
+  hold, a movement key ends it, and near the viewpoint the push out of
+  rock may not take the eye below the height it was put at. A claim
+  that the eye is more than 8 m inside rock is not believed at all,
+  wherever it comes from: finer ground can grow round an eye by a
+  boulder's worth, not by a crater slope. While such a claim stands,
+  the eye may fly level or up but not down into ground it knows
+  nothing of. The push out of rock stays rate limited for the claims
+  that are believed.
 - Shape: about 2.7 m wide, 1.7 m thick, 2.4 m tall (JAXA), as a gold-foil
   box with the dark solar panel on its west face, two engine bells on top,
   legs, a dish and a camera box. It is a signed-distance shape unioned
