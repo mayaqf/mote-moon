@@ -3,6 +3,45 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-24: README is for the Moon now
+
+The repo went public as mayaqf/mote-moon with upstream's README still on
+top, banner, Earth pictures and all. Replaced with a short one for this
+fork: what it is, the NASA data, how to run it, how real it is and where
+the detail turns procedural, with credit to mote and mote.gs kept. The
+page itself still calls itself mote.gs in the title and social cards;
+that is the next thing to change if the owner wants it.
+
+## 2026-12-24: stones cut to Apollo levels
+
+The owner asked whether the real Moon has that many stones. It does not:
+the dense field was mote's Earth ground showing through. Apollo photographs
+show mostly fine regolith powder, rocks of a few centimetres and up covering
+a few percent of the ground, more only in fresh ejecta. The arithmetic in
+`stones.wgsl` said the same: a class covers `COVERS` 0.16 of the ground if
+every place is taken, and at `STONE_DENSITY` 0.45 the twelve classes
+together covered about a fifth to a third of it, depending on how rocky the
+place is. Now the density is 0.08, and the small classes (24 and finer,
+under about 9 cm across) are thinned to about a third of that again, so the
+pebbles at your feet go first and an occasional angular boulder stays. The
+model then gives about 3 to 5 percent covered in all, 2 to 3.5 percent of
+it in stones over about 9 cm, with rocky patches above that, which is the
+Apollo range and fair for the Copernicus start. `most_share` follows the
+same per-class density, so it still refuses nothing `stone_share` would
+take. Ground grain rises from 0.45 to 0.60 in `ground_colour`, so the
+powder keeps a centimetre-scale texture with the pebble bed gone; the
+unseen-stone tint in `skin.wgsl` follows the density down by itself.
+
+Measured here: `npm run build` green. Not measured: the look itself; this
+machine has no GPU or Chrome 157.
+
+Manual test for the owner: stand at the start (R) and look down. The ground
+should read as grey powder with scattered stones, a boulder now and then,
+not a pavement; failure is a foreground still crowded with pebbles (density
+still too high, or the small-class thinning too timid), or a smooth
+featureless sheet (grain too weak, or density cut too far). Then O to
+orbit: nothing there should have changed.
+
 ## 2026-12-24: the Moon seen running, and the ground darkened to match
 
 First real frames on the owner's card: black sky and hard sun at the
