@@ -3,6 +3,35 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-24: SLIM for a moment, then black
+
+Third visit: the lander showed, then the picture went pitch black.
+That is the six-second hold running out while the probes still
+answered from coarse bricks. The push out of rock, rate limited to
+about 4 m a second along the coarse field's slope, then walked the
+eye into the drawn ground: inside terrain there is nothing to draw.
+Worse, `soon` believed the same claim and set fine ground being made
+114 m from the eye, which kept the coarse answer alive.
+
+Two changes in walker.ts, both of the form: a claim that deep is not
+rock. A probe that puts a place more than 8 m inside rock is answered
+as no knowledge at all, in `rock` and in the guide's limits alike;
+finer ground can grow round an eye by a boulder's worth, not by a
+crater slope smoothed away. And `hold` has no clock any more: after a
+leap to a chosen viewpoint the probes may report but not push or lift
+the eye until they themselves say it is in open air with ground below
+it, however long the fine ground takes. Flying away still works,
+since unbelievable claims bend nothing, and plausible probes wherever
+the eye ends up end the hold.
+
+Measured here: npm run build green. Not measured: the look on a real
+card. Manual test: press Y and wait half a minute. SLIM should stay
+in view, the readout near 4.5 m, nothing going black; then fly off
+with W and Space and come back, and try F to walk. Failure is the
+picture still blackening after a wait, which would put the fault
+outside the walker, or the eye refusing to leave, which would say the
+hold is bending the way out after all.
+
 ## 2026-12-24: SLIM was there; the eye was thrown 114 m up
 
 Second visit: stones gone, ground smooth, still no lander, and the

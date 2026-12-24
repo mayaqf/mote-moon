@@ -112,12 +112,16 @@ honestly invisible, which is the point of true scale.
   the stone rule keeps standing stones out of the same disc. The real
   site is a slope; the pad is a small fiction of the size of the
   uncertainty, and the lander sits on it sunk a little, legs splayed.
-  The leap there also holds the walker's probes off for a few seconds:
-  answered from coarse bricks, whose smoothed slope lies some 100 m from
-  the drawn ground here, they once threw the eye 114 m up in a frame,
-  lander and pad below the frame. The push out of rock is now rate
-  limited as well, since how far inside the coarse field claims the eye
-  is can be smoothing error, not rock.
+  The leap there also holds the walker's probes off until they agree
+  with the viewpoint: answered from coarse bricks, whose smoothed slope
+  lies some 100 m from the drawn ground here, they once threw the eye
+  114 m up in a frame, and a timed reprieve only postponed it, the
+  rate-limited push then walking the eye into the drawn ground until
+  the picture went black. A claim that the eye is more than 8 m inside
+  rock is not believed at all now, wherever it comes from: finer ground
+  can grow round an eye by a boulder's worth, not by a crater slope.
+  The push out of rock stays rate limited for the claims that are
+  believed.
 - Shape: about 2.7 m wide, 1.7 m thick, 2.4 m tall (JAXA), as a gold-foil
   box with the dark solar panel on its west face, two engine bells on top,
   legs, a dish and a camera box. It is a signed-distance shape unioned

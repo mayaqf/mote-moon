@@ -20,6 +20,7 @@ const SECONDS = 0.8;
 const BRAKE = 0.3;      // seconds: an approach is never faster than would reach the rock in this time
 const STEEP = 0.45;     // ground that leans more than this (cosine) is a wall to a walker
 const TOP = RADIUS + 16000;     // metres from the middle of the world: no ground is higher
+const BELIEVE = 8;      // metres inside rock: deeper than this is not rock round the eye, it is a coarse field in error
 
 const dot = (a: Vec3, b: Vec3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -81,13 +82,12 @@ export class Walker {
     private land = NaN;
     private known = false;
     private rested = 0;
-    /** Seconds left of not trusting the probes after a leap to a chosen viewpoint: see `hold`. */
-    private grace = 0;
+    /** Not trusting the probes yet after a leap to a chosen viewpoint: see `hold`. */
+    private held = false;
 
     /** All of it, once a frame, after the camera has moved. Tells the renderer where the eye goes next. */
     step(camera: Camera, renderer: Renderer, seconds: number): void {
         this.stand(camera, seconds);
-        this.grace = Math.max(0, this.grace - seconds);
         const t = travel(camera);
         renderer.feet = this.ask(camera, t);
         this.hurry(camera, t, seconds);
@@ -136,6 +136,7 @@ export class Walker {
     }
 
     forget(): void {
+        this.held = false;
         this.known = false;
         this.heights = null;
         this.answered = false;
@@ -147,11 +148,16 @@ export class Walker {
      * After a leap to a viewpoint chosen in advance, the first probes answer from coarse bricks, whose
      * smoothed surface can lie a hundred metres from the drawn ground on a crater slope: at SLIM's site
      * they put the eye 114 m inside rock that was not there, and `stand` threw it that far up in a frame.
-     * For a few seconds, while the fine ground is made round the eye, the probes may report but not push,
-     * bend or halt. The viewpoint was chosen to be in open air; the coarse field is the thing in error.
+     * A timed reprieve was not enough: when it ran out the probes still disagreed, and the rate-limited
+     * push, out along the coarse field's slope, walked the eye into the drawn ground and the picture went
+     * black. So there is no clock. Until the probes themselves say the eye is in open air with ground
+     * below it, they may report but not push or lift it; the viewpoint was chosen to be in open air, and
+     * the coarse field is the thing in error. Flying away still works: the guide and halt go by the same
+     * probes, but a claim deeper than BELIEVE is not believed at all (see `rock`), so nothing bends the
+     * way out, and wherever the eye ends up, plausible probes end the hold.
      */
-    hold(seconds = 6): void {
-        this.grace = seconds;
+    hold(): void {
+        this.held = true;
     }
 
     private ask(camera: Camera, t: Travel): Feet {
@@ -173,7 +179,13 @@ export class Walker {
         }
         // Rock near that point is as good as a plane for about as far as it is away.
         if (Math.sqrt(least) > 3 + Math.abs(best.far)) return null;
-        return { far: best.far + dot(best.out, minus(place, best.at)), out: best.out };
+        const far = best.far + dot(best.out, minus(place, best.at));
+        // Ground made finer can grow round an eye by metres, a boulder's worth, but not by tens of metres:
+        // a claim that deep is a coarse field smoothing a slope away, and believing it once threw the eye
+        // 114 m up, and set `soon` making fine ground 114 m from where the eye was, which kept the coarse
+        // answer alive. It says nothing, so it is answered as nothing.
+        if (far < -BELIEVE) return null;
+        return { far, out: best.out };
     }
 
     /** Height of the ground below the eye, from the middle of the world; NaN where the last answer says nothing. */
@@ -220,7 +232,7 @@ export class Walker {
             for (let k = 0; k < 3; k++) v[k]! *= most / speed;
             speed = most;
         }
-        if (speed < 1e-4 || this.grace > 0) return v;
+        if (speed < 1e-4) return v;
         const limits = this.limits(camera, v, speed, 0);
         const along_ = (): void => {
             // Where several planes meet, going round a few times finds the way along all of them.
@@ -241,7 +253,7 @@ export class Walker {
     /** The last word, for rock that would be hit within a fifth of a second. No softness here. */
     halt(camera: Camera): void {
         const speed = Math.hypot(...camera.motion);
-        if (speed < 1e-4 || this.grace > 0) return;
+        if (speed < 1e-4) return;
         for (let round = 0; round < 3; round++) {
             for (const { out, need } of this.limits(camera, camera.motion, speed, 0.2)) press(camera.motion, out, need);
         }
@@ -263,6 +275,8 @@ export class Walker {
             const x = p.at[0] - eye[0], y = p.at[1] - eye[1], z = p.at[2] - eye[2];
             const seconds = (x * v[0] + y * v[1] + z * v[2]) / (speed * speed);
             if (seconds < 0.02 || (camera.walking && seconds > 0.4) || (within > 0 && seconds > within)) continue;
+            // A claim deeper than BELIEVE is a coarse field in error, and what lies behind it is unknown.
+            if (p.far < -BELIEVE) break;
             const against = dot(p.out, v) < 0;
             // As seen from here the rock at that point is a plane this far away.
             const plane = p.far - (p.out[0] * x + p.out[1] * y + p.out[2] * z);
@@ -288,6 +302,10 @@ export class Walker {
         const ground = this.ground(camera, t);
         if (!Number.isNaN(ground)) this.clearance = t.r - ground;
         else if (t.r > TOP) this.clearance = t.r - TOP;
+        // The hold ends when the probes agree with the viewpoint: open air at the eye, ground below it.
+        // Not before, however long the fine ground takes; the eye was put in open air on purpose.
+        if (this.held && here && here.far > LEAST && this.clearance > 0 && Number.isFinite(this.clearance)) this.held = false;
+        if (this.held) return;
         if (camera.walking) {
             if (Number.isNaN(ground)) return;
             // Smooth over small bumps when slow. When fast, never more than half a metre of way behind the ground.
@@ -297,7 +315,7 @@ export class Walker {
             this.known = true;
             for (let k = 0; k < 3; k++) camera.eye[k]! += t.up[k]! * lift;
             this.clearance += lift;
-        } else if (here && here.far < LEAST && this.grace <= 0) {
+        } else if (here && here.far < LEAST) {
             // Ground that becomes finer may grow round the eye. Out the shortest way, gently if it only comes
             // close, and never in one leap: how far inside the coarse field claims the eye is can be a hundred
             // metres of smoothing error, and the fine field that would correct it is still being made.
