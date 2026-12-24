@@ -1,4 +1,4 @@
-//! uses field forest stones skin moon-colour
+//! uses field forest stones slim skin moon-colour
 // WHY: turns a brick's field into splats. Every cell the surface passes through gives one splat, pulled
 // onto the surface. Normal and colour are worked out here, once, and so is the look of the parent at the same
 // spot: a new splat starts out as a piece of its parent and slides from there to itself.

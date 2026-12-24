@@ -1,4 +1,4 @@
-//! uses field forest stones moon-elev
+//! uses field forest stones moon-elev slim
 // WHY: makes a brick's field from its parent's. Cubic B-spline refinement is exact: without the detail
 // the child holds the very same surface, which is why no seam or step can open between two levels.
 //
@@ -165,6 +165,22 @@ fn row_of(list: u32, job: Job, origin: vec3i, first: u32, row: u32, busy: bool, 
                 let off = i - s.at;
                 let most = stone_within(s.bound, value);
                 if (most > 0.0 && dot(off, off) < most * most) { line[first + x] = min(value, stone_at(s, i).w); }
+            }
+        }
+    }
+    // SLIM stands in the field from level 17 (2 m cells) on, unioned like a
+    // swallowed stone. Coarser bricks never hold it, so it slides in with
+    // the detail as the eye comes down, and from orbit it is honestly
+    // absent. Only bricks near the site pay for the asking.
+    if (job.level >= 17u) {
+        let steps = 1 << (ROOT_BITS - 4u - job.level);
+        let middle = origin + 8 * steps - SLIM_AT;
+        let reach = 14.0 * cell_size(job.level) + 4.0;
+        if (dot(vec3f(middle), vec3f(middle)) * STEP * STEP < reach * reach) {
+            for (var x = 0u; x < SIDE; x++) {
+                let at = origin + (vec3i(vec3u(x, yz)) - 1) * steps;
+                let d = slim_at(at).x / cell_size(job.level);
+                if (d < line[first + x]) { line[first + x] = d; }
             }
         }
     }

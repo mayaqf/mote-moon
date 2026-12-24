@@ -63,7 +63,7 @@ fn skin(list: u32, some: vec2u, ground: Lie, q: vec3f, n: vec3f, drawn: u32, on:
     // Which stone is this? One with a shape of its own is known. Those the ground has swallowed are asked
     // whether they lie close by and face the same way. A large one says so of all that stands on it, so the
     // smaller stone always goes over the larger: else a rock on a boulder would take on the boulder's colour.
-    if (on >= 0) { return paint(r, list, on, 1.0, ground); }
+    if (on >= 0) { return slim_paint(list, q, paint(r, list, on, 1.0, ground)); }
     var over = vec2i(-1);       // the smallest that says yes, and the next
     var weight = vec2f(0.0);
     var size = vec2u(0u);
@@ -94,7 +94,26 @@ fn skin(list: u32, some: vec2u, ground: Lie, q: vec3f, n: vec3f, drawn: u32, on:
     }
     if (over.y >= 0) { r = paint(r, list, over.y, weight.y, ground); }
     if (over.x >= 0) { r = paint(r, list, over.x, weight.x, ground); }
-    return r;
+    return slim_paint(list, q, r);
+}
+
+// SLIM's own colours, where a splat lies on the lander rather than the
+// ground: gold foil, the dark blue panel, bare metal. Asked by place, so
+// the exact view and the splats agree. q is in cells of the brick.
+fn slim_paint(list: u32, q: vec3f, under: Skin) -> Skin {
+    let job = lists[list].job;
+    if (job.level < 17u) { return under; }
+    let steps = f32(1 << (ROOT_BITS - 4u - job.level));
+    let at = corner_of(job.at, job.level) - SLIM_AT + vec3i(q * steps);
+    if (dot(vec3f(at), vec3f(at)) * STEP * STEP > 36.0) { return under; }
+    let shape = slim_at(at + SLIM_AT);
+    let w = 1.0 - smoothstep(0.02, 0.30, shape.x / cell_size(job.level));
+    if (w <= 0.0) { return under; }
+    var colour = vec3f(0.55, 0.34, 0.10);       // gold foil, linear
+    var rough = 0.45;
+    if (shape.y == 1.0) { colour = vec3f(0.015, 0.030, 0.090); rough = 0.25; }
+    if (shape.y == 2.0) { colour = vec3f(0.32, 0.33, 0.34); rough = 0.40; }
+    return Skin(mix(under.colour, colour, w), mix(under.rough, rough, w));
 }
 
 fn paint(under: Skin, list: u32, which: i32, weight: f32, ground: Lie) -> Skin {

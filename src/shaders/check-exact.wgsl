@@ -1,4 +1,4 @@
-//! uses field forest stones skin light march moon-colour
+//! uses field forest stones slim skin light march moon-colour
 // WHY: for `npm run check` only, never for the screen: a picture of the ground worked out another way, one
 // ray a pixel, so the checks can tell whether the splats leave holes or put anything in the wrong place.
 

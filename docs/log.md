@@ -3,6 +3,45 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-24: SLIM stands where it landed
+
+The owner asked whether SLIM could be placed. It could, the way stones
+are placed: a signed-distance shape unioned into the density field, so
+light, shadow, charts and the walker's feet need no new path. A separate
+splat scene like the marbles was the other road, but the renderer holds
+one scene, and merging pages into the ground's store would have touched
+choose, cut and the hull for one 2.7 m object. In the field it is ground
+that happens to be gold.
+
+Place 13.3160 S, 25.2510 E by Shioli crater, the LRO team's estimate as
+published by JAXA. The LOLA grid there says -1019 m against LRO's
+-912 m: the 1.9 km grid smooths the slope, so the lander sits on the
+ground as drawn, sunk a little. Shape from JAXA's dimensions, about
+2.7 x 1.7 x 2.4 m: gold box, dark panel west, engine bells up, legs
+splayed, dish and camera box for the silhouette. Attitude approximates
+the published final state, almost vertical, engines up, panel west,
+nose down, as a 14 degree lean; the exact lean is not published to the
+degree and the SORA-Q photograph is the judge. The union starts at
+level 17 (2 m cells), so it slides in with the detail and is absent
+from orbit, as a real 2.7 m object should be. Colour is asked by place
+in skin.wgsl, so the exact view agrees. Y, or the panel button, flies
+the eye to 14 m west of it in local morning light; without that nobody
+would ever find it.
+
+Measured here: npm run build green; refine and check-exact with the new
+file parse under wgsl_reflect, emit trips that parser only on the
+pre-existing vec3f(vec3u) line, past the new code; the shape's extent
+checked numerically (body 2.7 wide, 2.4 tall, legs to 3.2 across). Not
+measured: the look on a real card, whether it floats or sinks against
+the procedural ground at the site, and its shadow.
+
+Manual test for the owner: press Y. SLIM should stand 14 m ahead, panel
+facing you, gold sides, bells on top, leaning a little, feet in the
+regolith. Failure is a grey rock (the paint missed), a floating or
+buried box (the ground there is not where the grid says), or nothing at
+all (the union never fired; check the console). Then walk round it (F)
+and compare with the SORA-Q photograph.
+
 ## 2026-12-24: resolution up, colour 8k and the full elevation grid
 
 The owner chose resolution over more stone tuning. Colour is now the 8k

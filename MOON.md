@@ -89,7 +89,40 @@ as JPEG quality 92.
 - `src/check/again.ts`, `src/check/check.ts` — the checks' refine and exact
   passes bind the same textures.
 - `src/world/day.ts` — axial tilt 1.5 degrees. `src/main.ts` — start above
-  Copernicus. `index.html` — data credit on the start screen.
+  Copernicus, and a "Go to SLIM" control (Y). `index.html` — data credit
+  on the start screen.
+- `src/shaders/slim.wgsl` — new. SLIM as a signed-distance shape at its
+  landing site, unioned into the field in `refine.wgsl` and painted in
+  `skin.wgsl`. See the SLIM section above.
+
+## SLIM
+
+JAXA's SLIM lander stands where it landed, at true scale. Press Y (or the
+"Go to SLIM" panel button) to fly to it; from orbit a 2.7 m lander is
+honestly invisible, which is the point of true scale.
+
+- Place: 13.3160 S, 25.2510 E by Shioli crater, the landing site estimated
+  by the NASA LRO team and published by JAXA. It sits on the drawn ground:
+  the LOLA grid value there is -1019 m, where LRO puts the lander at
+  -912 m; the grid is 1.9 km/px and smooths the crater slope away, so the
+  lander follows the ground as drawn, sunk a little, legs splayed.
+- Shape: about 2.7 m wide, 1.7 m thick, 2.4 m tall (JAXA), as a gold-foil
+  box with the dark solar panel on its west face, two engine bells on top,
+  legs, a dish and a camera box. It is a signed-distance shape unioned
+  into the density field from level 17 (2 m cells) on, like a swallowed
+  stone, so light, shadow and the walker's feet treat it as ground.
+- Attitude: an approximation of the published final state, almost
+  vertical with the main engines up and the solar panel facing west, nose
+  down after the two-step landing went over too far. Here that is a
+  14 degree lean with the panel west. The exact lean and heading are not
+  published to the degree, and the LEV-2 SORA-Q photograph is the ground
+  truth this is judged against, not matched to.
+- Sources: JAXA SLIM project page
+  (https://www.isas.jaxa.jp/missions/spacecraft/past/slim.html), JAXA
+  landing results briefing of 2024-01-25
+  (https://www.jaxa.jp/projects/files/youtube/ml_slim_lev1_lev2/jaxa_doc01_20240125-a.pdf),
+  and the SLIM project review briefing of 2024-12-26 for dimensions and
+  the LRO site estimate.
 
 ## Limits, honestly
 

@@ -130,6 +130,25 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
         walker.forget();
         camera.look(at(RADIUS * 2.9), [0, 0, 0]);
     };
+    // SLIM, where it landed (13.3160 S, 25.2510 E; see slim.wgsl). At true
+    // scale it is invisible until the eye is metres away, so this puts the
+    // eye 14 m off, west of it where the solar panel faces, in local
+    // morning light. The elevation is the LOLA grid value at the site.
+    const slim = (): void => {
+        const lat = -13.3160 * Math.PI / 180;
+        const lon = 25.2510 * Math.PI / 180;
+        const up: Vec3 = [Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon)];
+        const east: Vec3 = [-Math.sin(lon), 0, -Math.cos(lon)];
+        const north: Vec3 = [-Math.sin(lat) * Math.cos(lon), Math.cos(lat), Math.sin(lat) * Math.sin(lon)];
+        const ground = RADIUS - 1019;
+        const place = (e: number, n: number, h: number): Vec3 => [0, 1, 2].map((k) =>
+            up[k]! * (ground + h) + east[k]! * e + north[k]! * n) as Vec3;
+        walk(false);
+        walker.forget();
+        camera.speed = 3;
+        at_(9.0);
+        camera.look(place(-12, -7, 3.5), place(0, 0, 1.2));
+    };
     home();
     // Paces the making of ground: see governor.ts. `mote.govern(false)` lets it rest, to see what it does.
     const governor = new Governor(MOST_FAMILIES);
@@ -157,10 +176,11 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
             { label: 'Blend splats', key: 'J', state: () => look.filter, act: () => { look.filter = !look.filter; } },
             { label: 'Walk', key: 'F', state: () => camera.walking, act: () => walk(!camera.walking) },
             { label: 'Go to orbit', key: 'O', act: orbit },
+            { label: 'Go to SLIM', key: 'Y', act: slim },
         ],
         levers: {
             time: (hours?: number) => { if (hours !== undefined) at_(hours); return day.hours; },
-            ground: scene, walker, governor,
+            ground: scene, walker, governor, slim,
             govern: (on?: boolean) => { governed = on ?? governed; return governed; },
             making: (ms?: number) => { if (ms !== undefined && ms >= 0) governor.seenMs = ms; return governor.seenMs; },
             // A new size of store means a new store: the page starts again with it.

@@ -11,7 +11,8 @@ Hapke-normalized LROC WAC mosaic, both from the
 [CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/) (SVS 4720).
 There is no atmosphere: black sky, hard sunlight, shadows with nothing to
 fill them. You start above Copernicus crater (9.6N, 20.1W) in afternoon
-light.
+light. JAXA's SLIM lander stands at its landing site by Shioli crater at
+true scale; press Y to fly to it.
 
 > Needs desktop Chrome or Edge 157 or newer and a strong WebGPU card
 > (several GB of VRAM). Firefox, Safari and phones cannot run mote yet.
