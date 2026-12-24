@@ -3,6 +3,41 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-24: SLIM still black with the eye pinned; instruments
+
+Fifth visit: unchanged, ground for a few seconds, then black, with
+the eye pinned to the viewpoint until a movement key. Reading the
+path again: `camera.step` runs before `walker.step` each frame and
+calls `guide` with the drive, but the leap zeroes drive and motion
+in `look`, and `guide` returns before letting go of the hold for a
+wish under 0.0001 m/s, so with no movement key held the pin engages
+and `stand` puts the eye back on the viewpoint and zeroes its motion
+before anything is drawn. Nothing else has a hand on the eye: the
+landing logic is off after the leap, the governor paces ground
+making only. And ground making round the eye does not stall on the
+probe's claim: `soon` is the eye itself while it stands still (the
+deep claim is answered as no knowledge, so `soon` is not pushed out
+along it), and `deep` bottoms at 0.1, which only shrinks the bubble
+in `choose` to its 10 m floor. So either the hold is being ended by
+a wish nobody meant (a movement key still held through the leap
+rebuilds the drive at once), or the eye stays and the drawn ground
+rises over it as finer bricks slide in, or the bricks round the eye
+stop being drawn. Guessing a fifth time would be waste; the panel
+now says which. Three rows, while this is chased: eye height over
+the reference radius (-1014.5 m at the viewpoint), hold on or off
+with the wish that ended it and the nearest probe's raw claim before
+BELIEVE disbelieves it, and drift from the viewpoint. Bricks and
+splats drawn were already there.
+
+Measured here: npm run build green. Not measured: the look on a real
+card. Manual test: press Y, touch nothing, wait for black, screenshot
+the panel. Hold on, drift 0.00 m and -1014.5 m with a black picture
+means the eye never moved and the ground or the drawing did it, and
+the bricks and splats rows then say whether anything was drawn at
+all. Hold off with a wish recorded means a movement key ended it.
+Drift growing while hold reads on would contradict the code as read
+and send the chase elsewhere entirely.
+
 ## 2026-12-24: SLIM on video, ground for seconds, then black again
 
 Fourth visit, on video, after the BELIEVE bound and the hold with no

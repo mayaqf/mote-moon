@@ -84,6 +84,14 @@ export class Walker {
     private rested = 0;
     /** Not trusting the probes yet after a leap to a chosen viewpoint: see `hold`. */
     private held = false;
+    /** For the panel, while SLIM's black picture is chased: is the eye pinned, what does the nearest
+     *  probe claim raw (before BELIEVE disbelieves it), how far has the eye drifted from the viewpoint
+     *  it was pinned to, and what wish ended the hold. A screenshot of these four says whether the eye
+     *  moved, the ground rose, or neither. */
+    holding = false;
+    probeFar = NaN;
+    drift = NaN;
+    released = NaN;
     /** The viewpoint `hold` was given, kept after the hold ends as a height the push may not go below near it. */
     private anchor: Vec3 | null = null;
 
@@ -139,6 +147,8 @@ export class Walker {
 
     forget(): void {
         this.held = false;
+        this.holding = false;
+        this.probeFar = this.drift = this.released = NaN;
         this.anchor = null;
         this.known = false;
         this.heights = null;
@@ -169,6 +179,8 @@ export class Walker {
      */
     hold(eye: Vec3): void {
         this.held = true;
+        this.holding = true;
+        this.released = NaN;
         this.anchor = [...eye];
     }
 
@@ -246,7 +258,9 @@ export class Walker {
         }
         if (speed < 1e-4) return v;
         // Asking to move ends a hold: the visitor takes the eye back from the viewpoint it was pinned to.
+        if (this.held) this.released = speed;
         this.held = false;
+        this.holding = false;
         const limits = this.limits(camera, v, speed, 0);
         const along_ = (): void => {
             // Where several planes meet, going round a few times finds the way along all of them.
@@ -316,6 +330,11 @@ export class Walker {
     /** After the motion: sets a walker's eye above the ground, or pushes a flier's out of the rock. */
     private stand(camera: Camera, seconds: number): void {
         const t = travel(camera);
+        if (this.answered) {
+            const p = this.probes[0]!;
+            this.probeFar = p.far + dot(p.out, minus(camera.eye, p.at));
+        }
+        this.drift = this.anchor ? Math.hypot(...minus(camera.eye, this.anchor)) : NaN;
         const here = this.rock(camera.eye);
         this.nearest = here ? here.far : t.r > TOP ? t.r - TOP : this.nearest;
         let ground = this.ground(camera, t);

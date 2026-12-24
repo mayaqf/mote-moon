@@ -231,6 +231,12 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
             panel.refresh();
             panel.row('Sun above the horizon', `${sunHeight(look.sun, camera.eye).toFixed(1)}\u00b0`);
             panel.row('Above the ground', Number.isFinite(walker.clearance) ? `${walker.clearance < 10 ? walker.clearance.toFixed(1) : count(Math.round(walker.clearance))} m` : '');
+            // While SLIM's black picture is chased: at the viewpoint these read -1014.5 m, on, and 0.00 m,
+            // whatever the probes claim. If they still do when the picture is black, the eye never moved
+            // and the ground or the drawing is at fault, not the walker.
+            panel.row('Eye height over R', `${(Math.hypot(...camera.eye) - RADIUS).toFixed(1)} m`);
+            panel.row('Hold, probe far', `${walker.holding ? 'on' : 'off'}${Number.isNaN(walker.released) ? '' : ` (wish ${walker.released.toFixed(2)} m/s)`}, ${Number.isNaN(walker.probeFar) ? 'no answer' : `${walker.probeFar.toFixed(1)} m`}`);
+            panel.row('Drift from viewpoint', Number.isNaN(walker.drift) ? '' : `${walker.drift.toFixed(2)} m`);
         },
     };
 }
