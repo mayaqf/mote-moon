@@ -1,6 +1,8 @@
 # mote-moon
 
-![Orbit to the regolith, and SLIM at sunset](assets/media/mote-moon-demo.mp4)
+[![SLIM at sunset](assets/media/mote-moon-demo.jpg)](assets/media/mote-moon-demo.mp4)
+
+*Orbit to the regolith, and SLIM at sunset: click the picture for the video.*
 
 The real Moon, drawn by [mote](https://github.com/3merillon/mote): a WebGPU
 engine that makes whole worlds as Gaussian splats straight from a density
