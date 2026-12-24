@@ -4,7 +4,7 @@ https://github.com/user-attachments/assets/e3f7330e-610a-4cdf-8031-a9b4ae883a71
 
 # mote-moon
 
-[![SLIM at sunset](assets/media/mote-moon-demo.jpg)](assets/media/mote-moon-demo.mp4)
+[![SLIM at sunset](assets/media/mote-moon-demo.jpg)](https://github.com/user-attachments/assets/e3f7330e-610a-4cdf-8031-a9b4ae883a71)
 
 *Orbit to the regolith, and SLIM at sunset: click the picture for the video.*
 
