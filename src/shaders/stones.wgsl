@@ -18,7 +18,10 @@ const ROOM_    = 80u;           // stones in a list
 const ROOM_FAR = 36u;           // of these, for large ones
 const PERCHED  = 0.15;          // of the stones that would lie on a larger one, this share does
 const COVERS   = 0.16;          // of the ground, if every place of one class is taken
-const STONE_DENSITY = 0.45;     // Moon: regolith plains are sparse in rocks beside Earth ground; this share of the places
+const STONE_DENSITY = 0.03;     // Moon: this share of the Earth places. Apollo ground is mostly fine regolith
+                                // powder, with rocks of a few centimetres and up covering a percent or
+                                // two of it; at 0.45 the classes together covered a quarter or more, a
+                                // pavement, and even 0.08 read as a pebble bed past SLIM's pad.
 
 struct Stone {                  // lengths in cells of the brick, measured from its corner
     at    : vec3f,
@@ -112,13 +115,24 @@ fn stone_grounds(rock: f32, sand: f32, snow: f32) -> vec3f {
     let white = smoothstep(0.80, 1.05, snow);
     return vec3f((1.0 - white) * (1.0 - sand) * (1.0 - rock), (1.0 - white) * mix(0.75 * rock, 0.22, sand), white);
 }
+// Moon: both ends are thinned further. The large classes (19 and coarser, over a metre across) keep about a
+// third of their share, rising to the whole share at class 23: boulders are ejecta, not furniture, and a
+// metre rock every few metres is what made the ground read as a pebble bed. The small classes (24 and
+// finer, under about 9 cm across) fall to a half, so what an Apollo photograph shows at your feet is powder
+// with scattered stones. By the COVERS arithmetic the classes together cover about 1.2 percent of typical
+// ground, 0.65 of it in stones over 9 cm, and about 1.6 percent where the ground is rocky; patches
+// (stone_patch, up to twice) still make ejecta fields rockier than the plains between.
+fn stone_density(size: u32) -> f32 {
+    let i = f32(size);
+    return STONE_DENSITY * (0.35 + 0.65 * smoothstep(18.5, 22.5, i)) * (1.0 - 0.5 * smoothstep(23.5, 25.5, i));
+}
 fn stone_kinds(size: u32) -> vec3f {
     let i = f32(size);
-    return STONE_DENSITY * smoothstep(14.5, 24.0, i) * vec3f(0.30 * (1.0 - smoothstep(24.5, 27.5, i)), 1.0, 0.35 * (1.0 - smoothstep(19.5, 22.5, i)));
+    return stone_density(size) * smoothstep(14.5, 24.0, i) * vec3f(0.30 * (1.0 - smoothstep(24.5, 27.5, i)), 1.0, 0.35 * (1.0 - smoothstep(19.5, 22.5, i)));
 }
 fn stone_share(size: u32, rock: f32, sand: f32, snow: f32) -> f32 { return dot(stone_kinds(size), stone_grounds(rock, sand, snow)); }
 // No kind of ground has more of them than this. A thousandth is added for rounding: what this refuses, `stone_share` would.
-fn most_share(size: u32) -> f32 { return STONE_DENSITY * 0.75075 * smoothstep(14.5, 24.0, f32(size)); }
+fn most_share(size: u32) -> f32 { return stone_density(size) * 0.75075 * smoothstep(14.5, 24.0, f32(size)); }
 // Stones lie in patches.
 const PATCH_BITS = ROOT_BITS + 2u;
 fn patch_of(n: f32) -> f32 { return clamp(1.0 + 1.6 * n, 0.0, 2.0); }

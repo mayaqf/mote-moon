@@ -3,6 +3,39 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-24: Stones cut to Apollo coverage
+
+SLIM stands on its pad in the sun now, and past the pad the ground is
+still a pebble bed: rounded stones shoulder to shoulder where Apollo
+photographs show fine regolith powder, sparse angular rocks, most of
+them under 10 cm, covering a percent or two. So the stones are cut a
+third time. STONE_DENSITY 0.08 to 0.03 of the Earth share, and
+stone_density now thins both ends: the large classes (19 and coarser,
+over a metre across) keep about a third of their share, rising to the
+whole share at class 23, and the small classes (24 and finer) fall to
+a half instead of a third. By the COVERS arithmetic in stones.wgsl
+(0.16 a class if every place is taken, patch noise averaging one) the
+classes together covered about 3.4 percent of typical ground at 0.08,
+4.7 where rocky, 2.3 of it in stones over 9 cm; at 0.03 with the
+thinning they cover about 1.2 percent, 1.6 where rocky, 0.65 over
+9 cm, with the patch noise still doubling that in places, so ejecta
+ground stays rockier than the plains. Shape and colour follow: power
+2.6 to 4.0 becomes 3.2 to 4.8 (blocky to a near block), thinner and
+broader slabs, more lean, and sunk from half-and-half to mostly buried
+(-0.55 to 0.05 of the radius), so a cap shows rather than a ball.
+Colour is now 0.7 local ground to 0.3 the stone's own grey (was half
+and half), the grey band narrowed, and the unseen stone bed darkens
+the ground by 0.85 instead of 0.75, so stones read by shape and
+shadow, not as dark pebbles on pale soil.
+
+Measured here: npm run build green. Not measured: the look on a real
+card. Manual test: press Y and look past the pad, then walk or fly
+low over ordinary ground away from the site. It should be powder with
+scattered angular rocks, a boulder now and then, rockier in patches.
+Failure signs: ground bare as a billiard table everywhere (too far),
+stones reading as cubes (power too high), or caps so sunk they read
+as bumps in the powder (sunk too deep).
+
 ## 2026-12-24: SLIM in a pit under its own slope; the pad blend goes coarse and wide
 
 Sixth visit, and the instruments settled it: eye height -1014.5 m,

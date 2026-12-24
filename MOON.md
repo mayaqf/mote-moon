@@ -180,16 +180,24 @@ honestly invisible, which is the point of true scale.
   albedo (highland about 0.16, mare about 0.05), orbit exposure opens up by
   2.2 times to compensate, stones are blockier, less flattened, and tinted
   half by the local ground. Stone density was then cut again, from 0.45 to
-  `STONE_DENSITY` 0.08 of the Earth share, with the small classes (under
-  about 9 cm) thinned to about a third of that: by the coverage arithmetic
-  in `stones.wgsl` (`COVERS` 0.16 a class if every place is taken) the
-  classes together covered a quarter or more of the ground at 0.45, where
-  Apollo photographs show powder with rocks covering a few percent. At 0.08
-  the model gives about 3 to 5 percent in all, 2 to 3.5 percent of it in
-  stones over about 9 cm, more in rocky patches. Ground grain was
-  strengthened a little (0.45 to 0.60) so the powder keeps its texture with
-  the pebbles gone. That tuning is itself not yet seen; it was worked out
-  from the map's numbers, the coverage arithmetic and the tone curve.
+  `STONE_DENSITY` 0.08 of the Earth share, and after SLIM was seen standing
+  on its pad with a pebble bed beyond it, cut a third time to 0.03, with
+  both ends thinned further: the large classes (over about a metre) keep
+  about a third of their share and the small ones (under about 9 cm) a
+  half. By the coverage arithmetic in `stones.wgsl` (`COVERS` 0.16 a class
+  if every place is taken) the classes together covered a quarter or more
+  of the ground at 0.45 and about 3.4 percent at 0.08 (4.7 where rocky),
+  where Apollo photographs show powder with rocks covering a percent or
+  two. At 0.03 with the thinning the model gives about 1.2 percent in all,
+  0.65 of it in stones over about 9 cm, about 1.6 percent where the ground
+  is rocky, and up to twice that in the rocky patches the patch noise makes,
+  so ejecta ground stays rockier than the plains. Stones are also blockier
+  (power 3.2 to 4.8), flatter, mostly sunk so a cap shows, and coloured
+  mostly by the local ground, so they read by shape and shadow. Ground
+  grain was strengthened a little (0.45 to 0.60) so the powder keeps its
+  texture with the pebbles gone. That tuning is itself not yet seen; it was
+  worked out from the map's numbers, the coverage arithmetic and the tone
+  curve.
 
 ## Next steps
 

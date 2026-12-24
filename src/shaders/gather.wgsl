@@ -357,9 +357,9 @@ fn stand_at(ground: Below, c: vec3i, size: u32, look: vec3f) -> Stand {
     let r = full * mix(LEAST_R, MOST_R, unit(e) * unit(f));        // more small ones than large
     if (r < 0.5) { return none; }
     let blocky = unit(hash(m + 2u));
-    // Moon: broken rock, not river pebbles. The power starts blockier and
-    // reaches a rounded block, where Earth stones start round.
-    return Stand(q, r, n, mix(2.6, 4.0, blocky * mix(0.6, 1.0, rock)));
+    // Moon: broken rock, not river pebbles. The power starts blocky and
+    // reaches a near block with worn edges, where Earth stones start round.
+    return Stand(q, r, n, mix(3.2, 4.8, blocky * mix(0.6, 1.0, rock)));
 }
 
 // The stone itself, as a brick `times` finer sees it, its place from the corner of its grid cell: all but that and its size follow
@@ -369,17 +369,18 @@ fn stone_of(on: Stand, c: vec3i, size: u32, times: f32) -> Stone {
     let f = hash(hash(hash(hash(hash(corner_hash(c, 700u + size))))));
     let i = hash(f); let j = hash(i); let k = hash(j); let m = hash(k);
     var n = on.n;
-    let thin = mix(0.62, 0.92, unit(i));     // Moon: less flattened than Earth stones
-    let broad = mix(0.68, 0.98, unit(j));
+    let thin = mix(0.50, 0.85, unit(i));     // Moon: flatter, as broken slabs lie
+    let broad = mix(0.55, 1.00, unit(j));
     let side = beside(n);
     n = normalize(n + side * (vec2f(unit(k), unit(m)) - 0.5) * 0.7);
     let frame = beside(n);
     let angle = unit(hash(m)) * 6.2831853;
     let along_ = frame[0] * cos(angle) + frame[1] * sin(angle);
     let across = cross(n, along_);
-    let lean = (unit(hash(m + 1u)) - 0.5) * 0.7;
-    // Half sunk, more or less, and never so high that it would stand out of the bricks above the ground.
-    let sunk = min(mix(-0.25, 0.25, unit(hash(m + 3u))), 1.7 / (r * thin) - 1.0);
+    let lean = (unit(hash(m + 1u)) - 0.5) * 0.9;
+    // Mostly sunk: regolith buries what lies in it, so a stone shows a cap, not a whole ball. Never so
+    // high that it would stand out of the bricks above the ground.
+    let sunk = min(mix(-0.55, 0.05, unit(hash(m + 3u))), 1.7 / (r * thin) - 1.0);
 
     var s : Stone;
     let scale = 1.0 / (r * times);

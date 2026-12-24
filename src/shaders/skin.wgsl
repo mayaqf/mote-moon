@@ -3,7 +3,7 @@
 
 struct Skin { colour : vec3f, rough : f32 }
 
-const STONE_SHADE = 0.75;       // a bed of stones too small to see is this much darker than flat ground: they lean
+const STONE_SHADE = 0.85;       // a bed of stones too small to see is this much darker than flat ground: they lean
 const UNEVEN_SOIL = 0.0020;     // light lost to each level of waves too fine to show
 const UNEVEN_ROCK = 0.0100;
 const UNEVEN_LAND = 0.82;       // the same for hills and mountains, times the square of their steepness
@@ -19,7 +19,7 @@ fn light_lost(drawn: u32, relief: f32, rock: f32) -> f32 {
 fn stone_tint(t: f32) -> vec3f {
     // Moon: a narrow band of greys near the ground's own tone, so a stone
     // reads by its shape and shadow, not by being near black on white soil.
-    let grey = mix(vec3f(0.105, 0.102, 0.098), vec3f(0.215, 0.209, 0.200), t);
+    let grey = mix(vec3f(0.125, 0.122, 0.118), vec3f(0.200, 0.195, 0.188), t);
     return grey * mix(vec3f(1.03, 1.0, 0.97), vec3f(0.97, 1.0, 1.03), fract(t * 7.31));
 }
 
@@ -118,8 +118,9 @@ fn slim_paint(list: u32, q: vec3f, under: Skin) -> Skin {
 
 fn paint(under: Skin, list: u32, which: i32, weight: f32, ground: Lie) -> Skin {
     let tint = lists[list].stones[which].tint;
-    // Half the local ground's tone, half the stone's own, so rocks in a mare
-    // are darker than rocks in the highlands, as they are on the Moon.
-    let own = mix(ground.colour * 1.1, stone_tint(tint), 0.5) * (1.0 + 0.5 * ground.grain);
+    // Mostly the local ground's tone, a little of the stone's own, so rocks
+    // in a mare are darker than rocks in the highlands, as they are on the
+    // Moon, and read by shape and shadow rather than as dark pebbles.
+    let own = mix(ground.colour * 1.05, stone_tint(tint), 0.3) * (1.0 + 0.5 * ground.grain);
     return Skin(mix(under.colour, own, weight), mix(under.rough, 0.94, weight));
 }
