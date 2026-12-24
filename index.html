@@ -3,42 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mote.gs: whole worlds drawn as splats, in WebGPU</title>
-<meta name="description" content="mote.gs is a WebGPU engine that draws whole worlds as Gaussian splats made straight from a density field, with no training, from orbit down to a pebble. Open source, in TypeScript and hand-written WGSL.">
-<link rel="canonical" href="https://mote.gs/">
+<title>mote-moon: the real Moon drawn as splats, in WebGPU</title>
+<meta name="description" content="mote-moon draws the real Moon as Gaussian splats in WebGPU: NASA LOLA elevation and LROC colour in the mote engine, from orbit down to the regolith. Open source, in TypeScript and hand-written WGSL.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06070a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="mote.gs">
-<meta property="og:url" content="https://mote.gs/">
-<meta property="og:title" content="mote.gs: whole worlds drawn as splats">
-<meta property="og:description" content="A WebGPU engine that draws whole worlds as Gaussian splats made straight from a density field, with no training, from orbit down to a pebble.">
-<meta property="og:image" content="https://mote.gs/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A hillside of stones from pebbles to boulders under snowy mountains, drawn by mote.gs from millions of splats">
+<meta property="og:site_name" content="mote-moon">
+<meta property="og:title" content="mote-moon: the real Moon drawn as splats">
+<meta property="og:description" content="The real Moon as Gaussian splats: NASA LOLA elevation and LROC colour in the mote WebGPU engine, from orbit down to the regolith.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:creator" content="@3merillon">
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "mote.gs",
-    "url": "https://mote.gs/",
-    "description": "A WebGPU engine that draws whole worlds as Gaussian splats made straight from a density field, with no training, from orbit down to a pebble.",
+    "name": "mote-moon",
+    "description": "The real Moon as Gaussian splats: NASA LOLA elevation and LROC colour in the mote WebGPU engine, from orbit down to the regolith.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Windows, macOS, Linux, ChromeOS",
     "browserRequirements": "Desktop Chrome or Edge 157 or newer with WebGPU (subgroups, texture-formats-tier1, float32-filterable and 25 KiB of workgroup storage)",
-    "image": "https://mote.gs/og.jpg",
-    "screenshot": "https://mote.gs/og.jpg",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "license": "https://opensource.org/license/mit",
     "author": { "@type": "Person", "name": "3merillon", "url": "https://x.com/3merillon" },
-    "sameAs": ["https://github.com/3merillon/mote"]
+    "sameAs": ["https://github.com/mayaqf/mote-moon"]
 }
 </script>
 <script>
@@ -52,7 +42,7 @@
         root.dataset.ready = 'failed';
         root.classList.add('cannot');
         var why = document.getElementById('why');
-        if (why) { why.textContent = 'This browser could not run mote.gs.'; why.hidden = false; }
+        if (why) { why.textContent = 'This browser could not run mote-moon.'; why.hidden = false; }
     });
 </script>
 <style>
@@ -219,12 +209,12 @@ html:not(.js) #loading, html:not(.js) #panel, html:not(.js) #view { display: non
     </symbol>
 </svg>
 <main>
-    <h1 class="visually-hidden">mote.gs, whole worlds drawn as splats</h1>
-    <canvas id="view" role="img" aria-label="A world in the sun, drawn with millions of splats"></canvas>
+    <h1 class="visually-hidden">mote-moon, the real Moon drawn as splats</h1>
+    <canvas id="view" role="img" aria-label="The Moon in hard sunlight, drawn with millions of splats"></canvas>
 
-    <section id="loading" aria-label="Starting mote.gs">
+    <section id="loading" aria-label="Starting mote-moon">
         <svg class="mark" aria-hidden="true"><use href="#mote-mark"/></svg>
-        <p class="word" aria-hidden="true"><span class="mote">mote</span><span class="gs">.gs</span></p>
+        <p class="word" aria-hidden="true"><span class="mote">mote</span><span class="gs">-moon</span></p>
         <progress id="bar" max="1" value="0" aria-label="Starting"></progress>
         <ol id="steps">
             <li data-step="card" data-state="now">Checking the graphics card<output></output></li>
@@ -238,10 +228,10 @@ html:not(.js) #loading, html:not(.js) #panel, html:not(.js) #view { display: non
     <aside id="panel" aria-label="Readouts and controls" hidden>
         <div class="bar">
             <button id="toggle" type="button" aria-expanded="true" aria-controls="panel-body" title="Hide the panel (H)">
-                <svg class="mark" aria-hidden="true"><use href="#mote-mark"/></svg><span>mote<span class="gs">.gs</span></span>
+                <svg class="mark" aria-hidden="true"><use href="#mote-mark"/></svg><span>mote<span class="gs">-moon</span></span>
             </button>
             <div id="links">
-                <a class="icon" href="https://github.com/3merillon/mote" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub">
+                <a class="icon" href="https://github.com/mayaqf/mote-moon" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub">
                     <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
                 </a>
                 <a class="icon" href="https://x.com/3merillon" target="_blank" rel="noopener" aria-label="3merillon on X" title="@3merillon on X">
@@ -264,16 +254,16 @@ html:not(.js) #loading, html:not(.js) #panel, html:not(.js) #view { display: non
     <section id="about" aria-labelledby="about-title">
         <div>
             <svg class="mark" aria-hidden="true"><use href="#mote-mark"/></svg>
-            <h2 id="about-title" class="word"><span class="mote">mote</span><span class="gs">.gs</span></h2>
-            <p class="lede">A WebGPU engine that draws whole worlds as Gaussian splats made straight from a density field, with no training, from orbit down to a pebble. Open source, in TypeScript and hand-written WGSL.</p>
-            <noscript><p class="why">mote.gs runs in the browser and needs JavaScript. Turn it on to see the world.</p></noscript>
+            <h2 id="about-title" class="word"><span class="mote">mote</span><span class="gs">-moon</span></h2>
+            <p class="lede">The real Moon, drawn as Gaussian splats from NASA elevation and colour data in the mote WebGPU engine, from orbit down to the regolith. Open source, in TypeScript and hand-written WGSL.</p>
+            <noscript><p class="why">mote-moon runs in the browser and needs JavaScript. Turn it on to see the Moon.</p></noscript>
             <p id="why" class="why" hidden></p>
             <p class="note">Needs Chrome or Edge 157 or newer on a desktop computer with a compatible WebGPU graphics card. Firefox, Safari and phones cannot run it yet.</p>
             <p class="note">Moon prototype: elevation and colour from NASA's CGI Moon Kit (SVS 4720), credit NASA/Goddard Scientific Visualization Studio (Ernie Wright) and the LRO LROC and LOLA instrument teams. Engine: mote by 3merillon, MIT licence.</p>
             <p class="links">
-                <a href="https://x.com/3merillon/status/2134029486584901721">Watch it on X</a>
-                <a href="https://github.com/3merillon/mote">Source on GitHub</a>
-                <a href="https://x.com/3merillon">@3merillon on X</a>
+                <a href="https://github.com/mayaqf/mote-moon">Source on GitHub</a>
+                <a href="https://github.com/3merillon/mote">The mote engine</a>
+                <a href="https://mote.gs">mote.gs</a>
                 <a id="smaller" href="?room=1" hidden>Try a smaller ground store</a>
             </p>
         </div>

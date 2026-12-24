@@ -83,7 +83,7 @@ export class Loading {
         this.root.hidden = true;
         const message = error instanceof Error ? error.message : String(error);
         const box = byId('trouble');
-        box.textContent = `mote could not start: ${message}\n\nReloading the page may help. If it does not, the source and issues are at https://github.com/3merillon/mote`;
+        box.textContent = `mote could not start: ${message}\n\nReloading the page may help. If it does not, the source and issues are at https://github.com/mayaqf/mote-moon`;
         box.hidden = false;
     }
 }

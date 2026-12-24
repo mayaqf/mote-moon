@@ -8,9 +8,12 @@ unless a line says otherwise.
 The repo went public as mayaqf/mote-moon with upstream's README still on
 top, banner, Earth pictures and all. Replaced with a short one for this
 fork: what it is, the NASA data, how to run it, how real it is and where
-the detail turns procedural, with credit to mote and mote.gs kept. The
-page itself still calls itself mote.gs in the title and social cards;
-that is the next thing to change if the owner wants it.
+the detail turns procedural, with credit to mote and mote.gs kept. The page followed the same day at the owner's word: title, social
+cards, loading and about screens now say mote-moon, the canonical and
+og image pointing at mote.gs are gone (this fork has no site of its own
+yet, and upstream's og picture is a green hillside), and the source
+links go to mayaqf/mote-moon with mote and mote.gs kept as credit links.
+The mark is unchanged.
 
 ## 2026-12-24: stones cut to Apollo levels
 
