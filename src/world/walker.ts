@@ -77,6 +77,9 @@ export class Walker {
     /** Written over by every answer: one comes in each frame, and is gone through several times. So plain numbers there, too. */
     private readonly probes: Probe[] = Array.from({ length: ALONG }, () => ({ at: [0, 0, 0], out: [0, 0, 0], far: 0 }));
     private answered = false;
+    /** Where the last question was asked, and whether a leap since has made answers in flight stale. */
+    private askedAt: Vec3 | null = null;
+    private deaf = false;
     /** Metres above the land at large, and how high that lies. */
     private high = 0;
     private land = NaN;
@@ -132,6 +135,12 @@ export class Walker {
 
     /** The card's answer to what `ask` asked: heights of the ground from where the rays started, and the probes. */
     hear(from: Feet, heights: Float32Array, probes: Float32Array): void {
+        // An answer asked before a leap is about the old place, and it can arrive after the leap:
+        // believed at the start, an answer from orbit once set the eye down by a ground height
+        // measured thousands of kilometres away, underground, where every later ray starts in
+        // rock and knows nothing, so nothing lifted it out. Answers are a few frames old, so one
+        // asked kilometres from the latest question is from before the leap and says nothing here.
+        if (this.deaf || (this.askedAt && Math.hypot(...minus(from.at, this.askedAt)) > 5000)) return;
         this.from = from;
         this.heights = heights;
         const { way } = from;
@@ -153,6 +162,7 @@ export class Walker {
         this.known = false;
         this.heights = null;
         this.answered = false;
+        this.deaf = true;
         this.clearance = this.nearest = Infinity;
         this.land = NaN;
     }
@@ -185,6 +195,8 @@ export class Walker {
     }
 
     private ask(camera: Camera, t: Travel): Feet {
+        this.deaf = false;
+        this.askedAt = [...camera.eye];
         // The rays down start a little ahead, so that a walker is still over them when the answer comes.
         return {
             at: along(camera.eye, 1, t.course, t.level < 25 ? t.level * 0.04 : 0), down: along(t.up, -1, t.up, 0),
@@ -224,7 +236,7 @@ export class Walker {
             const reach = STEP * (SIDE - 1) / 2;
             // After a leap the next answers are still about the old place. From high up that hardly matters.
             const middle = -this.heights[12]!;
-            if (Math.hypot(x, y) < reach * 1.5 + (middle < 1e8 ? Math.max(0, middle) * 0.3 : 0)) {
+            if (Math.hypot(x, y) < reach * 1.5 + (middle < 1e8 ? Math.min(2000, Math.max(0, middle) * 0.3) : 0)) {
                 const most = SIDE - 1.001;
                 const u = Math.min(most, Math.max(0, x / STEP + 2)), v = Math.min(most, Math.max(0, y / STEP + 2));
                 const i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j;
@@ -358,9 +370,12 @@ export class Walker {
             if (this.anchor && this.clearance > 20 && Math.hypot(...minus(camera.eye, this.anchor)) < 60) return;
             // Smooth over small bumps when slow. When fast, never more than half a metre of way behind the ground.
             const high = (camera.held.has('KeyC') ? KNEELING : EYE) + floorAt(t.level) - LEAST;
-            let lift = (high - this.clearance) * (this.known ? 1 - Math.exp(-seconds * (12 + 2 * t.level)) : 1);
+            // The first ground known after a leap is coarse, and at the start it lies kilometres
+            // from the drawn ground while bricks refine: come down towards it over a second or
+            // two, following it as it grows fine, never in one frame to a height only claimed.
+            let lift = (high - this.clearance) * (this.known ? 1 - Math.exp(-seconds * (12 + 2 * t.level)) : 1 - Math.exp(-seconds * 3));
             lift = Math.max(lift, LEAST - this.clearance);
-            this.known = true;
+            if (this.clearance < 20) this.known = true;
             for (let k = 0; k < 3; k++) camera.eye[k]! += t.up[k]! * lift;
             this.clearance += lift;
         } else if (here && here.far < LEAST) {

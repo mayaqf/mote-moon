@@ -3,6 +3,26 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-24: Back to the start no longer goes underground
+
+From orbit, Back to the start went black for seconds, as if underground;
+Walk first and it emerged. The eye starts 15 km over Copernicus walking,
+and `stand` sets a walker down by the ground the feet rays claim. Answers
+are a few frames old, and one asked before the leap could arrive after
+it: `forget` cleared the old answer, but not the one in flight, and the
+ground check let a stale answer through when its claimed clearance was
+large, which from orbit it is. The eye was set down by a height measured
+thousands of kilometres away, underground, where every later ray starts
+in rock and knows nothing, so nothing lifted it out. Walking first put
+the eye on the ground where it was, with a small claimed clearance, so
+the stale answer was rejected by distance and the start worked.
+
+Now an answer asked more than 5 km from the latest question is dropped,
+answers between a leap and the next question are dropped, the stale
+allowance is capped, and the first descent after a leap is eased over a
+second or two following the ground as bricks refine, instead of one
+frame to a height only claimed by a coarse field.
+
 ## 2026-12-24: The start looks at the horizon
 
 Back to the start put the eye 15 km over Copernicus looking along an
