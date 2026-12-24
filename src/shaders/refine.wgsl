@@ -168,19 +168,37 @@ fn row_of(list: u32, job: Job, origin: vec3i, first: u32, row: u32, busy: bool, 
             }
         }
     }
-    // SLIM stands in the field from level 17 (2 m cells) on, unioned like a
-    // swallowed stone. Coarser bricks never hold it, so it slides in with
-    // the detail as the eye comes down, and from orbit it is honestly
-    // absent. Only bricks near the site pay for the asking.
-    if (job.level >= 17u) {
+    // SLIM's ground first, then SLIM. The drawn ground at the site is not
+    // where the LOLA grid says: the procedural octaves below the data and
+    // the crater slope put it metres higher, and the stone rule had put a
+    // boulder of several metres on the very spot, so the lander was buried
+    // under its own scenery. From level 15 the field round the site is
+    // blended to a level pad at the grid height, full within 10 m and gone
+    // by 24 m, which also erases swallowed stones there; gather.wgsl keeps
+    // standing stones out of the same disc. The real site is a slope, so
+    // the pad is a small honest fiction, of the size of the uncertainty.
+    // SLIM itself stands in the field from level 17 (2 m cells) on,
+    // unioned like a swallowed stone, so it slides in with the detail as
+    // the eye comes down and from orbit it is honestly absent. Only bricks
+    // near the site pay for the asking.
+    if (job.level >= 15u) {
         let steps = 1 << (ROOT_BITS - 4u - job.level);
         let middle = origin + 8 * steps - SLIM_AT;
-        let reach = 14.0 * cell_size(job.level) + 4.0;
+        let reach = 14.0 * cell_size(job.level) + 28.0;
         if (dot(vec3f(middle), vec3f(middle)) * STEP * STEP < reach * reach) {
             for (var x = 0u; x < SIDE; x++) {
                 let at = origin + (vec3i(vec3u(x, yz)) - 1) * steps;
-                let d = slim_at(at).x / cell_size(job.level);
-                if (d < line[first + x]) { line[first + x] = d; }
+                let off = vec3f(at - SLIM_AT) * STEP;
+                let rise = dot(off, SLIM_UP);
+                let flat = length(off - SLIM_UP * rise);
+                let pad = 1.0 - smoothstep(10.0, 24.0, flat);
+                if (pad > 0.0) {
+                    line[first + x] = mix(line[first + x], rise / cell_size(job.level), pad);
+                }
+                if (job.level >= 17u) {
+                    let d = slim_at(at).x / cell_size(job.level);
+                    if (d < line[first + x]) { line[first + x] = d; }
+                }
             }
         }
     }

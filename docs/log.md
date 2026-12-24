@@ -3,6 +3,32 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-24: SLIM was buried; a pad, and no boulder on it
+
+The owner's first visit found no lander: a smooth boulder several
+metres across filled the frame, stones everywhere, and the panel read
+0.8 m above the ground where the eye had been set 3.5 m over the grid
+height. Two faults, both mine. The drawn ground at the site is not at
+the LOLA grid height: the octaves below the data and the smoothed
+crater slope put it metres higher, so a lander seated on the grid
+number is underground. And the stone rule, asked nothing, had placed
+one of its largest boulders on the spot.
+
+The fix is a pad. From level 15 the field round the site blends to a
+level plane at the grid height, full within 10 m and gone by 24 m,
+which also erases swallowed stones there; gather.wgsl now refuses
+standing stones whose place lies within 24 m of the site. The real
+site is a slope of some 15 degrees, so the pad is a fiction, but one
+the size of the uncertainty in where the drawn ground lies, and it
+keeps the lander at its published place, size and attitude. The eye
+now stands 12 m off and 4.5 m up, clear of the pad's edge.
+
+Measured here: npm run build green, WGSL parse as before. Not
+measured: the look on a real card. Manual test: press Y again. A level
+clearing, SLIM standing on it panel to the west, no boulder. Failure
+is the pad showing as a disc with a hard rim (the blend too tight), or
+stones still standing in the clearing (the refusal missed a path).
+
 ## 2026-12-24: SLIM stands where it landed
 
 The owner asked whether SLIM could be placed. It could, the way stones

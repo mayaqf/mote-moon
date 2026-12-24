@@ -104,8 +104,14 @@ honestly invisible, which is the point of true scale.
 - Place: 13.3160 S, 25.2510 E by Shioli crater, the landing site estimated
   by the NASA LRO team and published by JAXA. It sits on the drawn ground:
   the LOLA grid value there is -1019 m, where LRO puts the lander at
-  -912 m; the grid is 1.9 km/px and smooths the crater slope away, so the
-  lander follows the ground as drawn, sunk a little, legs splayed.
+  -912 m; the grid is 1.9 km/px and smooths the crater slope away. The
+  drawn ground there turned out metres higher than the grid, with a
+  procedural boulder of several metres on the spot, and the lander was
+  buried under its own scenery. So the field round the site is blended
+  to a level pad at the grid height (full within 10 m, gone by 24 m) and
+  the stone rule keeps standing stones out of the same disc. The real
+  site is a slope; the pad is a small fiction of the size of the
+  uncertainty, and the lander sits on it sunk a little, legs splayed.
 - Shape: about 2.7 m wide, 1.7 m thick, 2.4 m tall (JAXA), as a gold-foil
   box with the dark solar panel on its west face, two engine bells on top,
   legs, a dish and a camera box. It is a signed-distance shape unioned

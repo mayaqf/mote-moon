@@ -132,7 +132,7 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
     };
     // SLIM, where it landed (13.3160 S, 25.2510 E; see slim.wgsl). At true
     // scale it is invisible until the eye is metres away, so this puts the
-    // eye 14 m off, west of it where the solar panel faces, in local
+    // eye 12 m off, west of it where the solar panel faces, in local
     // morning light. The elevation is the LOLA grid value at the site.
     const slim = (): void => {
         const lat = -13.3160 * Math.PI / 180;
@@ -147,7 +147,7 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
         walker.forget();
         camera.speed = 3;
         at_(9.0);
-        camera.look(place(-12, -7, 3.5), place(0, 0, 1.2));
+        camera.look(place(-10, -6, 4.5), place(0, 0, 1.2));
     };
     home();
     // Paces the making of ground: see governor.ts. `mote.govern(false)` lets it rest, to see what it does.

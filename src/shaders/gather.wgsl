@@ -1,4 +1,4 @@
-//! uses field forest stones
+//! uses field forest stones slim
 // WHY: lists the stones that touch a brick, before its field and splats are made. Looking them up for every
 // point would cost a hundred times more: a brick has thousands of points and meets a handful of stones.
 //
@@ -312,6 +312,10 @@ fn first_look(ground: Below, c: vec3i, size: u32) -> vec3f {
     let s = start_in(c, size);
     let chance = unit(s.seed);
     let spot = Spot(c << vec3u(ROOT_BITS - 1u - size), s.at * cell_size(size));
+    // No standing stones on SLIM's pad (refine.wgsl levels it): the rule
+    // had put a boulder of several metres where the lander stands.
+    let from_slim = vec3f(spot.at - SLIM_AT) * STEP + spot.rest;
+    if (dot(from_slim, from_slim) < 24.0 * 24.0) { return none; }
     // Places are as many as grid cells, which lie closer where the grid stands askew.
     let askew = abs(s.up.x) + abs(s.up.y) + abs(s.up.z);
     // Most places stay empty, and it is cheapest to know that first: the kind of ground costs seven waves of noise, a
