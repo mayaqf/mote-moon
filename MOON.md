@@ -108,10 +108,21 @@ honestly invisible, which is the point of true scale.
   drawn ground there turned out metres higher than the grid, with a
   procedural boulder of several metres on the spot, and the lander was
   buried under its own scenery. So the field round the site is blended
-  to a level pad at the grid height (full within 10 m, gone by 24 m) and
-  the stone rule keeps standing stones out of the same disc. The real
-  site is a slope; the pad is a small fiction of the size of the
-  uncertainty, and the lander sits on it sunk a little, legs splayed.
+  to a level pad at the grid height (full within 10 m, gone by 24 m at
+  the fine levels) and the stone rule keeps standing stones out of the
+  same disc. The real site is a slope; the pad is a small fiction of
+  the size of the uncertainty, and the lander sits on it sunk a little,
+  legs splayed. The blend starts coarse and wide, though: cut at 24 m
+  only, the pad sat in a pit under the coarse field's slope, some 100 m
+  of crater side the grid smooths away, standing as a wall round the
+  disc and a ceiling over it. Its shadow, drawn into the sun charts
+  from coarse bricks the eye never sees, put the whole site in the
+  dark at a sun 75 degrees up, though with shadows off the lander
+  stood lit in its pit. From level 10 the blend reaches three cells
+  out (768 m there, halving each level to the 24 m disc), easing the
+  slope back over hundreds of metres so the sky is open and the
+  charts and the eye see the same ground. The clearing is wider than
+  the uncertainty; from orbit it is under a colour pixel wide.
   The leap there also pins the eye to its viewpoint until the visitor
   asks to move. The walker's probes, answered from coarse bricks whose
   smoothed slope lies some 100 m from the drawn ground here, once threw

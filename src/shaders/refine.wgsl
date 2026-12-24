@@ -172,31 +172,50 @@ fn row_of(list: u32, job: Job, origin: vec3i, first: u32, row: u32, busy: bool, 
     // where the LOLA grid says: the procedural octaves below the data and
     // the crater slope put it metres higher, and the stone rule had put a
     // boulder of several metres on the very spot, so the lander was buried
-    // under its own scenery. From level 15 the field round the site is
-    // blended to a level pad at the grid height, full within 10 m and gone
-    // by 24 m, which also erases swallowed stones there; gather.wgsl keeps
-    // standing stones out of the same disc. The real site is a slope, so
-    // the pad is a small honest fiction, of the size of the uncertainty.
+    // under its own scenery. The field round the site is blended to a
+    // level pad at the grid height, full within 10 m and gone by 24 m at
+    // the fine levels, which also erases swallowed stones there;
+    // gather.wgsl keeps standing stones out of the same disc. The real
+    // site is a slope; the pad is a small honest fiction, of the size of
+    // the uncertainty.
+    // The blend must start coarse and wide, though. Cut at 24 m only, the
+    // pad sat at the bottom of a pit: the slope the coarse field carries
+    // (some 100 m of it, the crater side the grid smooths away) stood as
+    // a wall just outside the disc, and its shadow, drawn into the sun
+    // charts from the coarse bricks the eye never sees, put the whole
+    // site in the dark at a sun 75 degrees up. With shadows off the
+    // lander stood lit in its pit; with them on, pitch black, and
+    // looking up showed the coarse slope as a ceiling over the pad with
+    // a hole in it. So from level 10, the last the measured elevation
+    // is pulled in at, the blend reaches three cells out (768 m there,
+    // halving each level to the 24 m disc): the slope is eased back
+    // over hundreds of metres to where its shadow cannot reach the
+    // pad, the sky over the site is open, and the charts and the eye
+    // are shown the same ground. The clearing is wider than the
+    // uncertainty now; that is the price of the slope being below the
+    // data. From orbit it is under a colour pixel wide.
     // SLIM itself stands in the field from level 17 (2 m cells) on,
     // unioned like a swallowed stone, so it slides in with the detail as
     // the eye comes down and from orbit it is honestly absent. Only bricks
     // near the site pay for the asking.
-    if (job.level >= 15u) {
+    if (job.level >= 10u) {
         let steps = 1 << (ROOT_BITS - 4u - job.level);
         let middle = origin + 8 * steps - SLIM_AT;
-        let reach = 14.0 * cell_size(job.level) + 28.0;
+        let cell = cell_size(job.level);
+        let gone = max(24.0, 3.0 * cell);
+        let reach = 14.0 * cell + gone + 4.0;
         if (dot(vec3f(middle), vec3f(middle)) * STEP * STEP < reach * reach) {
             for (var x = 0u; x < SIDE; x++) {
                 let at = origin + (vec3i(vec3u(x, yz)) - 1) * steps;
                 let off = vec3f(at - SLIM_AT) * STEP;
                 let rise = dot(off, SLIM_UP);
                 let flat = length(off - SLIM_UP * rise);
-                let pad = 1.0 - smoothstep(10.0, 24.0, flat);
+                let pad = 1.0 - smoothstep(gone * 10.0 / 24.0, gone, flat);
                 if (pad > 0.0) {
-                    line[first + x] = mix(line[first + x], rise / cell_size(job.level), pad);
+                    line[first + x] = mix(line[first + x], rise / cell, pad);
                 }
                 if (job.level >= 17u) {
-                    let d = slim_at(at).x / cell_size(job.level);
+                    let d = slim_at(at).x / cell;
                     if (d < line[first + x]) { line[first + x] = d; }
                 }
             }

@@ -3,6 +3,50 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-24: SLIM in a pit under its own slope; the pad blend goes coarse and wide
+
+Sixth visit, and the instruments settled it: eye height -1014.5 m,
+hold on, drift 0.00 m, above the ground 4.5 m, sun 75.2 degrees,
+6.41 M splats drawn, and the picture pitch black with the lander's
+silhouette in the middle. The eye never moved and the ground was
+drawn; it was simply unlit. Turning shadows off lit the scene at
+once: SLIM clear in the middle, gold frame, dark west panel, two
+bells, legs, on the flat pad, and round the pad a steep pit wall.
+Looking up with shadows off showed worse: the coarse slope as a
+tunnel ceiling over the site with a hole in it, the eye still pinned.
+So the pad, cut at 24 m in the fine field only, sat at the bottom of
+a pit under the coarse field, whose smoothed crater slope lies some
+100 m above the grid height here (the same 100 m the walker's probes
+reported, and the LRO lander height against the grid value). The sun
+charts are drawn from every leaf brick, coarse ones the eye never
+sees included (chart-cut.wgsl), so the wall and ceiling shadowed the
+whole site at a sun 75 degrees up, a few seconds in, as the charts
+were drawn. Initially lit, then black, was the charts arriving, not
+the eye sinking; the earlier walker fixes were chasing a shadow.
+
+Fix: the pad blend in refine.wgsl now starts at level 10, the last
+level the measured elevation is pulled in at, and reaches three
+cells out, 768 m there, halving each level to the 24 m disc at the
+fine levels. The slope is eased back over hundreds of metres, the
+sky over the site is open, and the charts and the eye are shown the
+same ground. Only bricks near the site pay for the asking, as
+before. The clearing is wider than the uncertainty in the site now,
+which is recorded in MOON.md; from orbit it is under a colour pixel
+wide, and the pad and lander stay true scale. The panel diagnostics
+stay for now, while this is verified.
+
+Measured here: npm run build green. Not measured: the look on a real
+card. Manual test: shadows on, press Y, touch nothing, wait a
+minute. The site should stay lit, SLIM in the middle with its own
+short shadow, no pit wall round the pad, and looking up should show
+open sky. Then fly up and out: the clearing should read as a gentle
+flattening of the slope, not a disc, and from orbit nothing should
+show. Failure signs: still black with shadows on (a coarser level
+than 10 is casting, and the blend must start earlier), a visible
+flat disc or cliff ring from a few hundred metres up (the blend is
+too abrupt at some level), or the slope gone altogether round the
+site (too wide).
+
 ## 2026-12-24: SLIM still black with the eye pinned; instruments
 
 Fifth visit: unchanged, ground for a few seconds, then black, with
