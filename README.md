@@ -30,9 +30,10 @@ npm run check      # upstream checks; needs real Chrome on a real card
 ## How real is it?
 
 As real as the data, and no further. The prototype carries colour at
-2048x1024 (about 5.3 km/px) and elevation at 8 px/degree (about 3.8 km/px),
-so craters smaller than a few kilometres, and all detail below the data, are
-procedural regolith: plausible, invented, and tuned towards Apollo
+8192x4096 (about 1.3 km/px) and elevation at 16 px/degree (about
+1.9 km/px), so craters smaller than a couple of kilometres, and all detail
+below the data, are procedural
+regolith: plausible, invented, and tuned towards Apollo
 photographs (powder, sparse angular rocks, true albedo near 0.16 for the
 highlands and 0.05 for the maria). The colour mosaic is filled beyond about
 +/-70 degrees latitude, and the time control still runs a day in 24 minutes

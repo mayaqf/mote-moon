@@ -8,7 +8,7 @@
 
 @group(0) @binding(11) var moon_elev : texture_2d<i32>;
 
-const MOON_ELEV_SIZE = vec2i(2880, 1440);   // half the staged 5760x2880 (8 px/deg)
+const MOON_ELEV_SIZE = vec2i(5760, 2880);   // the full ldem_16 grid (16 px/deg, about 1.9 km/px)
 
 // Measured elevation in metres above the reference sphere, bilinear.
 fn moon_elevation(dir: vec3f) -> f32 {

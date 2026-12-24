@@ -76,8 +76,8 @@ export interface Ground extends Scene {
 async function loadMoon(device: GPUDevice): Promise<{ elev: GPUTexture; colour: GPUTexture; sampler: GPUSampler }> {
     const base = `${import.meta.env.BASE_URL}moon/`;
     const [colourBlob, elevBytes] = await Promise.all([
-        fetch(`${base}lroc_color_2k.jpg`).then((r) => { if (!r.ok) throw new Error(`moon colour: ${r.status}`); return r.blob(); }),
-        fetch(`${base}moon_elev_2880x1440_i16.raw`).then((r) => { if (!r.ok) throw new Error(`moon elevation: ${r.status}`); return r.arrayBuffer(); }),
+        fetch(`${base}lroc_color_8k.jpg`).then((r) => { if (!r.ok) throw new Error(`moon colour: ${r.status}`); return r.blob(); }),
+        fetch(`${base}moon_elev_5760x2880_i16.raw`).then((r) => { if (!r.ok) throw new Error(`moon elevation: ${r.status}`); return r.arrayBuffer(); }),
     ]);
     const bitmap = await createImageBitmap(colourBlob);
     const colour = device.createTexture({
@@ -86,8 +86,8 @@ async function loadMoon(device: GPUDevice): Promise<{ elev: GPUTexture; colour: 
     });
     device.queue.copyExternalImageToTexture({ source: bitmap }, { texture: colour }, [bitmap.width, bitmap.height]);
     bitmap.close();
-    // r16sint rows must start every 256 bytes: repack the 2880-wide rows.
-    const [w, h] = [2880, 1440];
+    // r16sint rows must start every 256 bytes: repack the 5760-wide rows.
+    const [w, h] = [5760, 2880];
     const src = new Int16Array(elevBytes);
     if (src.length !== w * h) throw new Error(`moon elevation: ${src.length} values, want ${w * h}`);
     const rowBytes = Math.ceil(w * 2 / 256) * 256;

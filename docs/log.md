@@ -3,6 +3,40 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-24: resolution up, colour 8k and the full elevation grid
+
+The owner chose resolution over more stone tuning. Colour is now the 8k
+mosaic (8192x4096, about 1.3 km/px): the source is a 243 MB 16-bit TIFF,
+the engine samples 8-bit sRGB, so the repo carries the high byte as a
+quality-92 JPEG, 7.8 MB. Its stretch matches the 2k file (mean 190.8
+against 190.6), so ALBEDO_SCALE stands. Elevation is the full ldem_16
+grid at last, 5760x2880 (16 px/degree, about 1.9 km/px), 33.2 MB raw;
+the 2x2-averaged 8 px/degree file is gone. Together 41 MB in public/moon.
+ldem_64 would be 531 MB, or 133 MB halved to 32 px/degree, and plain
+gzip of the 16 px/degree grid only reaches 30 MB, so the next tier waits
+for tiling or a real compressed format rather than a bespoke one for
+3 MB. The refine correction still runs to level 10: the data scale is
+level 7 to 8, but each level moves the surface a bounded step, so the
+levels below the data are convergence, not invention, and finer data
+means the coarse levels start closer.
+
+Landmarks checked in the new files: Copernicus -3347 m and bright
+(221,220,217), Tycho -2650 m and brighter (228,234,239), Mare Imbrium
+-2285 m and dark (140,134,130), Mare Crisium -3594 m. Elevation range
+-8981.5 to +10685.5 m, as before.
+
+Measured here: npm run build green, dist carries both new files. Not
+measured: the look, and the load time of 41 MB on the owner's machine.
+
+Manual test for the owner: git pull, add the two new binary files and
+remove the two old ones (they are not in the text push), then reload.
+From orbit (O) the maria edges and ray systems should be crisper, with
+no colour shift against before; failure is a washed or darkened disc
+(the stretch changed), or blocky squares at mid altitude (the colour
+texture sampled without filtering). Then R to the start and fly a few
+kilometres up: crater rims a couple of kilometres across should now be
+real shapes, not noise. First load will take longer; that is the 41 MB.
+
 ## 2026-12-24: README is for the Moon now
 
 The repo went public as mayaqf/mote-moon with upstream's README still on

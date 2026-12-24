@@ -29,24 +29,34 @@ From NASA's CGI Moon Kit (SVS 4720, https://science.nasa.gov/svs/cgi-moon-kit/):
 
 - Elevation: LOLA gridded data, `ldem_16_uint.tif` (5760x2880, 16 px/degree,
   half-metre steps rel. to the 1737.4 km sphere).
-- Colour: Hapke-normalized LROC WAC mosaic, `lroc_color_2k.jpg` (2048x1024).
-  Its lighting is already removed, so the engine's sun does not shade it twice.
+- Colour: Hapke-normalized LROC WAC mosaic,
+  `lroc_color_16bit_srgb_8k.tif` (8192x4096). Its lighting is already
+  removed, so the engine's sun does not shade it twice.
 
 Credit: NASA/Goddard Scientific Visualization Studio (Ernie Wright) and the LRO
 LROC and LOLA instrument teams. The same credit is on the start screen.
 
 In the repo, under `public/moon/`:
 
-- `lroc_color_2k.jpg` — as downloaded (448 KB).
-- `moon_elev_2880x1440_i16.raw` — the LOLA grid averaged 2x2 to 2880x1440
-  (8 px/degree, about 3.8 km/px at the equator), int16 little-endian
-  half-metres, equirectangular (lon -180..180, lat 90..-90), 8.3 MB.
+- `lroc_color_8k.jpg` — the 8k mosaic's high byte, JPEG quality 92
+  (7.8 MB; the source TIFF is 243 MB of 16-bit samples, and the engine
+  samples 8-bit sRGB either way). Same display stretch as the 2k file
+  (mean 190.8 against 190.6 in sRGB), so `ALBEDO_SCALE` is unchanged.
+- `moon_elev_5760x2880_i16.raw` — the full LOLA grid, 16 px/degree
+  (about 1.9 km/px at the equator), int16 little-endian half-metres,
+  equirectangular (lon -180..180, lat 90..-90), 33.2 MB.
+
+Together 41 MB. The next elevation tier, `ldem_64`, is 531 MB as a source
+and would still be 133 MB halved to 32 px/degree, so it waits for a tiled
+or compressed path; plain gzip of the 16 px/degree grid only reaches
+30 MB, not worth a bespoke format yet.
 
 Staging, hashes, landmark checks and the conversion script live outside the
-repo in `../mote-moon-data/` (`README.md`, `convert_moon_data.py`). To redo the
-elevation file: download `ldem_16_uint.tif` from the SVS page, run that script
-to get `out/moon_elev_5760x2880_i16.raw`, then average each 2x2 block (rounded)
-into the 2880x1440 file. The colour file needs no conversion.
+repo in `../mote-moon-data/` (`README.md`, `convert_moon_data.py`). To redo
+the files: download `ldem_16_uint.tif` from the SVS page and run that script
+to get `out/moon_elev_5760x2880_i16.raw` as it stands; download
+`lroc_color_16bit_srgb_8k.tif`, keep the high byte of each sample, and save
+as JPEG quality 92.
 
 ## What changed vs upstream
 
@@ -83,8 +93,12 @@ into the 2880x1440 file. The colour file needs no conversion.
 
 ## Limits, honestly
 
-- Resolution: 2k colour (about 5.3 km/px) and 8 px/degree elevation in this
-  prototype. Craters smaller than a few kilometres are procedural, not real.
+- Resolution: 8k colour (about 1.3 km/px) and 16 px/degree elevation
+  (about 1.9 km/px). Craters smaller than a couple of kilometres are
+  procedural, not real. The refine correction still runs down to level 10
+  (256 m cells), well past the data scale, because each level may only
+  move the surface a bounded step and the spline needs the levels to
+  converge; finer data just means the coarse levels start closer.
   Detail below the data (levels past 10) is plausible regolith, invented.
 - The colour mosaic is filled from LOLA albedo beyond about +/-70 degrees
   latitude, and equirectangular maps stretch at the poles.
@@ -113,8 +127,8 @@ into the 2880x1440 file. The colour file needs no conversion.
 ## Next steps
 
 1. Look at the tuned ground and orbit views; adjust `ALBEDO_SCALE`, the orbit exposure gain, or `STONE_DENSITY` if they overshoot.
-2. Higher tiers: `ldem_64` elevation (64 px/degree) and 8k colour from the
-   same kit; then SLDEM2015 or JAXA Kaguya Multiband Imager (about 59 m/px,
-   credit ©JAXA/SELENE).
+2. Higher tiers: `ldem_64` elevation (64 px/degree, needs tiling or
+   compression first) and 16k colour from the same kit; then SLDEM2015 or
+   JAXA Kaguya Multiband Imager (about 59 m/px, credit ©JAXA/SELENE).
 3. Local hero tiles: LROC NAC and Kaguya Terrain Camera over Apollo sites.
 4. Polar mosaics to replace the filled caps.
