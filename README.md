@@ -1,5 +1,7 @@
 # mote-moon
 
+![Orbit to the regolith, and SLIM at sunset](assets/media/mote-moon-demo.mp4)
+
 The real Moon, drawn by [mote](https://github.com/3merillon/mote): a WebGPU
 engine that makes whole worlds as Gaussian splats straight from a density
 field, with no training and no ground meshes. This fork replaces mote's
