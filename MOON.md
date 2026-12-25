@@ -216,6 +216,17 @@ off; it is on by default.
   14 degree lean with the panel west. The exact lean and heading are not
   published to the degree, and the LEV-2 SORA-Q photograph is the ground
   truth this is judged against, not matched to.
+- SORA-Q (LEV-2) stands 5 m south-west of the lander, facing it, at
+  true scale: an 80 mm ball opened into two wheel shells with a camera
+  head and a tail stabiliser, about 228 g, by JAXA, TOMY, Sony and
+  Doshisha University. One of its returned images was taken about
+  5.08 m from SLIM (JAXA's later analysis); its exact resting place is
+  not published, so the spot is an estimate on the photograph's side,
+  while the size is the real one. From the SLIM viewpoint it is a
+  point; press 4 (or "Go to SORA-Q") to put the eye 0.7 m behind it,
+  low, with SLIM in frame beyond. It is unioned into the field only
+  from level 22 (6 cm cells), or a coarser field would swell an
+  80 mm rover to a boulder.
 - Sources: JAXA SLIM project page
   (https://www.isas.jaxa.jp/missions/spacecraft/past/slim.html), JAXA
   landing results briefing of 2024-01-25

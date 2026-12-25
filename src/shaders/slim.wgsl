@@ -79,3 +79,42 @@ fn slim_at(steps: vec3i) -> vec2f {
     if (dot(off, off) > 64.0) { return vec2f(8.0, 0.0); }
     return slim_shape(slim_local(off));
 }
+
+// SORA-Q (LEV-2), the 80 mm ball that photographed SLIM: JAXA, TOMY,
+// Sony and Doshisha University, about 228 g, two cameras. Stowed it is
+// a sphere 80 mm across; on the surface the two hemispherical shells
+// open as eccentric wheels, with a camera head and a tail stabiliser
+// between them. One returned image was taken about 5.08 m from the
+// lander (JAXA's later analysis); its exact resting place is not
+// published, so it stands here 5 m south-west of SLIM, the side the
+// photograph was taken from, facing the lander. That place is an
+// estimate, the size is not: at true scale it is a point from the
+// SLIM viewpoint and only reads as a rover within a metre or so.
+// Parts: 3 body in pale grey, 4 wheels, head and tail in dark grey.
+const SORAQ_EAST = -3.54;        // metres east of the site: 5 m away,
+const SORAQ_NORTH = -3.54;       // south-west, down the measured slope
+fn soraq_shape(off: vec3f) -> vec2f {
+    // Local frame: x towards SLIM (north-east), y across, z up from
+    // the slope plane under the rover.
+    let e = dot(off, SLIM_EAST) - SORAQ_EAST;
+    let n = dot(off, SLIM_NORTH) - SORAQ_NORTH;
+    let plane = SLIM_RISE_NORTH * SORAQ_NORTH;
+    let z = dot(off, SLIM_UP) - plane;
+    let p = vec3f((e + n) * 0.70711, (n - e) * 0.70711, z);
+    // The two wheel shells, 80 mm across, opened either side.
+    var best = vec2f(length(vec3f(p.x, abs(p.y) - 0.032, p.z - 0.038) * vec3f(1.0, 2.2, 1.0)) - 0.040, 4.0);
+    // The body between them, and the camera head at the front.
+    let body = box_at(p, vec3f(0.0, 0.0, 0.040), vec3f(0.030, 0.024, 0.026));
+    if (body < best.x) { best = vec2f(body, 3.0); }
+    let head = box_at(p, vec3f(0.034, 0.0, 0.052), vec3f(0.014, 0.018, 0.016));
+    if (head < best.x) { best = vec2f(head, 4.0); }
+    // The tail stabiliser, trailing down behind.
+    let tail = limb_at(p, vec3f(-0.025, 0.0, 0.045), vec3f(-0.075, 0.0, 0.004), 0.007);
+    if (tail < best.x) { best = vec2f(tail, 4.0); }
+    return best;
+}
+fn soraq_at(steps: vec3i) -> vec2f {
+    let off = vec3f(steps - SLIM_AT) * STEP;
+    if (dot(off, off) > 64.0) { return vec2f(8.0, 3.0); }
+    return soraq_shape(off);
+}

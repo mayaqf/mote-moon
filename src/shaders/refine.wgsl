@@ -226,6 +226,13 @@ fn row_of(list: u32, job: Job, origin: vec3i, first: u32, row: u32, busy: bool, 
                     let d = slim_at(at).x / cell;
                     if (d < line[first + x]) { line[first + x] = d; }
                 }
+                // SORA-Q is 80 mm: unioned only from level 22 (6 cm
+                // cells) on, or a coarser field would swell it to a
+                // boulder. It slides in with the detail like SLIM.
+                if (job.level >= 22u) {
+                    let d = soraq_at(at).x / cell;
+                    if (d < line[first + x]) { line[first + x] = d; }
+                }
             }
         }
     }

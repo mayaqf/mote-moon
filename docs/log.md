@@ -3,6 +3,18 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-25: SORA-Q at true scale
+
+The 80 mm ball rover (LEV-2, about 228 g, JAXA/TOMY/Sony/Doshisha)
+stands 5 m south-west of SLIM facing it, opened into its two wheel
+shells with camera head and tail. One returned image was taken about
+5.08 m from the lander; the exact resting place is not published, so
+the spot is an estimate on the photograph's side and MOON.md says so.
+Unioned only from level 22 (6 cm cells): at SLIM's level 17 an 80 mm
+shape in a 2 m field would swell to a boulder. Key 4 puts the eye
+0.7 m behind it. SDF extents checked in Python (10 cm across the
+opened wheels, 7.6 cm tall); build green, picture not yet seen.
+
 ## 2026-12-25: the pillar tall enough for orbit
 
 12 km of pillar was nothing from the orbit view, some 3300 km up,

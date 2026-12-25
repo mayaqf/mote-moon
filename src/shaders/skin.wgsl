@@ -105,14 +105,20 @@ fn slim_paint(list: u32, q: vec3f, under: Skin) -> Skin {
     if (job.level < 17u) { return under; }
     let steps = f32(1 << (ROOT_BITS - 4u - job.level));
     let at = corner_of(job.at, job.level) - SLIM_AT + vec3i(q * steps);
-    if (dot(vec3f(at), vec3f(at)) * STEP * STEP > 36.0) { return under; }
-    let shape = slim_at(at + SLIM_AT);
+    if (dot(vec3f(at), vec3f(at)) * STEP * STEP > 64.0) { return under; }
+    var shape = slim_at(at + SLIM_AT);
+    if (job.level >= 22u) {
+        let rover = soraq_at(at + SLIM_AT);
+        if (rover.x < shape.x) { shape = rover; }
+    }
     let w = 1.0 - smoothstep(0.02, 0.30, shape.x / cell_size(job.level));
     if (w <= 0.0) { return under; }
     var colour = vec3f(0.55, 0.34, 0.10);       // gold foil, linear
     var rough = 0.45;
     if (shape.y == 1.0) { colour = vec3f(0.015, 0.030, 0.090); rough = 0.25; }
     if (shape.y == 2.0) { colour = vec3f(0.32, 0.33, 0.34); rough = 0.40; }
+    if (shape.y == 3.0) { colour = vec3f(0.42, 0.43, 0.44); rough = 0.55; }
+    if (shape.y == 4.0) { colour = vec3f(0.045, 0.045, 0.050); rough = 0.60; }
     return Skin(mix(under.colour, colour, w), mix(under.rough, rough, w));
 }
 

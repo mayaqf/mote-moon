@@ -162,6 +162,26 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
         camera.look(place(-10, -6, 3.7), place(0, 0, 1.2));
         walker.hold(camera.eye);    // coarse bricks here claim the eye is deep in rock; stay put until asked to move
     };
+    // SORA-Q, 5 m south-west of SLIM at true scale (80 mm; see
+    // slim.wgsl). The eye goes 0.7 m short of it, low, with SLIM
+    // behind it in frame: the photograph it took, from behind it.
+    const soraq = (): void => {
+        const lat = -13.3160 * Math.PI / 180;
+        const lon = 25.2510 * Math.PI / 180;
+        const up: Vec3 = [Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon)];
+        const east: Vec3 = [-Math.sin(lon), 0, -Math.cos(lon)];
+        const north: Vec3 = [-Math.sin(lat) * Math.cos(lon), Math.cos(lat), Math.sin(lat) * Math.sin(lon)];
+        const ground = RADIUS - 912.4;
+        const place = (e: number, n: number, h: number): Vec3 => [0, 1, 2].map((k) =>
+            up[k]! * (ground + h) + east[k]! * e + north[k]! * n) as Vec3;
+        walk(false);
+        walker.forget();
+        camera.speed = 0.5;
+        at_(9.0);
+        // The rover stands at (-3.54, -3.54), 0.46 m down the slope.
+        camera.look(place(-4.05, -4.05, -0.46 + 0.35), place(-3.54, -3.54, -0.46 + 0.04));
+        walker.hold(camera.eye);
+    };
     home();
     // Paces the making of ground: see governor.ts. `mote.govern(false)` lets it rest, to see what it does.
     const governor = new Governor(MOST_FAMILIES);
@@ -190,11 +210,12 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
             { label: 'Walk', key: 'F', state: () => camera.walking, act: () => walk(!camera.walking) },
             { label: 'Go to orbit', key: 'O', act: orbit },
             { label: 'Go to SLIM', key: 'Y', act: slim },
+            { label: 'Go to SORA-Q', key: '4', act: soraq },
             { label: 'SLIM beacon', key: 'Q', state: () => look.beacon, act: () => { look.beacon = !look.beacon; } },
         ],
         levers: {
             time: (hours?: number) => { if (hours !== undefined) at_(hours); return day.hours; },
-            ground: scene, walker, governor, slim,
+            ground: scene, walker, governor, slim, soraq,
             govern: (on?: boolean) => { governed = on ?? governed; return governed; },
             making: (ms?: number) => { if (ms !== undefined && ms >= 0) governor.seenMs = ms; return governor.seenMs; },
             // A new size of store means a new store: the page starts again with it.
