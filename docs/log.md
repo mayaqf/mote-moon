@@ -2094,3 +2094,11 @@ which system the rows belong to. Remove once known.
 ## 2026-12-25: refine binds the frame uniform
 
 The debug switches made refine.wgsl read F.flags, so its bind group layout gained binding 2, which every host site still passed as null: six entries against seven expected, and the page died at load. Ground now binds desk.uniform there; the checks bind a blank frame (flags 0), and the two checks with no Moon bind blank elevation textures too.
+
+## 2026-12-25: three more debug switches
+
+Rows persisted with fine octave, pad clod and colour grain all off.
+Three more temporary switches, same reload pattern: 6 flat colour
+(every splat one grey, emit.wgsl), 7 flat normals (up normal for
+every splat, emit.wgsl), 8 no stones (gather.wgsl looks none up).
+?debug=flat,normal,stones. Remove with 1, 2, 3 once known.
