@@ -188,7 +188,7 @@ async function worldIsRound(gpu: Gpu): Promise<string> {
     const encoder = device.createCommandEncoder();
     const pass = encoder.beginComputePass();
     pass.setPipeline(program);
-    pass.setBindGroup(0, bind(gpu, program, lists, field, blanks.frame, made, fresh, null, null, null, null, null, null, blanks.moon, null, null, blanks.moon, blanks.moon));
+    pass.setBindGroup(0, bind(gpu, program, lists, field, null, made, fresh, null, null, null, null, null, null, blanks.moon, null, null, blanks.moon, blanks.moon));
     pass.dispatchWorkgroups(roots);
     pass.end();
     device.queue.submit([encoder.finish()]);
@@ -249,7 +249,7 @@ async function refinesExactly(gpu: Gpu): Promise<string> {
     const pass = encoder.beginComputePass();
     programs.forEach((program, k) => {
         pass.setPipeline(program);
-        pass.setBindGroup(0, bind(gpu, program, lists, field, blanks.frame, made, fresh, null, null, null, null, null, null, blanks.moon, null, null, blanks.moon, blanks.moon));
+        pass.setBindGroup(0, bind(gpu, program, lists, field, null, made, fresh, null, null, null, null, null, null, blanks.moon, null, null, blanks.moon, blanks.moon));
         pass.dispatchWorkgroups(kids * (k + 1));
     });
     pass.end();

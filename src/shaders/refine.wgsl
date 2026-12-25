@@ -215,7 +215,7 @@ fn row_of(list: u32, job: Job, origin: vec3i, first: u32, row: u32, busy: bool, 
                     // neither floats nor sinks. Only the share the pad
                     // took is returned, so outside the disc nothing
                     // doubles.
-                    if (job.level >= 20u && (F.flags & DEBUG_NO_CLOD) == 0u) {   // debug key 2
+                    if (job.level >= 20u) {
                         let spot = Spot(at, vec3f(0.0));
                         // One 25 cm wave at 2 cm made rows across the pad
                         // (its lattice, seen at SORA-Q range, and the arc
@@ -343,10 +343,7 @@ fn ground_row(job: Job, origin: vec3i, first: u32, yz: vec2u, busy: bool, rocky:
             close |= 1u << x;
             var land = mix(land_a, land_b, (f32(x) - 1.0) / 16.0);
             if (rocky) { land.y = rockiness_of(vec2f(between(rock_a, t.x), between(rock_b, t.y)), land.x); }
-            // Debug key 1: no fine octave, to bisect the rows at SORA-Q.
-            if ((F.flags & DEBUG_NO_FINE) == 0u) {
-                value += octave(own_at(own, x), steepness(job.level, land.x, land.y, 0.0));
-            }
+            value += octave(own_at(own, x), steepness(job.level, land.x, land.y, 0.0));
         }
         line[first + x] = value;
     }

@@ -309,7 +309,6 @@ fn start_in(c: vec3i, size: u32) -> Start {
 }
 fn first_look(ground: Below, c: vec3i, size: u32) -> vec3f {
     let none = vec3f(NO_STONE, 0.0, 0.0);
-    if ((F.flags & DEBUG_NO_STONES) != 0u) { return none; }   // debug key 8
     let s = start_in(c, size);
     let chance = unit(s.seed);
     let spot = Spot(c << vec3u(ROOT_BITS - 1u - size), s.at * cell_size(size));

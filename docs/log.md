@@ -2106,3 +2106,16 @@ every splat, emit.wgsl), 8 no stones (gather.wgsl looks none up).
 ## 2026-12-25: gather keep binds the frame
 
 Debug key 8 made gather.wgsl read F.flags in first_look. main and splits already bound the frame uniform; keep passed null, so its bind group had 4 entries against a 5-entry layout and the page died at startup. recall does not call first_look, so its layout has no frame and its nulls stay. Audited every DEBUG_ reader (emit, gather, refine) against its host bind sites: keep was the only null.
+
+## 2026-12-25: the rows were the normals
+
+The ploughed rows in the SORA-Q view survived grain, ridge, warp, clod and
+splat-size changes. Debug switches bisected it: flat normals removed the
+rows; flat colour, no stones, no fine octave, no pad clod and no colour
+grain did not. At fine levels the field gradient turns from splat to splat
+along the weight lattice's rows. Ground splats at level 18 on now ease
+their normal toward the parent's (keep 0.55 at level 18 falling to 0.15),
+which carries the slope at twice the cell; stones, SLIM and SORA-Q keep
+their own. The debug switches and ?debug= handling are removed, and the
+bind sites that only fed them (refine's frame, gather keep's frame) are
+null again.

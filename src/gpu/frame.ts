@@ -43,13 +43,6 @@ export interface Look {
     magenta: boolean;
     /** The pillar of light over SLIM: a marker, not a thing on the Moon. */
     beacon: boolean;
-    /** Temporary debug switches for the rows at SORA-Q; set from ?debug= at load, keys 1, 2, 3, 6, 7, 8 reload. */
-    debugNoFine: boolean;
-    debugNoClod: boolean;
-    debugNoGrain: boolean;
-    debugFlatColour: boolean;
-    debugFlatNormal: boolean;
-    debugNoStones: boolean;
     closing: boolean;
     filter: boolean;
     /** Detail slides in. Off: it switches at once. */
@@ -71,7 +64,6 @@ export interface Look {
 export const DEFAULT_LOOK: Readonly<Look> = {
     radius: 1.1, spacing: 1, widest: 96, blend: 0.35, sun: [-0.52, 0.66, -0.54],
     everything: false, showPages: false, magenta: false, beacon: true, closing: true, filter: true,
-    debugNoFine: false, debugNoClod: false, debugNoGrain: false, debugFlatColour: false, debugFlatNormal: false, debugNoStones: false,
     slide: true, detail: 1.5, build: 384, pops: false, upscale: true, shownDetail: 1,
     plain: false, shadows: true, skyline: true, haze: 1, bounce: 1, exposure: 1,
 };
@@ -386,9 +378,7 @@ export class Renderer {
         r.set('chunks', scene.chunkCount);
         r.set('flags', (look.everything ? 3 : 0) | (look.showPages ? 4 : 0) | (look.magenta ? 8 : 0)
             | (look.closing ? 0 : 16) | (look.filter ? 0 : 32) | (look.slide ? 0 : 64)
-            | (real ? 0 : 256) | (look.shadows ? 0 : 512) | (look.beacon ? 128 : 0)
-            | (look.debugNoFine ? 1024 : 0) | (look.debugNoClod ? 2048 : 0) | (look.debugNoGrain ? 4096 : 0)
-            | (look.debugFlatColour ? 8192 : 0) | (look.debugFlatNormal ? 16384 : 0) | (look.debugNoStones ? 32768 : 0));
+            | (real ? 0 : 256) | (look.shadows ? 0 : 512) | (look.beacon ? 128 : 0));
         r.set('feet', seen(this.feet?.at));
         r.set('down', this.feet?.down ?? [0, -1, 0]);
         r.set('course', this.feet?.course ?? [0, 0, 0]);

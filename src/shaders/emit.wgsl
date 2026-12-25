@@ -502,7 +502,7 @@ fn splats(@builtin(workgroup_id) group: vec3u, @builtin(local_invocation_index) 
         land.folds_from = folds_from(job.level);
         let lands = lands_between(list, spot, p, job.level);
         land.relief = lands.x; land.arid = lands.y; land.tone = lands.z; land.fold = lands.w;
-        let grain = select(grain_at(spot, h, land), vec2f(0.0), (F.flags & DEBUG_NO_GRAIN) != 0u);   // debug key 3
+        let grain = grain_at(spot, h, land);
         let kinds = kinds_between(list, p);
         land.kind = kinds.xyz; land.rock = kinds.w;
         let rock = bareness_at(spot, h, land);
@@ -511,7 +511,31 @@ fn splats(@builtin(workgroup_id) group: vec3u, @builtin(local_invocation_index) 
         let moss = moss_at(spot, h, land);
         var place_ = place_of(spot, h, land, high, grain, rock, moss, beds_in(list, spot, high, land, h));
         place_.albedo = moon_albedo(place_.up);     // Moon: measured LROC colour
-        if ((F.flags & DEBUG_FLAT_NORMAL) != 0u) { n = place_.up; way = place_.up; }   // debug key 7
+        // Moon: at fine levels the field's gradient turns from splat to splat
+        // along the weight lattice's rows, and close up (the SORA-Q view) the
+        // ground reads as ploughed rows. Bisected 2026-12-25: flat normals
+        // removed the rows, flat colour and no stones did not. So a ground
+        // splat's normal is eased toward its parent's, which carries the
+        // slope at twice the cell: the hillside keeps its shading, the
+        // centimetre rows go. Stones and the landers keep their own normals.
+        if (job.level >= 18u && on < 0 && job.source != NONE) {
+            var object = false;
+            let steps = f32(1 << (ROOT_BITS - 4u - job.level));
+            let at = corner - SLIM_AT + vec3i(p * steps);
+            if (dot(vec3f(at), vec3f(at)) * STEP * STEP <= 64.0) {
+                var shape = slim_at(at + SLIM_AT);
+                if (job.level >= 22u) {
+                    let rover = soraq_at(at + SLIM_AT);
+                    if (rover.x < shape.x) { shape = rover; }
+                }
+                object = shape.x < 0.30 * h;
+            }
+            if (!object) {
+                let keep = clamp(0.55 - 0.09 * f32(job.level - 18u), 0.15, 0.55);
+                n = normalize(mix(way, n, keep));
+                way = normalize(mix(place_.up, way, min(keep + 0.25, 1.0)));
+            }
+        }
         let bare = bare_of(place_, spot, land, job.level);
         let ground = lie_of(place_, 0u, bare.x, n, job.level);
         let ground_there = lie_of(place_, 1u, bare.y, way, max(job.level, 1u) - 1u);
@@ -519,7 +543,6 @@ fn splats(@builtin(workgroup_id) group: vec3u, @builtin(local_invocation_index) 
         var own = skin(list, touching, ground, p, n, job.level, on);
         var there = own;
         if (job.source != NONE) { there = skin(list, touching, ground_there, q, way, job.level - 1u, on_there); }
-        if ((F.flags & DEBUG_FLAT_COLOUR) != 0u) { own.colour = vec3f(0.12); there.colour = vec3f(0.12); }   // debug key 6
         let colour = pack_colour(own.colour);
         let faces = pack_normals(n, own.rough, there.rough);
         place[splat] = pack_place(p / 16.0, slide);

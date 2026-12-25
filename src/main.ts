@@ -75,25 +75,6 @@ const DRAG = 0.008;                         // hours for each pixel of mouse tra
 
 async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Stage> {
     const { look } = renderer;
-    // Temporary debug switches for the rows at SORA-Q (keys 1, 2, 3, 6, 7, 8):
-    // each zeroes one suspect while bricks are made, so it can only
-    // take effect on a fresh store. The switch reloads the page with
-    // ?debug=fine,clod,grain,flat,normal,stones naming the ones that are on.
-    const debugOn = new Set((options.get('debug') ?? '').split(',').filter(Boolean));
-    look.debugNoFine = debugOn.has('fine');
-    look.debugNoClod = debugOn.has('clod');
-    look.debugNoGrain = debugOn.has('grain');
-    look.debugFlatColour = debugOn.has('flat');
-    look.debugFlatNormal = debugOn.has('normal');
-    look.debugNoStones = debugOn.has('stones');
-    const debugSwitch = (name: string) => (): void => {
-        const next = new Set(debugOn);
-        if (next.has(name)) { next.delete(name); } else { next.add(name); }
-        const address = new URL(location.href);
-        if (next.size > 0) { address.searchParams.set('debug', [...next].join(',')); }
-        else { address.searchParams.delete('debug'); }
-        location.href = address.href;
-    };
     // The store's size is a setting: more room on the card, more ground held at full detail. A buffer may be 2 GB at most.
     const share = Math.min(number('room', ROOM_SHARE), largestRoom(gpu.device.limits));
     // The programs of the frame are asked for first: the shading takes longest to compile. Then comes the ground's store. The
@@ -259,12 +240,6 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
             { label: 'Go to SORA-Q', key: '4', act: soraq },
             { label: 'SORA-Q view', key: '5', act: soraqView },
             { label: 'SLIM beacon', key: 'Q', state: () => look.beacon, act: () => { look.beacon = !look.beacon; } },
-            { label: 'Debug: no fine octave', key: '1', state: () => look.debugNoFine, act: debugSwitch('fine') },
-            { label: 'Debug: no pad clod', key: '2', state: () => look.debugNoClod, act: debugSwitch('clod') },
-            { label: 'Debug: no colour grain', key: '3', state: () => look.debugNoGrain, act: debugSwitch('grain') },
-            { label: 'Debug: flat colour', key: '6', state: () => look.debugFlatColour, act: debugSwitch('flat') },
-            { label: 'Debug: flat normals', key: '7', state: () => look.debugFlatNormal, act: debugSwitch('normal') },
-            { label: 'Debug: no stones', key: '8', state: () => look.debugNoStones, act: debugSwitch('stones') },
         ],
         levers: {
             time: (hours?: number) => { if (hours !== undefined) at_(hours); return day.hours; },
