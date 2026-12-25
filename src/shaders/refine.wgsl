@@ -208,8 +208,8 @@ fn row_of(list: u32, job: Job, origin: vec3i, first: u32, row: u32, busy: bool, 
                     // The blend to a plane erases the regolith detail the
                     // octave put there, and the real site is cloddy right
                     // up to the lander (the SORA-Q photograph). Put a
-                    // little back: lumps of about 25 cm standing 2 cm
-                    // proud and 6 cm ones of 5 mm, the same waves at
+                    // little back: lumps spread over four scales
+                    // (50 cm down to 6 cm, the tallest about 1 cm), the same waves at
                     // every fine level so neighbours agree, scaled down
                     // to a quarter within the lander's footprint so it
                     // neither floats nor sinks. Only the share the pad
@@ -217,7 +217,13 @@ fn row_of(list: u32, job: Job, origin: vec3i, first: u32, row: u32, busy: bool, 
                     // doubles.
                     if (job.level >= 20u) {
                         let spot = Spot(at, vec3f(0.0));
-                        let clod = 0.020 * noise_in(spot, 6u, 401u) + 0.005 * noise_in(spot, 4u, 402u);
+                        // One 25 cm wave at 2 cm made rows across the pad
+                        // (its lattice, seen at SORA-Q range, and the arc
+                        // where the pad ends gave it away). Four scales
+                        // with incommensurate seeds halve the slope and
+                        // no single lattice reads as furrows.
+                        let clod = 0.012 * noise_in(spot, 7u, 401u) + 0.006 * noise_in(spot, 6u, 403u)
+                            + 0.003 * noise_in(spot, 5u, 404u) + 0.0015 * noise_in(spot, 4u, 402u);
                         let near = mix(0.25, 1.0, smoothstep(2.5, 4.0, flat));
                         line[first + x] += pad * near * clod / cell;
                     }
