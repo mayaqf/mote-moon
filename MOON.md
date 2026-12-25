@@ -65,7 +65,13 @@ One window of finer data stands over Copernicus:
   public domain via PDS/USGS, cite Barker et al. Inside the window the
   refine pull towards measured elevation continues past level 10
   instead of stopping there, fading to the global grid over the outer
-  0.12 degrees. Two softenings keep the data's own artefacts from
+  0.12 degrees. The raw window also carries 30 single-pixel outliers
+  standing more than 30 m off their 3 x 3 median (18 spikes, 12 pits;
+  the worst are +883 m and +694 m on the east inner wall, which drew
+  as black fins on the slope). Those 30 pixels are replaced by their
+  median before anything else; nothing else is touched, and at that
+  threshold every outlier is isolated, so no real crater rim is
+  clipped. Two softenings then keep the data's own artefacts from
   reading as ground: the stored tile is smoothed with a Gaussian of
   sigma 0.5 px (0.8 px was tried first and read too bland on the
   card, some of the lines being real slump gullies), and at level 13, whose 32 m cells oversample the
