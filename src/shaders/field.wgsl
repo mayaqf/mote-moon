@@ -151,8 +151,8 @@ fn steepness(level: u32, relief: f32, rock: f32, high: f32) -> vec2f {
     // have edges rather than reading as dunes. Coarser levels move
     // little, so hills and the orbit view keep their shape, and the
     // detail still vanishes with distance through the levels.
-    if (level >= 22u) { return vec2f(mix(0.048, 0.088, rock), 0.22 + 0.35 * rock); }   // gentler: at 0.070-0.130 each fine splat faced its own way and the lattice showed as dark dots in rows, shadows or not
-    if (level >= 18u) { return vec2f(mix(0.045, 0.090, rock), 0.30 + 0.45 * rock); }
+    if (level >= 22u) { return vec2f(mix(0.058, 0.105, rock), 0.03 + 0.07 * rock); }   // almost no ridge: its creases are long parallel lines at centimetre scale, and they survived blend, slide and gap toggles and shadows off; steepness up a fifth keeps the lump height
+    if (level >= 18u) { return vec2f(mix(0.054, 0.108, rock), 0.06 + 0.14 * rock); }
     if (level >= 14u) { return vec2f(mix(0.025, 0.065, rock), 0.25 + 0.45 * rock); }
     let e = f32(level);
     if (level <= 3u) { return vec2f(0.0015, 0.0); }

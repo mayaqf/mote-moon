@@ -2066,3 +2066,7 @@ from 60 m to 300 m instead of 38 to 8; far and orbit behaviour unchanged.
 ## 2026-12-25: SORA-Q viewpoints pulled back
 
 First screenshots: the SORA-Q view eye at 5 cm had ground splats centimetres away filling the picture, and Go to SORA-Q at 0.7 m cropped SLIM at the top. The view eye is now 22 cm over the slope and a little behind the rover; Go to SORA-Q stands about 2 m back and higher, framing rover and whole lander together. Objects stay true scale.
+
+## 2026-12-25: fine ridges cut
+
+The dotted rows in the SORA-Q foreground survived Blend splats off, Slide detail off, Close gaps off and shadows off, so they are in the field itself. The gradient noise has twelve slope ways, all axis or diagonal, and the ridge share at levels 18 and up (0.30 to 0.75) folds it into creases: long parallel lines a few decimetres apart, exactly the rows seen. Ridge share at level 18 and up is now 0.03 to 0.20, steepness up a fifth so lump height stays. Splat places were already jittered in their cells (emit.wgsl), so the lattice was not the rows. A two-dimensional stand-in for the octave sum shows the same crease lines appearing with ridge share and going without it. Test: 5 key, foreground rows gone, clods still there; walk and look at the feet.
