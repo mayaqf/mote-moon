@@ -3,6 +3,34 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-25: the SLDEM window softened, streaks and oversampling
+
+Seen on the card the same day: the terraces hold, but thin dark lines
+run down the slopes. Half of that is the data. The raw tile's hillshade
+shows the Kaguya stereo DEM's triangular facet edges on the central
+peaks, and one-pixel grooves run north-south for up to 34 px (about
+2 km) against 9 px east-west, the along-track artefact of a polar
+orbit; some real slump gullies are mixed in. Half is ours: level 13
+cells are 32 m against 59 m pixels, so a full pull oversamples the
+tile and the bilinear creases become ridges, which the shadow charts
+deepen. The clamp and the half-metre quantising are blameless.
+
+Two softenings, chosen by the owner. The stored tile is smoothed with
+a Gaussian of sigma 0.8 px: range -3716..853 m becomes about
+-3708..846 m, the floor centre stays at -3495 m, and the high
+frequency part (against a sigma 2 px blur) falls from 6.95 m to
+5.74 m standard deviation. Barker et al. put the effective
+resolution at 60-100 m, so this fits the tile to its real strength;
+craters near 100 m across soften a little. In refine, the pull is
+full to level 12 and half at level 13 (`TILE_FINE_PULL`), so the
+octave shares the last step instead of the data being read finer than
+it is. Build green; the binary is replaced by hand, as before. The
+test: the same slope view as the screenshot that showed the lines.
+They should be faint or gone, with the terraces and central peaks
+unchanged; failure is lines as strong as before (the smoothing too
+light, or the lines were the octave's) or a floor gone smooth and
+waxy (too much).
+
 ## 2026-12-25: SLDEM2015 over Copernicus, 59 m data in one window
 
 The 59 m tier exists and is public: SLDEM2015, LOLA co-registered with

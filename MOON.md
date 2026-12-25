@@ -63,9 +63,20 @@ One window of finer data stands over Copernicus:
   (1.42 GB of float32 for 30 x 45 degrees) by HTTP range requests for
   just this window. Credit: NASA LOLA team and JAXA SELENE/Kaguya team;
   public domain via PDS/USGS, cite Barker et al. Inside the window the
-  refine pull towards measured elevation continues to level 13 (32 m
-  cells) instead of stopping at level 10, fading to the global grid
-  over the outer 0.12 degrees. Below 59 m the detail is still invented
+  refine pull towards measured elevation continues past level 10
+  instead of stopping there, fading to the global grid over the outer
+  0.12 degrees. Two softenings keep the data's own artefacts from
+  reading as ground: the stored tile is smoothed with a Gaussian of
+  sigma 0.8 px, and at level 13, whose 32 m cells oversample the
+  59 m pixels, the pull is half strength (`TILE_FINE_PULL` in
+  refine.wgsl). The raw tile shows the stereo DEM's facet edges and
+  north-south along-track streaks (one-pixel grooves running up to
+  about 2 km), and a full pull at level 13 turned the bilinear
+  creases into ridges that the shadows deepened into lines down the
+  slopes. Barker et al. put the effective resolution at 60-100 m, so
+  the smoothing matches the data to its real strength rather than
+  discarding measured ground; small craters near 100 m across are a
+  little softer for it. Below 59 m the detail is still invented
   regolith. The crater floor reads -3495 m here against -3381 m on the
   16 px/degree grid, and the terraces and central peaks are in the data
   rather than the noise. Global coverage at this tier is 32 such
