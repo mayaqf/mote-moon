@@ -2078,3 +2078,15 @@ Rows at SORA-Q survived the ridge cut. Per-octave rotation was simulated: FFT an
 ## 2026-12-25: pad clods over four scales
 
 Rows persisted through grain, ridge, warp and splat changes. The arc boundary matched the SLIM pad disc: its returned clod was one 25 cm wave at 2 cm plus a 6 cm wave, a single lattice at exactly SORA-Q range. Spread over four scales (50 cm to 6 cm, tallest about 1 cm, incommensurate seeds); simulated slope halves, height std 4.5 mm to 3.0 mm.
+
+## 2026-12-25: debug switches for the rows at SORA-Q
+
+The rows survived shadows, blend, slide, gaps, lines and every-splat
+toggles, and four rounds of softening (grain, ridge, warp, clod
+scales). Guessing stops: three temporary panel switches, keys 1, 2
+and 3, each zeroing one suspect while bricks are made. 1: no terrain
+octave at level 18 on (cells of 1 m and under). 2: no pad clod round
+SLIM. 3: no colour grain. Bricks are cached, so a switch reloads
+the page with ?debug=fine,clod,grain and the ground is rebuilt
+without the suspect. One screenshot each at the SORA-Q view decides
+which system the rows belong to. Remove once known.

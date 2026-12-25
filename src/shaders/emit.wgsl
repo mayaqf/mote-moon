@@ -502,7 +502,7 @@ fn splats(@builtin(workgroup_id) group: vec3u, @builtin(local_invocation_index) 
         land.folds_from = folds_from(job.level);
         let lands = lands_between(list, spot, p, job.level);
         land.relief = lands.x; land.arid = lands.y; land.tone = lands.z; land.fold = lands.w;
-        let grain = grain_at(spot, h, land);
+        let grain = select(grain_at(spot, h, land), vec2f(0.0), (F.flags & DEBUG_NO_GRAIN) != 0u);   // debug key 3
         let kinds = kinds_between(list, p);
         land.kind = kinds.xyz; land.rock = kinds.w;
         let rock = bareness_at(spot, h, land);
