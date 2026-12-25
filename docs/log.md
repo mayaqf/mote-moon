@@ -2015,3 +2015,7 @@ between 30 m and 90 m, drawn slimmer near the site (width grows with
 distance, full radius by about 600 m), and the halo only reaches full
 spread and strength past about 500 m. Core width holds near 3.8 degrees
 from 60 m to 300 m instead of 38 to 8; far and orbit behaviour unchanged.
+
+## 2026-12-25: SORA-Q viewpoints pulled back
+
+First screenshots: the SORA-Q view eye at 5 cm had ground splats centimetres away filling the picture, and Go to SORA-Q at 0.7 m cropped SLIM at the top. The view eye is now 22 cm over the slope and a little behind the rover; Go to SORA-Q stands about 2 m back and higher, framing rover and whole lander together. Objects stay true scale.

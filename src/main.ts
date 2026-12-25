@@ -163,8 +163,10 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
         walker.hold(camera.eye);    // coarse bricks here claim the eye is deep in rock; stay put until asked to move
     };
     // SORA-Q, 5 m south-west of SLIM at true scale (80 mm; see
-    // slim.wgsl). The eye goes 0.7 m short of it, low, with SLIM
-    // behind it in frame: the photograph it took, from behind it.
+    // slim.wgsl). The eye goes about 2 m short of it and a little
+    // up, so the rover low in frame and SLIM whole behind it both
+    // fit: closer and lower, the lander filled the top of the
+    // picture and was cropped.
     const soraq = (): void => {
         const lat = -13.3160 * Math.PI / 180;
         const lon = 25.2510 * Math.PI / 180;
@@ -179,15 +181,18 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
         camera.speed = 0.5;
         at_(9.0);
         // The rover stands at (-3.54, -3.54), 0.46 m down the slope.
-        camera.look(place(-4.05, -4.05, -0.46 + 0.35), place(-3.54, -3.54, -0.46 + 0.04));
+        camera.look(place(-4.9, -4.9, -0.46 + 0.91), place(-2.2, -2.2, 0.2));
         walker.hold(camera.eye);
     };
-    // The shot itself: the eye where SORA-Q's camera was, some 5 cm
-    // over the slope 5 m south-west of SLIM, looking up at the lander
-    // as in the published photograph. The place is the same estimate
-    // as the rover's; the framing is matched to the photograph, not
-    // measured. The hold keeps the eye there: at 5 cm the walker's
-    // probes would otherwise lift it to standing height.
+    // The shot itself: near where SORA-Q's camera was, 5 m south-west
+    // of SLIM, looking up at the lander as in the published
+    // photograph. The eye sits 22 cm over the slope and a little
+    // behind the rover, not at its 5 cm camera height: at 5 cm the
+    // nearest ground splats are centimetres from the eye and fill
+    // the picture as huge blobs. The place is the same estimate as
+    // the rover's; the framing is matched to the photograph, not
+    // measured. The hold keeps the eye there: the walker's probes
+    // would otherwise lift it to standing height.
     const soraqView = (): void => {
         const lat = -13.3160 * Math.PI / 180;
         const lon = 25.2510 * Math.PI / 180;
@@ -201,7 +206,7 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
         walker.forget();
         camera.speed = 0.5;
         at_(9.0);
-        camera.look(place(-3.54, -3.54, -0.46 + 0.05), place(0, 0, 0.9));
+        camera.look(place(-3.85, -3.85, -0.46 + 0.22), place(0, 0, 1.0));
         walker.hold(camera.eye);
     };
     home();
