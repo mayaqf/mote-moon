@@ -67,7 +67,8 @@ One window of finer data stands over Copernicus:
   instead of stopping there, fading to the global grid over the outer
   0.12 degrees. Two softenings keep the data's own artefacts from
   reading as ground: the stored tile is smoothed with a Gaussian of
-  sigma 0.8 px, and at level 13, whose 32 m cells oversample the
+  sigma 0.5 px (0.8 px was tried first and read too bland on the
+  card, some of the lines being real slump gullies), and at level 13, whose 32 m cells oversample the
   59 m pixels, the pull is half strength (`TILE_FINE_PULL` in
   refine.wgsl). The raw tile shows the stereo DEM's facet edges and
   north-south along-track streaks (one-pixel grooves running up to
