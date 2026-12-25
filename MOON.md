@@ -51,6 +51,27 @@ and would still be 133 MB halved to 32 px/degree, so it waits for a tiled
 or compressed path; plain gzip of the 16 px/degree grid only reaches
 30 MB, not worth a bespoke format yet.
 
+One window of finer data stands over Copernicus:
+
+- `sldem_copernicus_2048_i16.raw` — SLDEM2015 at 512 px/degree (about
+  59 m/px), 4 x 4 degrees centred on Copernicus (lon -22.10..-18.10,
+  lat 7.60..11.60), int16 half-metres, 8.4 MB. SLDEM2015 is LOLA
+  co-registered with Kaguya Terrain Camera stereo (Barker et al. 2016,
+  Icarus 273), covering +/-60 degrees latitude at a typical vertical
+  accuracy of 3-4 m, heights rel. to the same 1737.4 km sphere. Taken
+  from the PDS LOLA node tile `SLDEM2015_512_00N_30N_315_360_FLOAT`
+  (1.42 GB of float32 for 30 x 45 degrees) by HTTP range requests for
+  just this window. Credit: NASA LOLA team and JAXA SELENE/Kaguya team;
+  public domain via PDS/USGS, cite Barker et al. Inside the window the
+  refine pull towards measured elevation continues to level 13 (32 m
+  cells) instead of stopping at level 10, fading to the global grid
+  over the outer 0.12 degrees. Below 59 m the detail is still invented
+  regolith. The crater floor reads -3495 m here against -3381 m on the
+  16 px/degree grid, and the terraces and central peaks are in the data
+  rather than the noise. Global coverage at this tier is 32 such
+  segment files (about 45 GB float, 23 GB as half-metres) before any
+  streaming design; see the log.
+
 Staging, hashes, landmark checks and the conversion script live outside the
 repo in `../mote-moon-data/` (`README.md`, `convert_moon_data.py`). To redo
 the files: download `ldem_16_uint.tif` from the SVS page and run that script
@@ -161,8 +182,10 @@ honestly invisible, which is the point of true scale.
 ## Limits, honestly
 
 - Resolution: 8k colour (about 1.3 km/px) and 16 px/degree elevation
-  (about 1.9 km/px). Craters smaller than a couple of kilometres are
-  procedural, not real. The refine correction still runs down to level 10
+  (about 1.9 km/px), except the SLDEM2015 window over Copernicus at
+  512 px/degree (about 59 m/px). Elsewhere craters smaller than a couple
+  of kilometres are procedural, not real; inside the window, detail
+  below about 59 m still is. The refine correction still runs down to level 10
   (256 m cells), well past the data scale, because each level may only
   move the surface a bounded step and the spline needs the levels to
   converge; finer data just means the coarse levels start closer.

@@ -3,6 +3,47 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-25: SLDEM2015 over Copernicus, 59 m data in one window
+
+The 59 m tier exists and is public: SLDEM2015, LOLA co-registered with
+Kaguya Terrain Camera stereo (Barker et al. 2016), 512 px/degree
+between +/-60 degrees latitude, heights on the same 1737.4 km sphere,
+vertical accuracy 3-4 m. On the PDS LOLA node it is 32 segment files
+of 30 x 45 degrees, 1.42 GB of float32 each, about 45 GB in all; USGS
+Astrogeology has the same as one 22 GB GeoTIFF. Neither is a download
+to make whole, but the segments accept HTTP range requests, so a
+4 x 4 degree window over Copernicus (2048 square) was cut out row by
+row and stored as half-metres, 8.4 MB. The hillshade shows the
+terraces and central peaks plainly; the floor reads -3495 m against
+-3381 m on the 16 px/degree grid, which smooths the crater.
+
+In refine, the pull towards measured elevation now runs to level 13
+(32 m cells) inside the window, fading to the global grid over the
+outer 0.12 degrees, and stops at level 10 outside it as before. One
+more texture, binding 14; no storage buffers added. Build green; not
+yet seen on a card. The test: start above Copernicus, fly down into
+the crater, and the terraces, central peaks and small floor craters
+should be the real ones, holding their shape as the eye drops, where
+before they were octave noise. Failure looks like a seam or step at
+the window edge (about 2 degrees out), terraces doubled or offset
+(the window misregistered), or the floor at the wrong height against
+the rim.
+
+Global cover is a streaming problem, not a file: at 512 px/degree the
++/-60 degree band is 184320 x 61440 samples, 23 GB as half-metres.
+Cut into 4 degree windows like this one there are 90 x 30 of them,
+8.4 MB each raw, perhaps 3-4 MB with a delta-plus-deflate or PNG16
+encoding. The design that fits the engine: keep the global grid for
+coarse levels, fetch windows around the eye into a small atlas of
+r16sint textures (say 8 slots, 67 MB), pass their bounds to refine as
+uniforms, and let the pull use whichever window holds the point,
+fading at edges as now. Bricks already made keep the surface they
+were made with, so a window arriving late only changes ground made
+afterwards; that wants the same care as the SLIM pad, or the surface
+steps under the eye. Fetching must also not wait on the frame: the
+governor paces ground making, and a missing window is just the global
+grid, which is the honest fallback everywhere today.
+
 ## 2026-12-24: Back to the start no longer goes underground
 
 From orbit, Back to the start went black for seconds, as if underground;

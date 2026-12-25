@@ -379,10 +379,21 @@ fn rough_row(job: Job, origin: vec3i, first: u32, yz: vec2u, busy: bool) -> u32 
                 // parent still meet; below the data, the octave above is the
                 // regolith detail. Weights are spline controls, so this is the
                 // DEM smoothed by the spline, not the DEM to the metre.
-                if (job.level <= 10u) {
+                if (job.level <= 13u) {
+                    // Inside the SLDEM2015 window the measured surface is
+                    // 59 m data, so the pull continues to level 13 (32 m
+                    // cells); outside it the global grid is 1.9 km data
+                    // and the pull stops at level 10 as before, leaving
+                    // the octave to be the detail. The tile fades out at
+                    // its edges (moon-elev.wgsl), so no seam opens.
                     let spot = Spot(at, vec3f(0.0));
-                    let wanted = (altitude(spot) - moon_elevation(normalize(metres(spot)))) / cell_size(job.level);
-                    value += clamp(wanted - value, -1.5, 1.5);
+                    let dir = normalize(metres(spot));
+                    let tile = moon_tile_elevation(dir);
+                    if (job.level <= 10u || tile.y > 0.0) {
+                        let measured = mix(moon_elevation(dir), tile.x, tile.y);
+                        let wanted = (altitude(spot) - measured) / cell_size(job.level);
+                        value += clamp(wanted - value, -1.5, 1.5);
+                    }
                 }
             }
         }

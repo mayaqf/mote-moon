@@ -52,7 +52,7 @@ export async function makeAgain(gpu: Gpu, ground: Ground, bare = false): Promise
         encoder.copyBufferToBuffer(tally, 0, order, 0, 12);
         const make = encoder.beginComputePass();
         if (!bare) run(make, recall, bind(gpu, recall, lists, nodes, null, null, stock), null);
-        run(make, refine, bind(gpu, refine, lists, field, null, made, again, null, null, null, null, null, null, ground.moon.elev.createView()), null);
+        run(make, refine, bind(gpu, refine, lists, field, null, made, again, null, null, null, null, null, null, ground.moon.elev.createView(), null, null, ground.moon.tile.createView()), null);
         run(make, compare, bind(gpu, compare, null, nodes, lists, tally, field, again), null);
         make.end();
         device.queue.submit([encoder.finish()]);
@@ -127,7 +127,7 @@ export async function wholeNodes(gpu: Gpu, ground: Ground): Promise<GPUBuffer> {
     };
     const counted = bind(gpu, count, null, null, null, tally, null, null, found);
     const recalled = bind(gpu, recall, lists, nodes, null, null, stock);
-    const made = bind(gpu, refine, lists, field, null, unused, null, null, null, null, null, null, null, ground.moon.elev.createView());
+    const made = bind(gpu, refine, lists, field, null, unused, null, null, null, null, null, null, null, ground.moon.elev.createView(), null, null, ground.moon.tile.createView());
     for (let k = 0; k < parts; k++) {
         run(main, bind(gpu, main, { buffer: which, offset: k * 256, size: 16 }, nodes, lists, tally, null, null, found, stock, null, whole), AT_ONCE / 64);
         run(count, counted, 1);
