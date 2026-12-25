@@ -3,6 +3,19 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-25: sigma 0.5, half the lines kept
+
+Seen on the card: at sigma 0.8 px the lines are no longer obvious,
+but the slopes read blander, some of the lines having been real
+slump gullies. The owner chose the middle. The tile is remade from
+the raw window at sigma 0.5 px, reflect edges: range -3713..850 m,
+floor centre -3495 m as before, Laplacian standard deviation
+7.1 m against 9.8 m raw and 4.7 m at sigma 0.8. `TILE_FINE_PULL`
+stays 0.5. Build green; the binary is replaced by hand. The test is
+the same slope view again: some line and texture back, without the
+hard streaks of the raw tile; failure either way is the owner's
+call between bland and streaky.
+
 ## 2026-12-25: the SLDEM window softened, streaks and oversampling
 
 Seen on the card the same day: the terraces hold, but thin dark lines
