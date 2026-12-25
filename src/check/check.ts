@@ -8,7 +8,7 @@ import { Governor } from '../gpu/governor.ts';
 import { DEFAULT_LOOK, Renderer, type Pops } from '../gpu/frame.ts';
 import { Records, structLayout } from '../gpu/layout.ts';
 import { COMMON, bind, computeProgram, shaderText } from '../gpu/programs.ts';
-import { makeAgain, openTwins, refineElsewhere, wholeNodes } from './again.ts';
+import { makeAgain, openTwins, refineBlanks, refineElsewhere, wholeNodes } from './again.ts';
 import { hullHoldsTight } from './hull.ts';
 import { chartChecks } from './charts.ts';
 import { lightChecks } from './light.ts';
@@ -184,10 +184,11 @@ async function worldIsRound(gpu: Gpu): Promise<string> {
         device.queue.writeBuffer(lists, k * LIST_BYTES, job.bytes);
     }
     const program = await refineElsewhere(gpu);
+    const blanks = refineBlanks(gpu);
     const encoder = device.createCommandEncoder();
     const pass = encoder.beginComputePass();
     pass.setPipeline(program);
-    pass.setBindGroup(0, bind(gpu, program, lists, field, null, made, fresh));
+    pass.setBindGroup(0, bind(gpu, program, lists, field, blanks.frame, made, fresh, null, null, null, null, null, null, blanks.moon, null, null, blanks.moon, blanks.moon));
     pass.dispatchWorkgroups(roots);
     pass.end();
     device.queue.submit([encoder.finish()]);
@@ -243,11 +244,12 @@ async function refinesExactly(gpu: Gpu): Promise<string> {
         device.queue.writeBuffer(lists, k * LIST_BYTES, job.bytes);
     }
     const programs = await Promise.all([refineElsewhere(gpu), refineElsewhere(gpu, { LIST_BASE: kids, HALVES: 1 })]);
+    const blanks = refineBlanks(gpu);
     const encoder = device.createCommandEncoder();
     const pass = encoder.beginComputePass();
     programs.forEach((program, k) => {
         pass.setPipeline(program);
-        pass.setBindGroup(0, bind(gpu, program, lists, field, null, made, fresh));
+        pass.setBindGroup(0, bind(gpu, program, lists, field, blanks.frame, made, fresh, null, null, null, null, null, null, blanks.moon, null, null, blanks.moon, blanks.moon));
         pass.dispatchWorkgroups(kids * (k + 1));
     });
     pass.end();
@@ -894,7 +896,7 @@ async function remake(gpu: Gpu, renderer: Renderer, ground: Ground): Promise<Rem
     for (let part = 0; part * PART * LIST_BYTES < r.lists.size; part++) {
         const lists = { buffer: r.lists, offset: part * PART * LIST_BYTES };
         run(r.gather, bind(gpu, r.gather, lists, nodes, field, renderer.uniform, stock), null, part * 24);
-        run(r.refine, bind(gpu, r.refine, lists, field, null, r.made, r.fresh, null, null, null, null, null, null, ground.moon.elev.createView(), null, null, ground.moon.tiles[0]!.createView(), ground.moon.tiles[1]!.createView()), null, part * 24 + 12);
+        run(r.refine, bind(gpu, r.refine, lists, field, renderer.uniform, r.made, r.fresh, null, null, null, null, null, null, ground.moon.elev.createView(), null, null, ground.moon.tiles[0]!.createView(), ground.moon.tiles[1]!.createView()), null, part * 24 + 12);
         run(r.missed, bind(gpu, r.missed, lists, ground.pages, r.fresh, null, tally), null, part * 24);
         const count_ = liftStones ? r.lifted : r.hanging;
         run(count_, bind(gpu, count_, lists, null, r.fresh, null, null, null, hanging), null, part * 24);

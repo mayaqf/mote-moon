@@ -221,9 +221,9 @@ export async function buildGround(gpu: Gpu, room: Room = roomOf(Math.min(ROOM_SH
                 keep: bind(gpu, keep, b.lists, b.nodes, b.field, null, b.stock),
                 recall: bind(gpu, recall, b.lists, b.nodes, null, null, b.stock),
                 // Binding 11 is the LOLA elevation (moon-elev.wgsl).
-                again: bind(gpu, refineAgain, b.lists, b.field, null, b.made, null, null, null, null, null, null, null, moon.elev.createView(), null, null, moon.tiles[0]!.createView(), moon.tiles[1]!.createView()),
-                splits: bind(gpu, refineSplits, b.lists, b.field, null, b.made, null, null, null, null, null, null, null, moon.elev.createView(), null, null, moon.tiles[0]!.createView(), moon.tiles[1]!.createView()),
-                kids: bind(gpu, refine, b.lists, b.field, null, b.made, null, null, null, null, null, null, null, moon.elev.createView(), null, null, moon.tiles[0]!.createView(), moon.tiles[1]!.createView()),
+                again: bind(gpu, refineAgain, b.lists, b.field, desk.uniform, b.made, null, null, null, null, null, null, null, moon.elev.createView(), null, null, moon.tiles[0]!.createView(), moon.tiles[1]!.createView()),
+                splits: bind(gpu, refineSplits, b.lists, b.field, desk.uniform, b.made, null, null, null, null, null, null, null, moon.elev.createView(), null, null, moon.tiles[0]!.createView(), moon.tiles[1]!.createView()),
+                kids: bind(gpu, refine, b.lists, b.field, desk.uniform, b.made, null, null, null, null, null, null, null, moon.elev.createView(), null, null, moon.tiles[0]!.createView(), moon.tiles[1]!.createView()),
                 cells: bind(gpu, cells, b.lists, b.field, null, b.place, null, b.table, b.nodes, b.control, desk.uniform, b.made, queue),
                 // Bindings 12-13 are the LROC colour and its sampler (moon-colour.wgsl).
                 splatter: bind(gpu, splatter, b.lists, b.field, null, b.place, b.look, null, null, null, desk.uniform, b.made, queue, null, moon.colour.createView(), moon.sampler),

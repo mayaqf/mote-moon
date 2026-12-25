@@ -20,6 +20,15 @@ export const refineElsewhere = (gpu: Gpu, constants: Record<string, number> = {}
     return changed;
 } });
 
+
+/** refine.wgsl reads the frame uniform (binding 2) for the debug switches, and the Moon textures
+ * (11, 14, 15); checks that have no frame or Moon of their own bind blanks: flags 0, elevation 0. */
+export function refineBlanks(gpu: Gpu): { frame: GPUBuffer; moon: GPUTextureView; destroy(): void } {
+    const frame = gpu.device.createBuffer({ size: 384, usage: GPUBufferUsage.UNIFORM });
+    const tex = gpu.device.createTexture({ size: [1, 1], format: 'r16sint', usage: GPUTextureUsage.TEXTURE_BINDING });
+    return { frame, moon: tex.createView(), destroy: () => { frame.destroy(); tex.destroy(); } };
+}
+
 export interface Again { bricks: number; words: number; wrong: number; lost: number; most: number; levels: number[] }
 
 /** `bare`: leaves the stones out they were made with. Then many must differ, or this proves nothing. */
@@ -52,7 +61,7 @@ export async function makeAgain(gpu: Gpu, ground: Ground, bare = false): Promise
         encoder.copyBufferToBuffer(tally, 0, order, 0, 12);
         const make = encoder.beginComputePass();
         if (!bare) run(make, recall, bind(gpu, recall, lists, nodes, null, null, stock), null);
-        run(make, refine, bind(gpu, refine, lists, field, null, made, again, null, null, null, null, null, null, ground.moon.elev.createView(), null, null, ground.moon.tiles[0]!.createView(), ground.moon.tiles[1]!.createView()), null);
+        run(make, refine, bind(gpu, refine, lists, field, refineBlanks(gpu).frame, made, again, null, null, null, null, null, null, ground.moon.elev.createView(), null, null, ground.moon.tiles[0]!.createView(), ground.moon.tiles[1]!.createView()), null);
         run(make, compare, bind(gpu, compare, null, nodes, lists, tally, field, again), null);
         make.end();
         device.queue.submit([encoder.finish()]);
@@ -127,7 +136,7 @@ export async function wholeNodes(gpu: Gpu, ground: Ground): Promise<GPUBuffer> {
     };
     const counted = bind(gpu, count, null, null, null, tally, null, null, found);
     const recalled = bind(gpu, recall, lists, nodes, null, null, stock);
-    const made = bind(gpu, refine, lists, field, null, unused, null, null, null, null, null, null, null, ground.moon.elev.createView(), null, null, ground.moon.tiles[0]!.createView(), ground.moon.tiles[1]!.createView());
+    const made = bind(gpu, refine, lists, field, refineBlanks(gpu).frame, unused, null, null, null, null, null, null, null, ground.moon.elev.createView(), null, null, ground.moon.tiles[0]!.createView(), ground.moon.tiles[1]!.createView());
     for (let k = 0; k < parts; k++) {
         run(main, bind(gpu, main, { buffer: which, offset: k * 256, size: 16 }, nodes, lists, tally, null, null, found, stock, null, whole), AT_ONCE / 64);
         run(count, counted, 1);

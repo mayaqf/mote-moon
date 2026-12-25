@@ -2090,3 +2090,7 @@ SLIM. 3: no colour grain. Bricks are cached, so a switch reloads
 the page with ?debug=fine,clod,grain and the ground is rebuilt
 without the suspect. One screenshot each at the SORA-Q view decides
 which system the rows belong to. Remove once known.
+
+## 2026-12-25: refine binds the frame uniform
+
+The debug switches made refine.wgsl read F.flags, so its bind group layout gained binding 2, which every host site still passed as null: six entries against seven expected, and the page died at load. Ground now binds desk.uniform there; the checks bind a blank frame (flags 0), and the two checks with no Moon bind blank elevation textures too.
