@@ -3,6 +3,20 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-25: the pillar tall enough for orbit
+
+12 km of pillar was nothing from the orbit view, some 3300 km up,
+where the Moon fills about 40 degrees: at the limb it spanned a
+third of a degree. Now it stands 350 km tall, about a tenth of the
+disc across at the limb and near 4 degrees long there, with the
+height fall spread to match (120 km scale in place of 3.5 km), so
+it is no brighter at the ground than before and thins to nothing
+at the top: half light near 80 km up, a fifth at 200 km. Near the
+site nothing changed. From the start above Copernicus it still
+cannot be seen, and should not: SLIM is 50 degrees round the Moon,
+1530 km away past the limb, and the pillar would need to stand
+near 1000 km tall to show over the horizon there.
+
 ## 2026-12-25: a pillar of light over SLIM
 
 Asked for a route marker or a flag; the pillar alone was chosen to try

@@ -155,12 +155,16 @@ as JPEG quality 92.
 JAXA's SLIM lander stands where it landed, at true scale. Press Y (or the
 "Go to SLIM" panel button) to fly to it; from orbit a 2.7 m lander is
 honestly invisible, which is the point of true scale. So a pillar of
-light stands over the site instead: 25 m wide, fading out by 12 km up,
+light stands over the site instead: 25 m wide at the ground and some
+350 km tall, fading with height so it can be picked out from orbit,
 in a blue the Moon does not make. It is a virtual marker and nothing
 more. It is not in the density field, casts no shadow, and the walker
 never meets it; each pixel adds its glow behind whatever ground it
-already shows, so hills hide it as they should. Within about 150 m of
-the site it fades away, so the close view of the lander is the real one.
+already shows, so hills hide it as they should. It fades in between
+30 m and 90 m from the site, so the close view of the lander is the
+real one. From the start above Copernicus it cannot be seen at all:
+the site is some 50 degrees round the Moon, past the limb, and a
+pillar would need to stand near 1000 km tall to peek over.
 The panel switch "SLIM beacon" (Q, or `mote.beacon(false)`) turns it
 off; it is on by default.
 

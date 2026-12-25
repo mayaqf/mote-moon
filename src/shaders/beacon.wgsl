@@ -12,7 +12,7 @@
 const BEACON_AT = vec3f(1528337.0, -399950.4, -720843.1);
 const BEACON_UP = vec3f(0.88013, -0.23032, -0.41512);   // straight up at the site, as SLIM_UP
 const BEACON_WIDE = 25.0;        // metres, the pillar's own radius
-const BEACON_TALL = 12000.0;     // metres, where it has faded away
+const BEACON_TALL = 350000.0;    // metres, where it has faded away: tall enough to read from orbit
 const BEACON_COLOUR = vec3f(0.30, 0.75, 1.0);   // a colour the Moon does not make
 
 // Light the pillar adds along a ray from the eye. `far` is how far the
@@ -55,7 +55,10 @@ fn beacon_glow(view: vec3f, far: f32) -> vec3f {
     let halo_wide = wide * (1.5 + 1.5 * clamp(away / 500.0, 0.0, 1.0));
     let halo = exp(-(miss / halo_wide) * (miss / halo_wide));
     let halo_light = 0.16 * clamp((away - 60.0) / 440.0, 0.0, 1.0);
-    // Bright at the ground, gone by the top.
-    let fade = exp(-high / 3500.0) * (1.0 - smoothstep(BEACON_TALL * 0.6, BEACON_TALL, high));
+    // Bright at the ground, gone by the top. The fall is spread over
+    // the whole height, so from orbit the pillar is a line of light
+    // some 350 km long, brightest where it meets the ground, and no
+    // brighter anywhere than it was when it stood 12 km tall.
+    let fade = exp(-high / 120000.0) * (1.0 - smoothstep(BEACON_TALL * 0.6, BEACON_TALL, high));
     return BEACON_COLOUR * (core * 0.55 + halo * halo_light) * fade * near_fade;
 }
