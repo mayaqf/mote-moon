@@ -23,6 +23,7 @@ override KEEP_LAND : bool = false;      // for bricks that get splats: `made` ge
 const ROWS  = 361u;             // of weights in a brick: SIDE * SIDE
 const GROUP = 192u;             // threads: 181 make rows, two each
 const NEAR  = 4.0;              // cells of the parent: further from the surface no detail will ever matter
+const TILE_FINE_PULL = 0.5;     // Moon: how hard level 13 pulls to the 59 m tile, whose pixels its 32 m cells oversample
 
 // The 11 x 11 x 11 parent weights needed, two to a word as they are stored: 6 words a row.
 var<workgroup> src : array<u32, 726>;
@@ -381,18 +382,27 @@ fn rough_row(job: Job, origin: vec3i, first: u32, yz: vec2u, busy: bool) -> u32 
                 // DEM smoothed by the spline, not the DEM to the metre.
                 if (job.level <= 13u) {
                     // Inside the SLDEM2015 window the measured surface is
-                    // 59 m data, so the pull continues to level 13 (32 m
-                    // cells); outside it the global grid is 1.9 km data
-                    // and the pull stops at level 10 as before, leaving
-                    // the octave to be the detail. The tile fades out at
+                    // 59 m data, so the pull continues past level 10;
+                    // outside it the global grid is 1.9 km data and the
+                    // pull stops at level 10 as before, leaving the
+                    // octave to be the detail. The tile fades out at
                     // its edges (moon-elev.wgsl), so no seam opens.
+                    // At level 13 the cells (32 m) are finer than the
+                    // data (59 m), and a full pull oversamples it: the
+                    // creases of the bilinear read become ridges, and
+                    // the along-track streaks in the stereo DEM show
+                    // as lines down the slopes. Half strength there
+                    // (TILE_FINE_PULL) lets the octave share the last
+                    // step. The tile itself is smoothed a little for
+                    // the same reason (see MOON.md).
                     let spot = Spot(at, vec3f(0.0));
                     let dir = normalize(metres(spot));
                     let tile = moon_tile_elevation(dir);
                     if (job.level <= 10u || tile.y > 0.0) {
                         let measured = mix(moon_elevation(dir), tile.x, tile.y);
                         let wanted = (altitude(spot) - measured) / cell_size(job.level);
-                        value += clamp(wanted - value, -1.5, 1.5);
+                        let pull = select(1.0, TILE_FINE_PULL, job.level == 13u);
+                        value += pull * clamp(wanted - value, -1.5, 1.5);
                     }
                 }
             }
