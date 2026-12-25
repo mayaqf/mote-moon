@@ -3,6 +3,24 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-25: fins on the slope, thirty bad pixels
+
+Seen on the card at sigma 0.5: the balance is right, but black
+shark-fin spikes stand on the slope, sharper still in the raw tile.
+They are in the data. Against a 3 x 3 median the raw window has 30
+single pixels more than 30 m out, 18 spikes and 12 pits, every one
+isolated; the two in the picture are +883 m and +694 m at about
+9.43 N and 9.36 N, 19.00 W, on the east inner wall, where the
+surrounding slope reads about -2374 m and -2118 m. Below 30 m the
+counts climb into real steep ground (826 pixels past 20 m), so 30 m
+is where the outliers stop and the terrain starts. The tile is
+remade with those 30 pixels set to their median, then the same
+sigma 0.5 smoothing: range and floor unchanged, the largest
+remaining step against a 3 x 3 median falls from 504 m to 24 m, and
+the hillshade of the east wall is clean where the fins stood. Build
+green; the binary is replaced by hand. The test is the same slope:
+no fins, lines and texture as at sigma 0.5 before.
+
 ## 2026-12-25: sigma 0.5, half the lines kept
 
 Seen on the card: at sigma 0.8 px the lines are no longer obvious,
