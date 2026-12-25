@@ -25,8 +25,9 @@ fn beacon_glow(view: vec3f, far: f32) -> vec3f {
     let base = BEACON_AT + F.middle;
     let away = length(base);
     // Close in, no pillar: at the viewpoint 12 m off it would wash over
-    // the lander. It comes in as the eye draws back.
-    let near_fade = smoothstep(60.0, 300.0, away);
+    // the lander. It comes in between 30 m and 90 m as the eye draws
+    // back, narrow enough by then to read as a column, not a wash.
+    let near_fade = smoothstep(30.0, 90.0, away);
     if (near_fade <= 0.0) { return vec3f(0.0); }
     // Closest approach of the ray to the axis, a segment from the ground
     // to BEACON_TALL. Solve for the pair of nearest points, then hold the
@@ -41,12 +42,20 @@ fn beacon_glow(view: vec3f, far: f32) -> vec3f {
     along = max(d + b * high, 0.0);
     if (along <= 0.0 || along > far + BEACON_WIDE) { return vec3f(0.0); }
     let miss = length(view * along - (base + BEACON_UP * high));
+    // Near the site the pillar is drawn slimmer than its own radius:
+    // 25 m across a few hundred metres away fills the screen. The width
+    // grows with distance, reaching the full radius by about 600 m.
     // Never thinner than a couple of pixels, or from orbit it is not
-    // there at all: the width grows with distance past its own radius.
-    let wide = max(BEACON_WIDE, along * 1.6 / F.focal);
+    // there at all.
+    let slim = min(BEACON_WIDE, max(2.0, away * 0.04));
+    let wide = max(slim, along * 1.6 / F.focal);
     let core = exp(-(miss / wide) * (miss / wide));
-    let halo = exp(-(miss / (wide * 3.0)) * (miss / (wide * 3.0)));
+    // The halo is the wash: close in it is narrower and fainter, and
+    // only reaches its full spread and strength past about 500 m.
+    let halo_wide = wide * (1.5 + 1.5 * clamp(away / 500.0, 0.0, 1.0));
+    let halo = exp(-(miss / halo_wide) * (miss / halo_wide));
+    let halo_light = 0.16 * clamp((away - 60.0) / 440.0, 0.0, 1.0);
     // Bright at the ground, gone by the top.
     let fade = exp(-high / 3500.0) * (1.0 - smoothstep(BEACON_TALL * 0.6, BEACON_TALL, high));
-    return BEACON_COLOUR * (core * 0.55 + halo * 0.16) * fade * near_fade;
+    return BEACON_COLOUR * (core * 0.55 + halo * halo_light) * fade * near_fade;
 }

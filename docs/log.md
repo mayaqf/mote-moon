@@ -1979,3 +1979,13 @@ The SLIM viewpoint rows (eye height, hold and probe, drift) did their work: the 
 ## 2026-12-25: beacon near fade
 
 At a few hundred metres the pillar was still near transparent: the 150 m to 1.5 km fade was far too slow. Tightened to 60 m to 300 m, so the close view stays clean and the pillar is plain from a short pull back.
+
+## 2026-12-25: beacon comes in as a column
+
+Pulling back from SLIM, the pillar arrived as a blue wash over the whole
+screen before narrowing far away: a 25 m radius with a 3x halo is enormous
+a few hundred metres off, however faint the near fade. Now it fades in
+between 30 m and 90 m, drawn slimmer near the site (width grows with
+distance, full radius by about 600 m), and the halo only reaches full
+spread and strength past about 500 m. Core width holds near 3.8 degrees
+from 60 m to 300 m instead of 38 to 8; far and orbit behaviour unchanged.
