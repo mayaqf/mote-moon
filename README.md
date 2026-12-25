@@ -4,7 +4,7 @@ https://github.com/user-attachments/assets/ffcca0dc-47c8-4392-9b35-afbd24574ba5
 
 # mote-moon
 
-[SLIM at sunset](assets/media/mote-moon-demo.jpg)
+![SLIM at sunset](assets/media/mote-moon-demo.jpg)
 
 The real Moon, drawn by [mote](https://github.com/3merillon/mote): a WebGPU
 engine that makes whole worlds as Gaussian splats straight from a density
