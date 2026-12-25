@@ -143,21 +143,23 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
     // SLIM, where it landed (13.3160 S, 25.2510 E; see slim.wgsl). At true
     // scale it is invisible until the eye is metres away, so this puts the
     // eye 12 m off, west of it where the solar panel faces, in local
-    // morning light. The elevation is the LOLA grid value at the site.
+    // morning light. The elevation is the SLDEM2015 height at the site,
+    // and the eye's height is over the slope where it stands, which lies
+    // about 0.8 m below the site 6 m to the south.
     const slim = (): void => {
         const lat = -13.3160 * Math.PI / 180;
         const lon = 25.2510 * Math.PI / 180;
         const up: Vec3 = [Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon)];
         const east: Vec3 = [-Math.sin(lon), 0, -Math.cos(lon)];
         const north: Vec3 = [-Math.sin(lat) * Math.cos(lon), Math.cos(lat), Math.sin(lat) * Math.sin(lon)];
-        const ground = RADIUS - 1019;
+        const ground = RADIUS - 912.4;
         const place = (e: number, n: number, h: number): Vec3 => [0, 1, 2].map((k) =>
             up[k]! * (ground + h) + east[k]! * e + north[k]! * n) as Vec3;
         walk(false);
         walker.forget();
         camera.speed = 3;
         at_(9.0);
-        camera.look(place(-10, -6, 4.5), place(0, 0, 1.2));
+        camera.look(place(-10, -6, 3.7), place(0, 0, 1.2));
         walker.hold(camera.eye);    // coarse bricks here claim the eye is deep in rock; stay put until asked to move
     };
     home();
@@ -241,7 +243,7 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
             panel.refresh();
             panel.row('Sun above the horizon', `${sunHeight(look.sun, camera.eye).toFixed(1)}\u00b0`);
             panel.row('Above the ground', Number.isFinite(walker.clearance) ? `${walker.clearance < 10 ? walker.clearance.toFixed(1) : count(Math.round(walker.clearance))} m` : '');
-            // While SLIM's black picture is chased: at the viewpoint these read -1014.5 m, on, and 0.00 m,
+            // While SLIM's black picture is chased: at the viewpoint these read about -908.7 m, on, and 0.00 m,
             // whatever the probes claim. If they still do when the picture is black, the eye never moved
             // and the ground or the drawing is at fault, not the walker.
             panel.row('Eye height over R', `${(Math.hypot(...camera.eye) - RADIUS).toFixed(1)} m`);

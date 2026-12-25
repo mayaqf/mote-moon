@@ -51,7 +51,7 @@ and would still be 133 MB halved to 32 px/degree, so it waits for a tiled
 or compressed path; plain gzip of the 16 px/degree grid only reaches
 30 MB, not worth a bespoke format yet.
 
-One window of finer data stands over Copernicus:
+Two windows of finer data stand over Copernicus and SLIM's landing site:
 
 - `sldem_copernicus_2048_i16.raw` — SLDEM2015 at 512 px/degree (about
   59 m/px), 4 x 4 degrees centred on Copernicus (lon -22.10..-18.10,
@@ -90,6 +90,20 @@ One window of finer data stands over Copernicus:
   segment files (about 45 GB float, 23 GB as half-metres) before any
   streaming design; see the log.
 
+- `sldem_slim_2048_i16.raw` — the same SLDEM2015 tier, 4 x 4 degrees
+  centred near SLIM's landing site (lon 23.252..27.252,
+  lat -15.316..-11.316), int16 half-metres, 8.4 MB, cut from the PDS
+  LOLA node the same way. It gets the same treatment as the Copernicus
+  window, for the same reasons: 56 single-pixel outliers more than 30 m
+  off their 3 x 3 median (25 spikes, 31 pits, the worst +492 m and
+  -450 m) are replaced by their median, then a Gaussian smoothing of
+  sigma 0.5 px. At the landing site the window reads -912.4 m, where
+  LRO puts the lander at -912 m and the 16 px/degree grid read
+  -1019 m; the slope there falls to the south at about 7 degrees
+  (0.13 of rise to the north over a 100 m baseline, next to none to
+  the east). Shioli crater itself is under the data's strength: at
+  59 m/px it does not close into a hollow in the hillshade.
+
 Staging, hashes, landmark checks and the conversion script live outside the
 repo in `../mote-moon-data/` (`README.md`, `convert_moon_data.py`). To redo
 the files: download `ldem_16_uint.tif` from the SVS page and run that script
@@ -109,7 +123,9 @@ as JPEG quality 92.
   towards -z because the world is right-handed; longitude is
   `atan2(-z, x)`, checked against Copernicus, Tycho and Mare Crisium).
 - `src/shaders/moon-elev.wgsl`, `moon-colour.wgsl` — new. Sample the LOLA
-  elevation (r16sint, binding 11, bilinear by hand) and the LROC colour
+  elevation (r16sint, binding 11, bilinear by hand), the two SLDEM2015
+  windows (r16sint, bindings 14-15, bounds in a small table so a
+  streamed set can take their place) and the LROC colour
   (rgba8unorm-srgb, bindings 12-13).
 - `src/shaders/refine.wgsl` — down to level 10 (256 m cells) each level moves
   the parent's surface towards the measured elevation by a bounded step
@@ -141,44 +157,42 @@ JAXA's SLIM lander stands where it landed, at true scale. Press Y (or the
 honestly invisible, which is the point of true scale.
 
 - Place: 13.3160 S, 25.2510 E by Shioli crater, the landing site estimated
-  by the NASA LRO team and published by JAXA. It sits on the drawn ground:
-  the LOLA grid value there is -1019 m, where LRO puts the lander at
-  -912 m; the grid is 1.9 km/px and smooths the crater slope away. The
-  drawn ground there turned out metres higher than the grid, with a
-  procedural boulder of several metres on the spot, and the lander was
-  buried under its own scenery. So the field round the site is blended
-  to a level pad at the grid height (full within 10 m, gone by 24 m at
-  the fine levels) and the stone rule keeps standing stones out of the
-  same disc. The real site is a slope; the pad is a small fiction of
-  the size of the uncertainty, and the lander sits on it sunk a little,
-  legs splayed. The blend starts coarse and wide, though: cut at 24 m
-  only, the pad sat in a pit under the coarse field's slope, some 100 m
-  of crater side the grid smooths away, standing as a wall round the
-  disc and a ceiling over it. Its shadow, drawn into the sun charts
-  from coarse bricks the eye never sees, put the whole site in the
-  dark at a sun 75 degrees up, though with shadows off the lander
-  stood lit in its pit. From level 10 the blend reaches three cells
-  out (768 m there, halving each level to the 24 m disc), easing the
-  slope back over hundreds of metres so the sky is open and the
-  charts and the eye see the same ground. The clearing is wider than
-  the uncertainty; from orbit it is under a colour pixel wide.
-  The leap there also pins the eye to its viewpoint until the visitor
-  asks to move. The walker's probes, answered from coarse bricks whose
-  smoothed slope lies some 100 m from the drawn ground here, once threw
-  the eye 114 m up in a frame; a timed reprieve only postponed it, and
-  ending the hold when the probes sounded plausible was no better,
-  since a coarse answer can sound plausible for a frame and the next
-  one resumes the rate-limited push along the coarse slope, into the
-  drawn ground, until the picture goes black. So the probes report but
-  do not move the eye at all after the leap; looking round keeps the
-  hold, a movement key ends it, and near the viewpoint the push out of
-  rock may not take the eye below the height it was put at. A claim
-  that the eye is more than 8 m inside rock is not believed at all,
-  wherever it comes from: finer ground can grow round an eye by a
-  boulder's worth, not by a crater slope. While such a claim stands,
-  the eye may fly level or up but not down into ground it knows
-  nothing of. The push out of rock stays rate limited for the claims
-  that are believed.
+  by the NASA LRO team and published by JAXA. It sits on the measured
+  slope: the SLDEM2015 window reads -912.4 m there, against LRO's
+  -912 m, where the 1.9 km LOLA grid read -1019 m and smoothed the
+  crater slope away. Before the window, the field round the site was
+  blended to a level pad at the grid height, and the blend had to start
+  coarse and wide (level 10, three cells out, 768 m there) or the pad
+  sat in a pit under the coarse field's slope, some 100 m of crater
+  side standing as a wall and a ceiling over it, whose shadow in the
+  sun charts put the whole site in the dark at a sun 75 degrees up.
+  Now the measured pull brings every level to level 13 towards the
+  window's slope, coarse bricks included, so the charts and the eye
+  see the same ground and the sky is open without the wide clearing.
+  What remains is small: within 6 m the field is blended to the
+  measured slope itself (a plane rising 0.13 to the north, gone by
+  16 m, fine levels only), so the octave below the data and any
+  swallowed stone cannot bury the lander, the stone rule keeps standing
+  stones out of a 24 m disc, and a share of the regolith roughness is
+  returned inside the clearing, scaled to a quarter under the lander
+  so it neither floats nor sinks. The slope is real; only the last few
+  metres of invented detail are taken out. The leap there also pins
+  the eye to its viewpoint until the visitor asks to move. The walker's
+  probes, answered from coarse bricks whose smoothed slope once lay
+  some 100 m from the drawn ground here, threw the eye 114 m up in a
+  frame; a timed reprieve only postponed it, and ending the hold when
+  the probes sounded plausible was no better, since a coarse answer can
+  sound plausible for a frame and the next one resumes the rate-limited
+  push along the coarse slope, into the drawn ground, until the picture
+  goes black. So the probes report but do not move the eye at all after
+  the leap; looking round keeps the hold, a movement key ends it, and
+  near the viewpoint the push out of rock may not take the eye below
+  the height it was put at. A claim that the eye is more than 8 m
+  inside rock is not believed at all, wherever it comes from: finer
+  ground can grow round an eye by a boulder's worth, not by a crater
+  slope. While such a claim stands, the eye may fly level or up but
+  not down into ground it knows nothing of. The push out of rock stays
+  rate limited for the claims that are believed.
 - Shape: about 2.7 m wide, 1.7 m thick, 2.4 m tall (JAXA), as a gold-foil
   box with the dark solar panel on its west face, two engine bells on top,
   legs, a dish and a camera box. It is a signed-distance shape unioned
@@ -200,9 +214,10 @@ honestly invisible, which is the point of true scale.
 ## Limits, honestly
 
 - Resolution: 8k colour (about 1.3 km/px) and 16 px/degree elevation
-  (about 1.9 km/px), except the SLDEM2015 window over Copernicus at
-  512 px/degree (about 59 m/px). Elsewhere craters smaller than a couple
-  of kilometres are procedural, not real; inside the window, detail
+  (about 1.9 km/px), except the SLDEM2015 windows over Copernicus and
+  SLIM's landing site at 512 px/degree (about 59 m/px). Elsewhere
+  craters smaller than a couple of kilometres are procedural, not real;
+  inside the windows, detail
   below about 59 m still is. The refine correction still runs down to level 10
   (256 m cells), well past the data scale, because each level may only
   move the surface a bounded step and the spline needs the levels to
@@ -240,7 +255,7 @@ honestly invisible, which is the point of true scale.
   smooth slope behind, so the fine procedural octave was steepened as its
   waves shrink (level 22, 50 cm waves standing about 4 cm proud; level 24,
   about 1 cm over 12 cm) with more ridge in it, and the colour grain
-  strengthened (0.45 to 0.80 in steps). The SLIM pad blend returns a share
+  strengthened (0.45 to 0.80 in steps). The SLIM clearing blend returns a share
   of that roughness inside the clearing, scaled to a quarter under the
   lander so it neither floats nor sinks. That tuning is itself not yet seen; it was
   worked out from the map's numbers, the coverage arithmetic and the tone
@@ -249,8 +264,10 @@ honestly invisible, which is the point of true scale.
 ## Next steps
 
 1. Look at the tuned ground and orbit views; adjust `ALBEDO_SCALE`, the orbit exposure gain, or `STONE_DENSITY` if they overshoot.
-2. Higher tiers: `ldem_64` elevation (64 px/degree, needs tiling or
-   compression first) and 16k colour from the same kit; then SLDEM2015 or
-   JAXA Kaguya Multiband Imager (about 59 m/px, credit ©JAXA/SELENE).
+2. Higher tiers: stream SLDEM2015 windows round the eye (the bounds are
+   already a table in moon-elev.wgsl; see the log for the design),
+   `ldem_64` elevation (64 px/degree, needs tiling or compression
+   first), 16k colour from the same kit, and JAXA Kaguya Multiband
+   Imager colour at about 59 m/px (credit ©JAXA/SELENE).
 3. Local hero tiles: LROC NAC and Kaguya Terrain Camera over Apollo sites.
 4. Polar mosaics to replace the filled caps.

@@ -312,8 +312,10 @@ fn first_look(ground: Below, c: vec3i, size: u32) -> vec3f {
     let s = start_in(c, size);
     let chance = unit(s.seed);
     let spot = Spot(c << vec3u(ROOT_BITS - 1u - size), s.at * cell_size(size));
-    // No standing stones on SLIM's pad (refine.wgsl levels it): the rule
-    // had put a boulder of several metres where the lander stands.
+    // No standing stones round SLIM (refine.wgsl clears the last few
+    // metres): the rule had put a boulder of several metres where the
+    // lander stands, and the real clearing in the SORA-Q photograph is
+    // clods, not boulders.
     let from_slim = vec3f(spot.at - SLIM_AT) * STEP + spot.rest;
     if (dot(from_slim, from_slim) < 24.0 * 24.0) { return none; }
     // Places are as many as grid cells, which lie closer where the grid stands askew.

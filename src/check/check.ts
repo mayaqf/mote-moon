@@ -894,7 +894,7 @@ async function remake(gpu: Gpu, renderer: Renderer, ground: Ground): Promise<Rem
     for (let part = 0; part * PART * LIST_BYTES < r.lists.size; part++) {
         const lists = { buffer: r.lists, offset: part * PART * LIST_BYTES };
         run(r.gather, bind(gpu, r.gather, lists, nodes, field, renderer.uniform, stock), null, part * 24);
-        run(r.refine, bind(gpu, r.refine, lists, field, null, r.made, r.fresh, null, null, null, null, null, null, ground.moon.elev.createView(), null, null, ground.moon.tile.createView()), null, part * 24 + 12);
+        run(r.refine, bind(gpu, r.refine, lists, field, null, r.made, r.fresh, null, null, null, null, null, null, ground.moon.elev.createView(), null, null, ground.moon.tiles[0]!.createView(), ground.moon.tiles[1]!.createView()), null, part * 24 + 12);
         run(r.missed, bind(gpu, r.missed, lists, ground.pages, r.fresh, null, tally), null, part * 24);
         const count_ = liftStones ? r.lifted : r.hanging;
         run(count_, bind(gpu, count_, lists, null, r.fresh, null, null, null, hanging), null, part * 24);

@@ -3,6 +3,39 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-25: a second SLDEM window, and SLIM on its real slope
+
+The Copernicus window held on the card, fins and all, so the same
+treatment was cut for SLIM: a 4 x 4 degree SLDEM2015 window centred
+near the landing site (lon 23.252..27.252, lat -15.316..-11.316),
+56 single-pixel outliers past 30 m from their 3 x 3 median replaced
+(25 spikes, 31 pits, worst +492 m and -450 m), then sigma 0.5 px
+smoothing, stored as half-metres, 8.4 MB. At the site it reads
+-912.4 m, where LRO puts the lander at -912 m; the slope falls south
+at about 7 degrees. Shioli itself does not close into a hollow at
+59 m/px, which is the data's limit, not a misregistration: Theophilus
+stands where it should in the hillshade.
+
+Sampling is generalised to two windows, bindings 14 and 15, bounds in
+a small table in moon-elev.wgsl so a streamed set can take their
+place; no storage buffers added, and both textures are read on every
+path that binds them, so no binding is pruned. SLIM's anchor rises
+106.6 m to the measured height, and the pad shrinks to its honest
+remnant: the measured pull now brings coarse bricks to the same slope
+the eye sees, so the wide coarse blend that once eased a 100 m shell
+back over 768 m is gone, and with it, in reasoning, the phantom
+shadow. Within 6 m the field blends to the measured slope plane
+(rising 0.13 to the north, gone by 16 m, fine levels only), stones
+stay out of 24 m, and the roughness return stays. The viewpoint is
+west and a little south as before, 4.5 m over the slope where the eye
+stands; the panel diagnostics stay for this round. Build green; not
+yet seen on a card, and the binary goes up by hand before the code,
+or the start fails fetching the window. The test: Y, and SLIM stands
+lit with shadows on, on a south-falling slope under open sky, drift
+0.00 m. Failure is a black picture again (the coarse shell is back),
+the lander buried or floating (the anchor or the plane is off), or a
+step at the window edge about 2 degrees out.
+
 ## 2026-12-25: fins on the slope, thirty bad pixels
 
 Seen on the card at sigma 0.5: the balance is right, but black

@@ -66,19 +66,21 @@ export interface Ground extends Scene {
     /** Behind the kept fields: places nobody hands out, for the checks. */
     readonly spare: { from: number; places: number };
     /** The measured Moon's textures, for the checks that refine or colour again. */
-    readonly moon: { elev: GPUTexture; tile: GPUTexture; colour: GPUTexture; sampler: GPUSampler };
+    readonly moon: { elev: GPUTexture; tiles: GPUTexture[]; colour: GPUTexture; sampler: GPUSampler };
 }
 
 /**
  * The measured Moon (moon-elev.wgsl, moon-colour.wgsl): LOLA elevation and
  * LROC colour from NASA's CGI Moon Kit, in public/moon/. Credit in MOON.md.
  */
-async function loadMoon(device: GPUDevice): Promise<{ elev: GPUTexture; tile: GPUTexture; colour: GPUTexture; sampler: GPUSampler }> {
+async function loadMoon(device: GPUDevice): Promise<{ elev: GPUTexture; tiles: GPUTexture[]; colour: GPUTexture; sampler: GPUSampler }> {
     const base = `${import.meta.env.BASE_URL}moon/`;
-    const [colourBlob, elevBytes, tileBytes] = await Promise.all([
+    // The SLDEM2015 windows (moon-elev.wgsl), in binding order.
+    const tileFiles = ['sldem_copernicus_2048_i16.raw', 'sldem_slim_2048_i16.raw'];
+    const [colourBlob, elevBytes, ...tileBytes] = await Promise.all([
         fetch(`${base}lroc_color_8k.jpg`).then((r) => { if (!r.ok) throw new Error(`moon colour: ${r.status}`); return r.blob(); }),
         fetch(`${base}moon_elev_5760x2880_i16.raw`).then((r) => { if (!r.ok) throw new Error(`moon elevation: ${r.status}`); return r.arrayBuffer(); }),
-        fetch(`${base}sldem_copernicus_2048_i16.raw`).then((r) => { if (!r.ok) throw new Error(`moon tile: ${r.status}`); return r.arrayBuffer(); }),
+        ...tileFiles.map((file) => fetch(`${base}${file}`).then((r) => { if (!r.ok) throw new Error(`moon tile ${file}: ${r.status}`); return r.arrayBuffer(); })),
     ]);
     const bitmap = await createImageBitmap(colourBlob);
     const colour = device.createTexture({
@@ -99,17 +101,20 @@ async function loadMoon(device: GPUDevice): Promise<{ elev: GPUTexture; tile: GP
         usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST,
     });
     device.queue.writeTexture({ texture: elev }, padded, { bytesPerRow: rowBytes, rowsPerImage: h }, [w, h]);
-    // The SLDEM2015 window over Copernicus (moon-elev.wgsl): 2048 square,
-    // half-metres, rows already a multiple of 256 bytes.
-    const tileSrc = new Int16Array(tileBytes);
-    if (tileSrc.length !== 2048 * 2048) throw new Error(`moon tile: ${tileSrc.length} values, want ${2048 * 2048}`);
-    const tile = device.createTexture({
-        label: 'moon tile (SLDEM2015 Copernicus)', size: [2048, 2048], format: 'r16sint',
-        usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST,
+    // The SLDEM2015 windows: 2048 square, half-metres, rows already a
+    // multiple of 256 bytes.
+    const tiles = tileBytes.map((bytes, i) => {
+        const src = new Int16Array(bytes);
+        if (src.length !== 2048 * 2048) throw new Error(`moon tile ${tileFiles[i]}: ${src.length} values, want ${2048 * 2048}`);
+        const tile = device.createTexture({
+            label: `moon tile (SLDEM2015 ${tileFiles[i]})`, size: [2048, 2048], format: 'r16sint',
+            usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST,
+        });
+        device.queue.writeTexture({ texture: tile }, bytes, { bytesPerRow: 2048 * 2, rowsPerImage: 2048 }, [2048, 2048]);
+        return tile;
     });
-    device.queue.writeTexture({ texture: tile }, tileBytes, { bytesPerRow: 2048 * 2, rowsPerImage: 2048 }, [2048, 2048]);
     const sampler = device.createSampler({ label: 'moon colour', magFilter: 'linear', minFilter: 'linear', addressModeU: 'repeat', addressModeV: 'clamp-to-edge' });
-    return { elev, tile, colour, sampler };
+    return { elev, tiles, colour, sampler };
 }
 
 export async function buildGround(gpu: Gpu, room: Room = roomOf(Math.min(ROOM_SHARE, largestRoom(gpu.device.limits))), whole = false): Promise<Ground> {
@@ -216,9 +221,9 @@ export async function buildGround(gpu: Gpu, room: Room = roomOf(Math.min(ROOM_SH
                 keep: bind(gpu, keep, b.lists, b.nodes, b.field, null, b.stock),
                 recall: bind(gpu, recall, b.lists, b.nodes, null, null, b.stock),
                 // Binding 11 is the LOLA elevation (moon-elev.wgsl).
-                again: bind(gpu, refineAgain, b.lists, b.field, null, b.made, null, null, null, null, null, null, null, moon.elev.createView(), null, null, moon.tile.createView()),
-                splits: bind(gpu, refineSplits, b.lists, b.field, null, b.made, null, null, null, null, null, null, null, moon.elev.createView(), null, null, moon.tile.createView()),
-                kids: bind(gpu, refine, b.lists, b.field, null, b.made, null, null, null, null, null, null, null, moon.elev.createView(), null, null, moon.tile.createView()),
+                again: bind(gpu, refineAgain, b.lists, b.field, null, b.made, null, null, null, null, null, null, null, moon.elev.createView(), null, null, moon.tiles[0]!.createView(), moon.tiles[1]!.createView()),
+                splits: bind(gpu, refineSplits, b.lists, b.field, null, b.made, null, null, null, null, null, null, null, moon.elev.createView(), null, null, moon.tiles[0]!.createView(), moon.tiles[1]!.createView()),
+                kids: bind(gpu, refine, b.lists, b.field, null, b.made, null, null, null, null, null, null, null, moon.elev.createView(), null, null, moon.tiles[0]!.createView(), moon.tiles[1]!.createView()),
                 cells: bind(gpu, cells, b.lists, b.field, null, b.place, null, b.table, b.nodes, b.control, desk.uniform, b.made, queue),
                 // Bindings 12-13 are the LROC colour and its sampler (moon-colour.wgsl).
                 splatter: bind(gpu, splatter, b.lists, b.field, null, b.place, b.look, null, null, null, desk.uniform, b.made, queue, null, moon.colour.createView(), moon.sampler),

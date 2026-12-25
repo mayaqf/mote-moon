@@ -10,20 +10,23 @@
 // two-step landing went over too far (JAXA, 2024-01-25; the LEV-2 SORA-Q
 // photograph). Here that is a box leaning 14 degrees, panel on its west
 // face, engine bells on top. The exact lean and heading are not published
-// to the degree, and the local slope is below the elevation data, so the
-// base is sunk a little into ground whose height is the LOLA grid value
-// at the site (-1019 m in the grid; LRO puts the lander at -912 m, the
-// difference being the slope the 1.9 km grid smooths away). Sitting on
-// the drawn ground matters more than the absolute number.
+// to the degree. The ground is the SLDEM2015 window now (moon-elev.wgsl):
+// it reads -912.4 m at the site, where LRO puts the lander at -912 m and
+// the 1.9 km LOLA grid read -1019 m, smoothing the crater slope away. The
+// base is sunk a little into that measured slope, which falls to the
+// south at about 7 degrees (0.13 of rise to the north, next to none to
+// the east, over a 100 m baseline in the window).
 
 // Centre of the site on the drawn surface, in steps of 1/256 m.
-const SLIM_AT = vec3i(391230257, -102381020, -184524515);
+const SLIM_AT = vec3i(391254275, -102387306, -184535843);   // -912.4 m, the SLDEM2015 height at the site
 // East, north and up at the site, in world axes (north +y, near side +x,
 // east towards -z, as moon_uv in field.wgsl).
 const SLIM_EAST  = vec3f(-0.42658, 0.0, -0.90445);
 const SLIM_NORTH = vec3f(0.20831, 0.97311, -0.09825);
 const SLIM_UP    = vec3f(0.88013, -0.23032, -0.41512);
 const SLIM_LEAN  = 0.244;       // radians, top tipped east, nose down west
+const SLIM_RISE_EAST = 0.0;     // measured slope at the site, rise over run
+const SLIM_RISE_NORTH = 0.13;   // about 7 degrees, falling to the south
 
 // Where a place lies round the lander, metres east, north and up of the
 // site, in the lander's own leaning frame.

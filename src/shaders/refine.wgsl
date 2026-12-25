@@ -169,51 +169,42 @@ fn row_of(list: u32, job: Job, origin: vec3i, first: u32, row: u32, busy: bool, 
             }
         }
     }
-    // SLIM's ground first, then SLIM. The drawn ground at the site is not
-    // where the LOLA grid says: the procedural octaves below the data and
-    // the crater slope put it metres higher, and the stone rule had put a
-    // boulder of several metres on the very spot, so the lander was buried
-    // under its own scenery. The field round the site is blended to a
-    // level pad at the grid height, full within 10 m and gone by 24 m at
-    // the fine levels, which also erases swallowed stones there;
-    // gather.wgsl keeps standing stones out of the same disc. The real
-    // site is a slope; the pad is a small honest fiction, of the size of
-    // the uncertainty.
-    // The blend must start coarse and wide, though. Cut at 24 m only, the
-    // pad sat at the bottom of a pit: the slope the coarse field carries
-    // (some 100 m of it, the crater side the grid smooths away) stood as
-    // a wall just outside the disc, and its shadow, drawn into the sun
-    // charts from the coarse bricks the eye never sees, put the whole
-    // site in the dark at a sun 75 degrees up. With shadows off the
-    // lander stood lit in its pit; with them on, pitch black, and
-    // looking up showed the coarse slope as a ceiling over the pad with
-    // a hole in it. So from level 10, the last the measured elevation
-    // is pulled in at, the blend reaches three cells out (768 m there,
-    // halving each level to the 24 m disc): the slope is eased back
-    // over hundreds of metres to where its shadow cannot reach the
-    // pad, the sky over the site is open, and the charts and the eye
-    // are shown the same ground. The clearing is wider than the
-    // uncertainty now; that is the price of the slope being below the
-    // data. From orbit it is under a colour pixel wide.
+    // SLIM's ground first, then SLIM. The measured window now holds the
+    // site (moon-elev.wgsl): the pull in ground_row brings every level
+    // to level 13 towards the SLDEM2015 slope at -912 m, coarse bricks
+    // included, so the coarse field and the drawn ground are the same
+    // slope and no shell stands over the site. That shell was the old
+    // trouble, when the pad lay at the LOLA grid height, some 100 m
+    // under the crater side the grid smooths away, and its shadow in
+    // the sun charts put the site in the dark at a sun 75 degrees up.
+    // What is left to clear is small: the octave below the data and any
+    // swallowed stone could still bury a 2.7 m lander, so within a few
+    // metres the field is blended to the measured slope itself, a plane
+    // rising 0.13 to the north (slim.wgsl), full within 6 m and gone by
+    // 16 m, at the fine levels only. The slope stays; only the last
+    // invented detail under the lander is taken out, and gather.wgsl
+    // keeps standing stones out of a wider disc. The blend returns a
+    // share of the regolith roughness, as before, so the clearing is
+    // cloddy like the SORA-Q photograph rather than swept.
     // SLIM itself stands in the field from level 17 (2 m cells) on,
     // unioned like a swallowed stone, so it slides in with the detail as
     // the eye comes down and from orbit it is honestly absent. Only bricks
     // near the site pay for the asking.
-    if (job.level >= 10u) {
+    if (job.level >= 14u) {
         let steps = 1 << (ROOT_BITS - 4u - job.level);
         let middle = origin + 8 * steps - SLIM_AT;
         let cell = cell_size(job.level);
-        let gone = max(24.0, 3.0 * cell);
-        let reach = 14.0 * cell + gone + 4.0;
+        let reach = 14.0 * cell + 20.0;
         if (dot(vec3f(middle), vec3f(middle)) * STEP * STEP < reach * reach) {
             for (var x = 0u; x < SIDE; x++) {
                 let at = origin + (vec3i(vec3u(x, yz)) - 1) * steps;
                 let off = vec3f(at - SLIM_AT) * STEP;
                 let rise = dot(off, SLIM_UP);
                 let flat = length(off - SLIM_UP * rise);
-                let pad = 1.0 - smoothstep(gone * 10.0 / 24.0, gone, flat);
+                let pad = 1.0 - smoothstep(6.0, 16.0, flat);
                 if (pad > 0.0) {
-                    line[first + x] = mix(line[first + x], rise / cell, pad);
+                    let plane = SLIM_RISE_EAST * dot(off, SLIM_EAST) + SLIM_RISE_NORTH * dot(off, SLIM_NORTH);
+                    line[first + x] = mix(line[first + x], (rise - plane) / cell, pad);
                     // The blend to a plane erases the regolith detail the
                     // octave put there, and the real site is cloddy right
                     // up to the lander (the SORA-Q photograph). Put a
@@ -381,7 +372,7 @@ fn rough_row(job: Job, origin: vec3i, first: u32, yz: vec2u, busy: bool) -> u32 
                 // regolith detail. Weights are spline controls, so this is the
                 // DEM smoothed by the spline, not the DEM to the metre.
                 if (job.level <= 13u) {
-                    // Inside the SLDEM2015 window the measured surface is
+                    // Inside an SLDEM2015 window the measured surface is
                     // 59 m data, so the pull continues past level 10;
                     // outside it the global grid is 1.9 km data and the
                     // pull stops at level 10 as before, leaving the
