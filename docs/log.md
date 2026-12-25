@@ -1975,3 +1975,7 @@ Rough shaders in a blank page, and simulations on the CPU. The results are in `p
 ## 2026-12-25: diagnostics off the panel
 
 The SLIM viewpoint rows (eye height, hold and probe, drift) did their work: the second SLDEM window puts SLIM on the measured slope, lit with shadows on, drift 0.00 m. Rows removed; the walker hold itself stays.
+
+## 2026-12-25: beacon near fade
+
+At a few hundred metres the pillar was still near transparent: the 150 m to 1.5 km fade was far too slow. Tightened to 60 m to 300 m, so the close view stays clean and the pillar is plain from a short pull back.

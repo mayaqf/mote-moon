@@ -26,7 +26,7 @@ fn beacon_glow(view: vec3f, far: f32) -> vec3f {
     let away = length(base);
     // Close in, no pillar: at the viewpoint 12 m off it would wash over
     // the lander. It comes in as the eye draws back.
-    let near_fade = smoothstep(150.0, 1500.0, away);
+    let near_fade = smoothstep(60.0, 300.0, away);
     if (near_fade <= 0.0) { return vec3f(0.0); }
     // Closest approach of the ray to the axis, a segment from the ground
     // to BEACON_TALL. Solve for the pair of nearest points, then hold the
