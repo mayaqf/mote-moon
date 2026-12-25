@@ -2070,3 +2070,7 @@ First screenshots: the SORA-Q view eye at 5 cm had ground splats centimetres awa
 ## 2026-12-25: fine ridges cut
 
 The dotted rows in the SORA-Q foreground survived Blend splats off, Slide detail off, Close gaps off and shadows off, so they are in the field itself. The gradient noise has twelve slope ways, all axis or diagonal, and the ridge share at levels 18 and up (0.30 to 0.75) folds it into creases: long parallel lines a few decimetres apart, exactly the rows seen. Ridge share at level 18 and up is now 0.03 to 0.20, steepness up a fifth so lump height stays. Splat places were already jittered in their cells (emit.wgsl), so the lattice was not the rows. A two-dimensional stand-in for the octave sum shows the same crease lines appearing with ridge share and going without it. Test: 5 key, foreground rows gone, clods still there; walk and look at the feet.
+
+## 2026-12-25: warp the fine noise, wider near splats
+
+Rows at SORA-Q survived the ridge cut. Per-octave rotation was simulated: FFT anisotropy 1.44 aligned against 1.79 rotated, so rotation alone does not break lattice rows, and world-coordinate rotation has no f32 precision left at centimetre waves. Fine noise (waves under 4 m) is now domain-warped by a wave eight times longer, and near splat discs widen from 1.38 to 2.05 times at the finest spacing so grazing views have no gaps between rows. Far view unchanged.

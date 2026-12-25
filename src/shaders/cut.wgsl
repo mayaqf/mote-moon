@@ -29,7 +29,7 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
     // Fine pages (cells under about 12 cm, the ground at arm's length) get a
     // wider disc, so neighbours overlap and no dark seams stand between
     // them. Coarser pages, and so the far view, keep the usual radius.
-    let near_boost = mix(1.38, 1.0, smoothstep(0.03, 0.25, page.spacing));
+    let near_boost = mix(2.05, 1.0, smoothstep(0.03, 0.25, page.spacing));
     let footprint = F.radius * near_boost * page.spacing * sqrt(f32(page.count) / f32(count));
     drawing.list[index] = vec2u(bitcast<u32>(footprint), bitcast<u32>(1.0));
 

@@ -108,11 +108,26 @@ fn noise(c: vec3i, f: vec3f, seed: u32) -> f32 {
 }
 // Noise whose waves are 2^bits steps long, so 2^(bits - 8) metres. Each seed is shifted, or the waves of all
 // sizes would have their zeros in the same places.
-fn noise_in(s: Spot, bits: u32, seed: u32) -> f32 {
+fn noise_raw(s: Spot, bits: u32, seed: u32) -> f32 {
     let wave = f32(1u << bits) * STEP;
     let f = (vec3f(s.at & vec3i((1 << bits) - 1)) * STEP + s.rest) / wave + fract(f32(seed) * vec3f(0.618, 0.414, 0.732));
     let whole = floor(f);
     return noise((s.at >> vec3u(bits)) + vec3i(whole), f - whole, seed);
+}
+// Moon: fine waves are domain-warped. Rotating the lattice per octave
+// was simulated first: FFT anisotropy did not fall (1.44 aligned, 1.79
+// rotated), because each octave keeps its own lattice however it is
+// turned, and a true rotation of world coordinates loses all precision
+// at centimetre waves a Moon-radius from the origin. Warping the fine
+// domain by a wave eight times longer bends the lattice rows instead,
+// stays continuous (the warp is itself a continuous noise), and costs
+// two coarse reads. It survived as the rows at SORA-Q after grain,
+// ridge, blend, slide, gap and shadow causes were each ruled out.
+fn noise_in(s: Spot, bits: u32, seed: u32) -> f32 {
+    if (bits > 10u) { return noise_raw(s, bits, seed); }
+    let wave = f32(1u << bits) * STEP;
+    let warp = vec3f(noise_raw(s, bits + 3u, seed + 501u), noise_raw(s, bits + 3u, seed + 502u), noise_raw(s, bits + 3u, seed + 503u));
+    return noise_raw(Spot(s.at, s.rest + warp * wave * 0.55), bits, seed);
 }
 
 // The lie of the land, in waves of 33 km and more: where mountains are, and where it is dry. Each of these comes in two: what is
