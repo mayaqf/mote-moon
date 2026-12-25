@@ -373,20 +373,38 @@ fn snow_on(up: vec3f, high: f32) -> f32 {
 // Every wave keeps its strength whatever the size of the cells, or the contrast would change on the way.
 //
 // A place is worked out in steps, each from the waves it needs and no others: a splat asks for them one after the other (emit.wgsl).
+// Moon: how strongly the colour grain shows, and how much of each wave
+// size is kept. Every octave at full strength down to millimetre waves
+// aliased against the splat lattice at arm's length: regular dark dots
+// in rows within a couple of metres of the eye, in brick-shaped
+// patches, where the finest bricks are. The waves under a metre now
+// taper away as they shrink, so the tone still shifts over decimetres
+// (the SORA-Q foreground) but no wave is sampled near the splat
+// spacing at full strength. Geometry roughness is untouched.
+const GRAIN_STRENGTH = 0.38;
+fn grain_weight(bits: u32) -> f32 {
+    // Wave length is 2^(bits - 8) metres: 2 m at 9, 25 cm at 6, 3 cm at 3.
+    if (bits >= 9u) { return 1.0; }
+    if (bits == 8u) { return 0.75; }
+    if (bits == 7u) { return 0.55; }
+    if (bits == 6u) { return 0.40; }
+    if (bits == 5u) { return 0.28; }
+    return 0.18;
+}
 fn grain_at(s: Spot, h: f32, land: Land) -> vec2f {
     var grain = vec2f(land.tone);
     for (var bits = WIDEST_TONE; bits >= LAST_TONE; bits -= 2u) {
         if (bits >= land.from_) { continue; }
         let keep = kept(f32(1u << bits) * STEP, h);
         if (keep.x <= 0.0) { break; }
-        grain += keep * noise_in(s, bits, 300u + bits);
+        grain += keep * grain_weight(bits) * noise_in(s, bits, 300u + bits);
     }
     // 2 m down to 4 mm. After 0 it wraps round. The sums hold none shorter than 2^5 steps (`FINE`, emit.wgsl), though at the two finest
     // levels one or two more are long beside a brick: those were in neither, and a sixth of the rock's pattern went out as you knelt.
     for (var bits = min(9u, max(land.from_, LEAST_TONE) - 1u); bits < 10u; bits--) {
         let keep = kept(f32(1u << bits) * STEP, h);
         if (keep.x <= 0.0) { break; }
-        grain += keep * noise_in(s, bits, 300u + bits);
+        grain += keep * grain_weight(bits) * noise_in(s, bits, 300u + bits);
     }
     return clamp(grain * 0.28, vec2f(-1.0), vec2f(1.0));
 }
@@ -438,7 +456,7 @@ fn ground_colour(s: Place, n: vec3f, k: u32) -> vec3f {
     // The grain carries the texture at your feet now that the stones are sparse:
     // regolith is powder, but it is not featureless, and its tone shifts over
     // centimetres where small impacts have stirred it.
-    return clamp(s.albedo * slope * (1.0 + 0.80 * grain), vec3f(0.0), vec3f(1.0));
+    return clamp(s.albedo * slope * (1.0 + GRAIN_STRENGTH * grain), vec3f(0.0), vec3f(1.0));
 }
 
 fn spline(t: f32) -> vec4f {

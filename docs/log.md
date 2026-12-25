@@ -3,6 +3,29 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-25: dots in rows at arm's length
+
+Seen on the card in the SORA-Q views: regular dark dots in rows on
+the ground within a couple of metres of the eye, in brick-shaped
+patches, gone further off where the bricks are coarser. That is the
+colour grain aliasing. `grain_at` summed every octave at full
+strength from 16 km down to 4 mm waves, and `ground_colour`
+multiplied by 1 + 0.80 grain, so at the finest levels (cells 6.3 cm
+at level 22, 1.6 cm at 24, 4 mm at 26) each splat carried a colour
+sampled from waves near its own spacing, and the lattice showed.
+Stones doubled it: `paint` multiplied by 1 + 0.5 grain again over a
+ground colour that already had it. Now the waves under a metre
+taper as they shrink (full at 2 m, 0.40 at 25 cm, 0.18 at 3 cm and
+below, `grain_weight`), the strength is 0.38 (`GRAIN_STRENGTH`),
+and stones take 0.25 (`STONE_GRAIN`). The tone still shifts over
+decimetres and the geometry roughness is untouched, so eye-height
+ground should stay cloddy without the ruled pattern. Build green;
+the card judges. Test: keys 4 and 5, then walk looking down. The
+dots and rows should be gone, SORA-Q and SLIM unchanged, ground
+still mottled. Failure is a snowfield again (too far) or dots at
+the same spacing (the cause is the splat lattice or shadow charts,
+not the grain).
+
 ## 2026-12-25: SORA-Q at true scale
 
 The 80 mm ball rover (LEV-2, about 228 g, JAXA/TOMY/Sony/Doshisha)

@@ -278,7 +278,10 @@ off; it is on by default.
   smooth slope behind, so the fine procedural octave was steepened as its
   waves shrink (level 22, 50 cm waves standing about 4 cm proud; level 24,
   about 1 cm over 12 cm) with more ridge in it, and the colour grain
-  strengthened (0.45 to 0.80 in steps). The SLIM clearing blend returns a share
+  strengthened (0.45 to 0.80 in steps), then pulled back to 0.38 with
+  the sub-metre waves tapered, after the full-strength fine waves
+  aliased against the splat lattice into regular dark dots in rows
+  within a couple of metres of the eye. The SLIM clearing blend returns a share
   of that roughness inside the clearing, scaled to a quarter under the
   lander so it neither floats nor sinks. That tuning is itself not yet seen; it was
   worked out from the map's numbers, the coverage arithmetic and the tone

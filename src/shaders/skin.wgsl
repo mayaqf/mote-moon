@@ -3,7 +3,8 @@
 
 struct Skin { colour : vec3f, rough : f32 }
 
-const STONE_SHADE = 0.85;       // a bed of stones too small to see is this much darker than flat ground: they lean
+const STONE_SHADE = 0.85;
+const STONE_GRAIN = 0.25;       // grain on a stone, over the ground colour's own: more doubled it into dots close up       // a bed of stones too small to see is this much darker than flat ground: they lean
 const UNEVEN_SOIL = 0.0020;     // light lost to each level of waves too fine to show
 const UNEVEN_ROCK = 0.0100;
 const UNEVEN_LAND = 0.82;       // the same for hills and mountains, times the square of their steepness
@@ -127,6 +128,6 @@ fn paint(under: Skin, list: u32, which: i32, weight: f32, ground: Lie) -> Skin {
     // Mostly the local ground's tone, a little of the stone's own, so rocks
     // in a mare are darker than rocks in the highlands, as they are on the
     // Moon, and read by shape and shadow rather than as dark pebbles.
-    let own = mix(ground.colour * 1.05, stone_tint(tint), 0.3) * (1.0 + 0.5 * ground.grain);
+    let own = mix(ground.colour * 1.05, stone_tint(tint), 0.3) * (1.0 + STONE_GRAIN * ground.grain);
     return Skin(mix(under.colour, own, weight), mix(under.rough, 0.94, weight));
 }
