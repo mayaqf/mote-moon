@@ -1957,3 +1957,7 @@ Rough shaders in a blank page, and simulations on the CPU. The results are in `p
 - sliding between detail levels, never swapping splats one by one;
 - a radius of 1.1 spacings, with a hidden solid hull underneath;
 - splats that carry the edge they belong to, for hard shapes.
+
+## 2026-12-25: diagnostics off the panel
+
+The SLIM viewpoint rows (eye height, hold and probe, drift) did their work: the second SLDEM window puts SLIM on the measured slope, lit with shadows on, drift 0.00 m. Rows removed; the walker hold itself stays.
