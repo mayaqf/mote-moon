@@ -218,7 +218,7 @@ export async function buildGround(gpu: Gpu, room: Room = roomOf(Math.min(ROOM_SH
                 }),
                 gather: bind(gpu, gather, b.lists, b.nodes, b.field, desk.uniform, b.stock),
                 gatherSplits: bind(gpu, gatherSplits, b.lists, b.nodes, b.field, desk.uniform, b.stock),
-                keep: bind(gpu, keep, b.lists, b.nodes, b.field, null, b.stock),
+                keep: bind(gpu, keep, b.lists, b.nodes, b.field, desk.uniform, b.stock),   // gather reads F.flags (debug key 8) in first_look, which keep calls
                 recall: bind(gpu, recall, b.lists, b.nodes, null, null, b.stock),
                 // Binding 11 is the LOLA elevation (moon-elev.wgsl).
                 again: bind(gpu, refineAgain, b.lists, b.field, desk.uniform, b.made, null, null, null, null, null, null, null, moon.elev.createView(), null, null, moon.tiles[0]!.createView(), moon.tiles[1]!.createView()),

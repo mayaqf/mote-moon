@@ -2102,3 +2102,7 @@ Three more temporary switches, same reload pattern: 6 flat colour
 (every splat one grey, emit.wgsl), 7 flat normals (up normal for
 every splat, emit.wgsl), 8 no stones (gather.wgsl looks none up).
 ?debug=flat,normal,stones. Remove with 1, 2, 3 once known.
+
+## 2026-12-25: gather keep binds the frame
+
+Debug key 8 made gather.wgsl read F.flags in first_look. main and splits already bound the frame uniform; keep passed null, so its bind group had 4 entries against a 5-entry layout and the page died at startup. recall does not call first_look, so its layout has no frame and its nulls stay. Audited every DEBUG_ reader (emit, gather, refine) against its host bind sites: keep was the only null.
