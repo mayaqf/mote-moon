@@ -459,7 +459,7 @@ fn splats(@builtin(workgroup_id) group: vec3u, @builtin(local_invocation_index) 
             left = s.field.w + dot(s.field.xyz, pull);
             if (dot(far, far) < close * close) { break; }
         }
-        let n = normalize(slope + vec3f(0.0, 1e-5, 0.0));
+        var n = normalize(slope + vec3f(0.0, 1e-5, 0.0));
         // The same spot on the parent: along the parent's normal to where its field is zero. All that asks the fields comes before the
         // colours: a thread that holds both at once needs twice the room, and half as many run side by side.
         var slide = 0.0;
@@ -511,13 +511,15 @@ fn splats(@builtin(workgroup_id) group: vec3u, @builtin(local_invocation_index) 
         let moss = moss_at(spot, h, land);
         var place_ = place_of(spot, h, land, high, grain, rock, moss, beds_in(list, spot, high, land, h));
         place_.albedo = moon_albedo(place_.up);     // Moon: measured LROC colour
+        if ((F.flags & DEBUG_FLAT_NORMAL) != 0u) { n = place_.up; way = place_.up; }   // debug key 7
         let bare = bare_of(place_, spot, land, job.level);
         let ground = lie_of(place_, 0u, bare.x, n, job.level);
         let ground_there = lie_of(place_, 1u, bare.y, way, max(job.level, 1u) - 1u);
         let touching = vec2u(some, made[list].touching[block_of(cell)][1]);
-        let own = skin(list, touching, ground, p, n, job.level, on);
+        var own = skin(list, touching, ground, p, n, job.level, on);
         var there = own;
         if (job.source != NONE) { there = skin(list, touching, ground_there, q, way, job.level - 1u, on_there); }
+        if ((F.flags & DEBUG_FLAT_COLOUR) != 0u) { own.colour = vec3f(0.12); there.colour = vec3f(0.12); }   // debug key 6
         let colour = pack_colour(own.colour);
         let faces = pack_normals(n, own.rough, there.rough);
         place[splat] = pack_place(p / 16.0, slide);

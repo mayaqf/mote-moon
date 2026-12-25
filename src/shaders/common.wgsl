@@ -77,12 +77,15 @@ const NO_SLIDING       = 64u;   // detail switches at once, as before step 3
 const PLAIN_LIGHT      = 256u;  // a sun that nothing hides, and no air: light.wgsl
 const NO_SHADOWS       = 512u;
 const SLIM_BEACON      = 128u;  // the pillar of light over SLIM: beacon.wgsl, a marker, not a thing on the Moon
-// Temporary debug switches for the rows at SORA-Q (panel keys 1, 2, 3).
+// Temporary debug switches for the rows at SORA-Q (panel keys 1, 2, 3, 6, 7, 8).
 // Each zeroes one suspect while bricks are made, so toggling reloads
 // the page with ?debug=... and the ground is rebuilt without it.
 const DEBUG_NO_FINE    = 1024u; // no terrain octave at level 18 on (cells of 1 m and under): refine.wgsl
 const DEBUG_NO_CLOD    = 2048u; // no pad clod round SLIM: refine.wgsl
 const DEBUG_NO_GRAIN   = 4096u; // no colour grain: emit.wgsl
+const DEBUG_FLAT_COLOUR = 8192u;  // one flat colour for every splat: emit.wgsl (key 6)
+const DEBUG_FLAT_NORMAL = 16384u; // up normal for every splat: emit.wgsl (key 7)
+const DEBUG_NO_STONES   = 32768u; // no stones are looked up: gather.wgsl (key 8)
 
 // Splats are stored in chunks of 64. A splat's number is its chunk times 64 plus its place there.
 const CHUNK = 64u;

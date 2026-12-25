@@ -75,14 +75,17 @@ const DRAG = 0.008;                         // hours for each pixel of mouse tra
 
 async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Stage> {
     const { look } = renderer;
-    // Temporary debug switches for the rows at SORA-Q (keys 1, 2, 3):
+    // Temporary debug switches for the rows at SORA-Q (keys 1, 2, 3, 6, 7, 8):
     // each zeroes one suspect while bricks are made, so it can only
     // take effect on a fresh store. The switch reloads the page with
-    // ?debug=fine,clod,grain naming the ones that are on.
+    // ?debug=fine,clod,grain,flat,normal,stones naming the ones that are on.
     const debugOn = new Set((options.get('debug') ?? '').split(',').filter(Boolean));
     look.debugNoFine = debugOn.has('fine');
     look.debugNoClod = debugOn.has('clod');
     look.debugNoGrain = debugOn.has('grain');
+    look.debugFlatColour = debugOn.has('flat');
+    look.debugFlatNormal = debugOn.has('normal');
+    look.debugNoStones = debugOn.has('stones');
     const debugSwitch = (name: string) => (): void => {
         const next = new Set(debugOn);
         if (next.has(name)) { next.delete(name); } else { next.add(name); }
@@ -259,6 +262,9 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
             { label: 'Debug: no fine octave', key: '1', state: () => look.debugNoFine, act: debugSwitch('fine') },
             { label: 'Debug: no pad clod', key: '2', state: () => look.debugNoClod, act: debugSwitch('clod') },
             { label: 'Debug: no colour grain', key: '3', state: () => look.debugNoGrain, act: debugSwitch('grain') },
+            { label: 'Debug: flat colour', key: '6', state: () => look.debugFlatColour, act: debugSwitch('flat') },
+            { label: 'Debug: flat normals', key: '7', state: () => look.debugFlatNormal, act: debugSwitch('normal') },
+            { label: 'Debug: no stones', key: '8', state: () => look.debugNoStones, act: debugSwitch('stones') },
         ],
         levers: {
             time: (hours?: number) => { if (hours !== undefined) at_(hours); return day.hours; },
