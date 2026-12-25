@@ -2123,3 +2123,12 @@ null again.
 ## 2026-12-25: fine normals eased further
 
 Rows much fainter but still visible in the nearest foreground. Keep range 0.45 down to 0.05.
+
+## 2026-12-25: SORA-Q view dropped, ground balance restored
+
+The owner gave up the camera-height SORA-Q view (key 5): centimetres
+over the ground is past the splat lattice, and easing fine normals
+enough to hide the rows made ordinary ground too smooth. The view is
+removed; Go to SORA-Q (key 4) stays. Fine-normal keep eased back to
+0.55 down to 0.25. The grain taper, ridge cut and pad clod spread
+stay, as they helped at every distance.

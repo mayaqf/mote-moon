@@ -512,7 +512,7 @@ fn splats(@builtin(workgroup_id) group: vec3u, @builtin(local_invocation_index) 
         var place_ = place_of(spot, h, land, high, grain, rock, moss, beds_in(list, spot, high, land, h));
         place_.albedo = moon_albedo(place_.up);     // Moon: measured LROC colour
         // Moon: at fine levels the field's gradient turns from splat to splat
-        // along the weight lattice's rows, and close up (the SORA-Q view) the
+        // along the weight lattice's rows, and close up (a camera centimetres over the ground) the
         // ground reads as ploughed rows. Bisected 2026-12-25: flat normals
         // removed the rows, flat colour and no stones did not. So a ground
         // splat's normal is eased toward its parent's, which carries the
@@ -531,7 +531,7 @@ fn splats(@builtin(workgroup_id) group: vec3u, @builtin(local_invocation_index) 
                 object = shape.x < 0.30 * h;
             }
             if (!object) {
-                let keep = clamp(0.45 - 0.09 * f32(job.level - 18u), 0.05, 0.45);
+                let keep = clamp(0.55 - 0.075 * f32(job.level - 18u), 0.25, 0.55);
                 n = normalize(mix(way, n, keep));
                 way = normalize(mix(place_.up, way, min(keep + 0.25, 1.0)));
             }
