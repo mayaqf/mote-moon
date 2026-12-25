@@ -3,6 +3,30 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-25: dots in rows, second round
+
+The grain taper was not enough: with shadows off the dark dots in
+rows stood unchanged within a couple of metres, so neither shadow
+charts nor grain alone. What is left is the fine splats themselves:
+at level 22 and finer the octave steepness (0.070 to 0.130, ridge
+share up to 0.8) turned each centimetre splat its own way, the
+nearest disc won each pixel with its own facing, and the colour
+filter reached under a pixel where splats lie many pixels apart.
+Three near-only changes: fine steepness gentler (0.048 to 0.088,
+ridge 0.22 to 0.57) and the shortest grain waves tapered further;
+fine pages (spacing under about 12 cm) draw discs 1.38 times wider
+so neighbours overlap (`near_boost`, cut.wgsl); the filter reach
+grows with splat spacing on screen (0.58 of it, to 3.4 pixels),
+so close tones are averaged over a splat or two. Far ground is
+untouched in all three: coarse pages keep their radius, apart near
+1 keeps the old reach, and coarser octaves keep their steepness.
+Build green; the card judges. Test: key 5, then walk looking at
+your feet, shadows on and off. Success is rows gone with clods and
+mottle left. Too far is washed, blurry foreground with SORA-Q
+soft; unchanged dots at the same spacing would point at the splat
+lattice itself, and the next step would be jittering splat places
+in their cells at fine levels.
+
 ## 2026-12-25: dots in rows at arm's length
 
 Seen on the card in the SORA-Q views: regular dark dots in rows on

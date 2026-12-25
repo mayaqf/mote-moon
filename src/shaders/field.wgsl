@@ -151,7 +151,7 @@ fn steepness(level: u32, relief: f32, rock: f32, high: f32) -> vec2f {
     // have edges rather than reading as dunes. Coarser levels move
     // little, so hills and the orbit view keep their shape, and the
     // detail still vanishes with distance through the levels.
-    if (level >= 22u) { return vec2f(mix(0.070, 0.130, rock), 0.35 + 0.45 * rock); }
+    if (level >= 22u) { return vec2f(mix(0.048, 0.088, rock), 0.22 + 0.35 * rock); }   // gentler: at 0.070-0.130 each fine splat faced its own way and the lattice showed as dark dots in rows, shadows or not
     if (level >= 18u) { return vec2f(mix(0.045, 0.090, rock), 0.30 + 0.45 * rock); }
     if (level >= 14u) { return vec2f(mix(0.025, 0.065, rock), 0.25 + 0.45 * rock); }
     let e = f32(level);
@@ -387,9 +387,9 @@ fn grain_weight(bits: u32) -> f32 {
     if (bits >= 9u) { return 1.0; }
     if (bits == 8u) { return 0.75; }
     if (bits == 7u) { return 0.55; }
-    if (bits == 6u) { return 0.40; }
-    if (bits == 5u) { return 0.28; }
-    return 0.18;
+    if (bits == 6u) { return 0.26; }
+    if (bits == 5u) { return 0.16; }
+    return 0.09;
 }
 fn grain_at(s: Spot, h: f32, land: Land) -> vec2f {
     var grain = vec2f(land.tone);

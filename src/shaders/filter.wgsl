@@ -31,7 +31,10 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
     let apart = f32(here.x >> 24u) / 16.0;
     let facing = unpack4x8snorm(here.y).xyz;
     let wide = select(1, 2, apart > 1.15);
-    let reach = max(F.blend, 0.42 * min(apart, 2.2));
+    // Close ground: splats many pixels apart each kept their own tone and
+    // facing, and showed as dots in rows. Reach further there so neighbours
+    // are averaged over a splat or two; far ground (apart near 1) is as it was.
+    let reach = max(F.blend, 0.58 * min(apart, 3.4));
     for (var y = -wide; y <= wide; y++) {
         for (var x = -wide; x <= wide; x++) {
             let step = vec2i(x, y);
