@@ -190,6 +190,7 @@ async function ground(gpu: Gpu, renderer: Renderer, camera: Camera): Promise<Sta
             { label: 'Walk', key: 'F', state: () => camera.walking, act: () => walk(!camera.walking) },
             { label: 'Go to orbit', key: 'O', act: orbit },
             { label: 'Go to SLIM', key: 'Y', act: slim },
+            { label: 'SLIM beacon', key: 'Q', state: () => look.beacon, act: () => { look.beacon = !look.beacon; } },
         ],
         levers: {
             time: (hours?: number) => { if (hours !== undefined) at_(hours); return day.hours; },
@@ -305,6 +306,7 @@ async function start(loading: Loading): Promise<void> {
         exposure: lever('exposure'),
         haze: (value?: number) => { if (value !== undefined && value >= 0) look.haze = value; return look.haze; },
         skyline: (on?: boolean) => { look.skyline = on ?? look.skyline; return look.skyline; },
+        beacon: (on?: boolean) => { look.beacon = on ?? look.beacon; return look.beacon; },
         upscale: (on?: boolean) => { look.upscale = on ?? look.upscale; return look.upscale; },
         sharpen: (value?: number) => { if (value !== undefined && value >= 0 && value <= 1) renderer.upscaler.sharpness = value; return renderer.upscaler.sharpness; },
         history: (frames?: number) => { if (frames !== undefined && frames >= 1) renderer.upscaler.most = frames; return renderer.upscaler.most; },

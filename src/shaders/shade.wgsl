@@ -1,4 +1,4 @@
-//! uses light chart sun asked dome air sky
+//! uses light chart sun asked dome air sky beacon
 // WHY: closes gaps, then turns the winning splat of each pixel into light. One look-up a pixel: the
 // material was worked out when the splat was made, so this costs the same whatever the world is made of.
 
@@ -238,5 +238,8 @@ fn main(@builtin(global_invocation_id) id: vec3u, @builtin(local_invocation_inde
     } else {
         light = in_the_open(lit_at, n, cell, atomicLoad(&asked_of), hit.x, slide, at);
     }
+    // The pillar over SLIM, behind whatever ground this pixel shows.
+    let far = select(1e9, 1.0 / max(bitcast<f32>(hit.y), 1e-9), hit.y != 0u);
+    light += beacon_glow(normalize(ray_of(at)), far);
     textureStore(picture, id.xy, vec4f(light, min(bitcast<f32>(hit.y) * F.deep, 60000.0)));
 }

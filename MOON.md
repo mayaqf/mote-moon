@@ -154,7 +154,15 @@ as JPEG quality 92.
 
 JAXA's SLIM lander stands where it landed, at true scale. Press Y (or the
 "Go to SLIM" panel button) to fly to it; from orbit a 2.7 m lander is
-honestly invisible, which is the point of true scale.
+honestly invisible, which is the point of true scale. So a pillar of
+light stands over the site instead: 25 m wide, fading out by 12 km up,
+in a blue the Moon does not make. It is a virtual marker and nothing
+more. It is not in the density field, casts no shadow, and the walker
+never meets it; each pixel adds its glow behind whatever ground it
+already shows, so hills hide it as they should. Within about 150 m of
+the site it fades away, so the close view of the lander is the real one.
+The panel switch "SLIM beacon" (Q, or `mote.beacon(false)`) turns it
+off; it is on by default.
 
 - Place: 13.3160 S, 25.2510 E by Shioli crater, the landing site estimated
   by the NASA LRO team and published by JAXA. It sits on the measured

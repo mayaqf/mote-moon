@@ -18,7 +18,9 @@ Kaguya Terrain Camera stereo) over Copernicus and SLIM's landing site.
 There is no atmosphere: black sky, hard sunlight, shadows with nothing to
 fill them. You start above Copernicus crater (9.6N, 20.1W) in afternoon
 light. JAXA's SLIM lander stands at its landing site by Shioli crater at
-true scale; press Y to fly to it.
+true scale; press Y to fly to it. A pillar of light marks the site so it
+can be found on the way down (Q turns it off); it is a marker, not a
+thing on the Moon.
 
 > Needs desktop Chrome or Edge 157 or newer and a strong WebGPU card
 > (several GB of VRAM). Firefox, Safari and phones cannot run mote yet.

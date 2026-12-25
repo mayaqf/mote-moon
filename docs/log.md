@@ -3,6 +3,20 @@
 What was measured and decided, newest first. The card is an RTX 3080, the browser Chrome 159, the picture 2560 x 1440,
 unless a line says otherwise.
 
+## 2026-12-25: a pillar of light over SLIM
+
+Asked for a route marker or a flag; the pillar alone was chosen to try
+first. It is drawn in the shade pass, not made of ground: each pixel
+works out how close its ray passes to the axis over the site and adds
+that much blue light, behind the ground the pixel already shows, so
+nothing is shadowed, buried or walked into. 25 m wide at the ground,
+never thinner than a couple of pixels from orbit, fading with height to
+nothing by 12 km, and fading out altogether within 150 m of the site so
+the lander close up is untouched. On by default, Q or the panel switch
+turns it off, `mote.beacon` is the lever. The geometry was checked
+numerically from orbit, from 10 km out on the ground, close in, and
+behind ground; the card still has to judge how it looks.
+
 ## 2026-12-25: a second SLDEM window, and SLIM on its real slope
 
 The Copernicus window held on the card, fins and all, so the same
