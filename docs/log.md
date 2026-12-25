@@ -2119,3 +2119,7 @@ which carries the slope at twice the cell; stones, SLIM and SORA-Q keep
 their own. The debug switches and ?debug= handling are removed, and the
 bind sites that only fed them (refine's frame, gather keep's frame) are
 null again.
+
+## 2026-12-25: fine normals eased further
+
+Rows much fainter but still visible in the nearest foreground. Keep range 0.45 down to 0.05.

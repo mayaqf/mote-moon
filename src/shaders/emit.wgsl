@@ -531,7 +531,7 @@ fn splats(@builtin(workgroup_id) group: vec3u, @builtin(local_invocation_index) 
                 object = shape.x < 0.30 * h;
             }
             if (!object) {
-                let keep = clamp(0.55 - 0.09 * f32(job.level - 18u), 0.15, 0.55);
+                let keep = clamp(0.45 - 0.09 * f32(job.level - 18u), 0.05, 0.45);
                 n = normalize(mix(way, n, keep));
                 way = normalize(mix(place_.up, way, min(keep + 0.25, 1.0)));
             }
