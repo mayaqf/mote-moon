@@ -180,8 +180,8 @@ fn row_of(list: u32, job: Job, origin: vec3i, first: u32, row: u32, busy: bool, 
     // What is left to clear is small: the octave below the data and any
     // swallowed stone could still bury a 2.7 m lander, so within a few
     // metres the field is blended to the measured slope itself, a plane
-    // rising 0.13 to the north (slim.wgsl), full within 6 m and gone by
-    // 16 m, at the fine levels only. The slope stays; only the last
+    // rising 0.13 to the north (slim.wgsl), full within 3 m and gone by
+    // 8 m, at the fine levels only. The slope stays; only the last
     // invented detail under the lander is taken out, and gather.wgsl
     // keeps standing stones out of a wider disc. The blend returns a
     // share of the regolith roughness, as before, so the clearing is
@@ -201,7 +201,7 @@ fn row_of(list: u32, job: Job, origin: vec3i, first: u32, row: u32, busy: bool, 
                 let off = vec3f(at - SLIM_AT) * STEP;
                 let rise = dot(off, SLIM_UP);
                 let flat = length(off - SLIM_UP * rise);
-                let pad = 1.0 - smoothstep(6.0, 16.0, flat);
+                let pad = 1.0 - smoothstep(3.0, 8.0, flat);
                 if (pad > 0.0) {
                     let plane = SLIM_RISE_EAST * dot(off, SLIM_EAST) + SLIM_RISE_NORTH * dot(off, SLIM_NORTH);
                     line[first + x] = mix(line[first + x], (rise - plane) / cell, pad);
@@ -209,7 +209,7 @@ fn row_of(list: u32, job: Job, origin: vec3i, first: u32, row: u32, busy: bool, 
                     // octave put there, and the real site is cloddy right
                     // up to the lander (the SORA-Q photograph). Put a
                     // little back: lumps spread over four scales
-                    // (50 cm down to 6 cm, the tallest about 1 cm), the same waves at
+                    // (2 m down to 6 cm), the same waves at
                     // every fine level so neighbours agree, scaled down
                     // to a quarter within the lander's footprint so it
                     // neither floats nor sinks. Only the share the pad
@@ -222,8 +222,17 @@ fn row_of(list: u32, job: Job, origin: vec3i, first: u32, row: u32, busy: bool, 
                         // where the pad ends gave it away). Four scales
                         // with incommensurate seeds halve the slope and
                         // no single lattice reads as furrows.
-                        let clod = 0.012 * noise_in(spot, 7u, 401u) + 0.006 * noise_in(spot, 6u, 403u)
-                            + 0.003 * noise_in(spot, 5u, 404u) + 0.0015 * noise_in(spot, 4u, 402u);
+                        // From 27 m up the old disc read as a swept circle:
+                        // the blend took out the metre-scale undulation
+                        // (levels 18 to 21 stand centimetres proud over
+                        // 1 to 8 m waves) and returned only centimetre
+                        // clods. Return the metre waves too, at about the
+                        // octave's own amplitude, so inside and outside
+                        // match; the footprint quarter-scaling below keeps
+                        // the lander seated.
+                        let clod = 0.040 * noise_in(spot, 9u, 405u) + 0.025 * noise_in(spot, 8u, 406u)
+                            + 0.018 * noise_in(spot, 7u, 401u) + 0.009 * noise_in(spot, 6u, 403u)
+                            + 0.004 * noise_in(spot, 5u, 404u) + 0.002 * noise_in(spot, 4u, 402u);
                         let near = mix(0.25, 1.0, smoothstep(2.5, 4.0, flat));
                         line[first + x] += pad * near * clod / cell;
                     }

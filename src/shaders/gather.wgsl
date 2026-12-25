@@ -317,7 +317,7 @@ fn first_look(ground: Below, c: vec3i, size: u32) -> vec3f {
     // lander stands, and the real clearing in the SORA-Q photograph is
     // clods, not boulders.
     let from_slim = vec3f(spot.at - SLIM_AT) * STEP + spot.rest;
-    if (dot(from_slim, from_slim) < 24.0 * 24.0) { return none; }
+    if (dot(from_slim, from_slim) < 12.0 * 12.0) { return none; }   // 24 m read as a swept disc from above; 12 m still clears the lander and its viewpoint
     // Places are as many as grid cells, which lie closer where the grid stands askew.
     let askew = abs(s.up.x) + abs(s.up.y) + abs(s.up.z);
     // Most places stay empty, and it is cheapest to know that first: the kind of ground costs seven waves of noise, a

@@ -181,12 +181,14 @@ off; it is on by default.
   Now the measured pull brings every level to level 13 towards the
   window's slope, coarse bricks included, so the charts and the eye
   see the same ground and the sky is open without the wide clearing.
-  What remains is small: within 6 m the field is blended to the
+  What remains is small: within 3 m the field is blended to the
   measured slope itself (a plane rising 0.13 to the north, gone by
-  16 m, fine levels only), so the octave below the data and any
+  8 m, fine levels only), so the octave below the data and any
   swallowed stone cannot bury the lander, the stone rule keeps standing
-  stones out of a 24 m disc, and a share of the regolith roughness is
-  returned inside the clearing, scaled to a quarter under the lander
+  stones out of a 12 m disc, and the regolith roughness is
+  returned inside the clearing at about the octave's own amplitude,
+  metre waves included (the wider, smoother disc read as a swept
+  circle from 27 m up), scaled to a quarter under the lander
   so it neither floats nor sinks. The slope is real; only the last few
   metres of invented detail are taken out. The leap there also pins
   the eye to its viewpoint until the visitor asks to move. The walker's

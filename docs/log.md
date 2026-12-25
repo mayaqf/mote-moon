@@ -2132,3 +2132,13 @@ enough to hide the rows made ordinary ground too smooth. The view is
 removed; Go to SORA-Q (key 4) stays. Fine-normal keep eased back to
 0.55 down to 0.25. The grain taper, ridge cut and pad clod spread
 stay, as they helped at every distance.
+
+## 2026-12-25: the pad disc
+
+From 27 m the clearing round SLIM read as a smooth swept circle against
+the rough slope: the blend (full within 6 m, gone by 16 m) took out the
+metre-scale undulation and returned only centimetre clods, and stones
+were kept out of 24 m. Blend now full within 3 m and gone by 8 m, the
+returned roughness includes 2 m and 1 m waves at about the octave's
+amplitude, and the stone disc is 12 m. Footprint quarter-scaling kept,
+so the lander stays seated.
