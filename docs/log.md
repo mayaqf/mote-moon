@@ -12,7 +12,7 @@ shells with camera head and tail. One returned image was taken about
 the spot is an estimate on the photograph's side and MOON.md says so.
 Unioned only from level 22 (6 cm cells): at SLIM's level 17 an 80 mm
 shape in a 2 m field would swell to a boulder. Key 4 puts the eye
-0.7 m behind it. SDF extents checked in Python (10 cm across the
+0.7 m behind it, and key 5 puts the eye at its camera, 5 cm over the slope, for the shot itself. SDF extents checked in Python (10 cm across the
 opened wheels, 7.6 cm tall); build green, picture not yet seen.
 
 ## 2026-12-25: the pillar tall enough for orbit

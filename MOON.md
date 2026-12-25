@@ -224,7 +224,7 @@ off; it is on by default.
   not published, so the spot is an estimate on the photograph's side,
   while the size is the real one. From the SLIM viewpoint it is a
   point; press 4 (or "Go to SORA-Q") to put the eye 0.7 m behind it,
-  low, with SLIM in frame beyond. It is unioned into the field only
+  low, with SLIM in frame beyond. Key 5 ("SORA-Q view") puts the eye at its camera, some 5 cm over the slope, looking up at SLIM as in the published photograph; the framing is matched to that photograph from the estimated spot, not measured, and the light is the same local morning as the SLIM viewpoint. It is unioned into the field only
   from level 22 (6 cm cells), or a coarser field would swell an
   80 mm rover to a boulder.
 - Sources: JAXA SLIM project page
